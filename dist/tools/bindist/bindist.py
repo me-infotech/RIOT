@@ -16,9 +16,11 @@
       (all distribution data files of the repository without arguments)
 
 Inputs: the YAML data of the repository (resolver G0-2, build data G3-1,
-distribution data `<x>.dist.yaml`, see distdata.py). Nothing here runs make,
-opens a Make file or parses Make syntax. Exit status: 0; 1 usage or a failed
-command; 2 an error of the configuration; 3 the request is outside the data.
+distribution data `<x>.dist.yaml`, see distdata.py) and, as for Make, the
+variables of the environment (cmake_gen/environment.py). Nothing here runs
+make, opens a Make file or parses Make syntax. Exit status: 0; 1 usage or a
+failed command; 2 an error of the configuration; 3 the request is outside
+the data (also MAKEFLAGS or MFLAGS in the environment).
 
 What is algorithm (this file) and what it replaces (Make file:line):
 
@@ -31,7 +33,8 @@ What is algorithm (this file) and what it replaces (Make file:line):
                    by line with /bin/sh -c in the application directory, as
                    Make runs a recipe (the blank line 21 is no command)
   environment      `export` of Make: makefiles/vars.inc.mk (list in
-                   makefiles/vars.build.yaml) and the command line variables
+                   makefiles/vars.build.yaml), the command line and the
+                   environment variables
 """
 
 from __future__ import annotations
@@ -47,6 +50,7 @@ sys.path.insert(0, HERE)
 # pylint: disable=wrong-import-position
 import distdata as D  # noqa: E402  (sets up the import path)
 import buildeval  # noqa: E402
+import environment as E  # noqa: E402
 import pipeline  # noqa: E402
 import plan as P  # noqa: E402
 import resolver  # noqa: E402
@@ -93,10 +97,11 @@ def check_scope(v):
         raise OutOfScope("BUILD_IN_DOCKER=1 is not converted to data")
 
 
-def evaluate(app_dir: str, variables: dict) -> DistEvaluator:
+def evaluate(app_dir: str, variables: dict, environ: dict = None) -> DistEvaluator:
     """The variables of Make for `bindist` (plan.evaluate_application with
-    the distribution data)."""
+    the distribution data); `environ`: the environment (None: none)."""
     v = buildeval.BuildVariables(P.PROVIDERS)
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
@@ -106,11 +111,12 @@ def evaluate(app_dir: str, variables: dict) -> DistEvaluator:
 
     def build_system():
         pipeline.prelude(ev)
+        P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
         P.directories(v)
         check_scope(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
-        ev.run_file(os.path.join(RIOTBASE, "build.yaml"))
+        P.late_sections(ev)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access
     check_scope(v)
     return ev
@@ -143,19 +149,22 @@ def shown(line: str) -> str:
     return line
 
 
-def recipe_environment(v) -> dict:
+def recipe_environment(v, environ: dict = None) -> dict:
     """What Make adds to the environment of a recipe: the exported variables
-    (vars.build.yaml) and the command line variables."""
+    (vars.build.yaml), the command line variables and the variables of the
+    environment with their value in Make."""
     env = P.exported(v, v.words("BUILD_EXPORTED"))
     env.update(P.command_line(v))
+    env.update(E.exported(v, environ))
     return env
 
 
-def plan_bindist(app_dir: str, variables: dict) -> dict:
-    """What `make bindist` does after `all`."""
-    ev = evaluate(app_dir, variables)
+def plan_bindist(app_dir: str, variables: dict, environ: dict = None) -> dict:
+    """What `make bindist` does after `all` (`environ`: the environment)."""
+    ev = evaluate(app_dir, variables, environ)
     v = ev.v
-    return {"recipe": recipe(v), "env": recipe_environment(v), "curdir": v.get("CURDIR").strip(),
+    return {"recipe": recipe(v), "env": recipe_environment(v, environ),
+            "unset": E.withheld(v, environ), "curdir": v.get("CURDIR").strip(),
             "bindir": v.get("BINDIR").strip(), "dist_files": v.words("DIST_FILES"),
             "data": ev.dist_read}
 
@@ -220,7 +229,7 @@ def cmd_generate(check: bool, files: list = None) -> int:
 def cmd_bindist(args, variables: dict) -> int:
     if args.builddir:
         variables = dict(variables, BINDIR=os.path.abspath(args.builddir))
-    result = plan_bindist(args.app, variables)
+    result = plan_bindist(args.app, variables, dict(os.environ))
     if args.dry_run:
         for line in result["recipe"]:
             print(shown(line))
@@ -233,8 +242,7 @@ def cmd_bindist(args, variables: dict) -> int:
                                           if k != "BINDIR"]
         if subprocess.run(build, check=False).returncode != 0:
             return 1
-    env = dict(os.environ)
-    env.update(result["env"])
+    env = E.child_environment(os.environ, result["env"], result["unset"])
     for line in result["recipe"]:
         if not line.lstrip().startswith("@"):
             print(shown(line), flush=True)
@@ -250,6 +258,7 @@ def main(argv=None) -> int:
     try:
         if args.command == "generate":
             return cmd_generate(args.check, [os.path.abspath(f) for f in args.variables])
+        E.check_environment(os.environ, "make the distribution with make")
         return cmd_bindist(args, variables)
     except OutOfScope as err:
         print(f"error: {err}", file=sys.stderr)

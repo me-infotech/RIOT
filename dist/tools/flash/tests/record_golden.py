@@ -51,15 +51,16 @@ def header(commit: str) -> list:
 class Recorders:
     """The flasher scripts of the tree replaced by the recorder, restored on exit."""
 
-    def __init__(self, root: str, keep: str):
+    def __init__(self, root: str, keep: str, names: list = None):
         self.root, self.keep = root, keep
+        self.names = names or sample.ENV_NAMES
 
     def __enter__(self):
         for rel in sample.FLASHER_READS:
             path = os.path.join(self.root, rel)
             shutil.copy2(path, os.path.join(self.keep, rel.replace("/", "_")))
             sample.write_executable(path, sample.RECORDER.format(
-                name=rel, names=sample.ENV_NAMES))
+                name=rel, names=self.names))
         return self
 
     def __exit__(self, *exc):

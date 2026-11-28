@@ -19,11 +19,13 @@
       clean data files of the repository without arguments)
 
 Inputs: the YAML data of the repository (resolver G0-2, build data G3-1,
-package data, clean data `<x>.clean.yaml`, see cleandata.py). Nothing here
-runs make, opens a Make file or parses Make syntax. Exit status: 0 (a
-failing command is ignored, as Make's `-`); 2 an error of the configuration;
-3 the request is outside the data; 4 a path outside the application's build
-directories and RIOT's build directory: refused, nothing removed.
+package data, clean data `<x>.clean.yaml`, see cleandata.py) and, as for
+Make, the variables of the environment (cmake_gen/environment.py; e.g.
+BINDIRBASE). Nothing here runs make, opens a Make file or parses Make
+syntax. Exit status: 0 (a failing command is ignored, as Make's `-`); 2 an
+error of the configuration; 3 the request is outside the data (also
+MAKEFLAGS or MFLAGS in the environment); 4 a path outside the application's
+build directories and RIOT's build directory: refused, nothing removed.
 
 What is algorithm (this file) and what it replaces (Make file:line):
 
@@ -60,6 +62,7 @@ sys.path.insert(0, HERE)
 import cleandata as D  # noqa: E402  (sets up the import path)
 import buildeval  # noqa: E402
 import cmake_gen  # noqa: E402
+import environment as E  # noqa: E402
 import pipeline  # noqa: E402
 import plan as P  # noqa: E402
 import resolver  # noqa: E402
@@ -81,6 +84,7 @@ class CleanEvaluator(buildeval.BuildEvaluator):
     def __init__(self, variables, curdir: str):
         super().__init__(variables, curdir)
         self.clean_read: list = []
+        self.environ: dict = {}
 
     def load(self, yaml_path: str) -> list:
         if not D.is_data_name(yaml_path):
@@ -109,24 +113,28 @@ def check_scope(v):
         raise OutOfScope("PKG_SOURCE_LOCAL: the clean of pkg/local.mk is not converted to data")
 
 
-def evaluate(app_dir: str, variables: dict) -> CleanEvaluator:
-    """The variables of Make's top level for `clean`."""
+def evaluate(app_dir: str, variables: dict, environ: dict = None) -> CleanEvaluator:
+    """The variables of Make's top level for `clean` (`environ`: the
+    environment, None: none)."""
     v = buildeval.BuildVariables(P.PROVIDERS)
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
     v.set("CURDIR", curdir, "simple")
     ev = CleanEvaluator(v, curdir)
+    ev.environ = dict(environ or {})
     ev.hooks["makefiles/features_check.inc.mk"] = lambda: pipeline.features_check(v)
 
     def build_system():
         pipeline.prelude(ev)
+        for owner, _ in CLEAN_OWNERS:              # Makefile.include:211
+            ev.clean_part(owner)
+        P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
         P.directories(v)
-        for owner, _ in CLEAN_OWNERS:
-            ev.clean_part(owner)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
-        ev.run_file(os.path.join(RIOTBASE, "build.yaml"))
+        P.late_sections(ev)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access
     check_scope(v)
     return ev
@@ -183,9 +191,10 @@ def packages_part(ev, goal: str) -> list:
     """`-@$(foreach dir,$(PKG_PATHS),"$(MAKE)" -C $(dir) <goal> $(NEWLINE))`
     (Makefile.include:607, 625): the package's rules for every entry of
     PKG_PATHS, in Make's order, with the exported and command line variables
-    of the top level."""
+    of the top level and the variables of the environment."""
     v = ev.v
-    env, cmdline = P.exported(v, v.words("BUILD_EXPORTED")), P.command_line(v)
+    env = P.passed_on(v, E.exported(v, ev.environ), v.words("BUILD_EXPORTED"))
+    cmdline = P.command_line(v)
     entries = []
     for pkg_path in v.words("PKG_PATHS"):
         entries += package_part(env, cmdline, pkg_path, ev.read, goal)
@@ -253,10 +262,11 @@ def roots(v, extra: tuple = ()) -> list:
     return found
 
 
-def plan_clean(app_dir: str, variables: dict, builddir: str = None) -> dict:
+def plan_clean(app_dir: str, variables: dict, builddir: str = None,
+               environ: dict = None) -> dict:
     """What `make clean` does, and the build directory of the build without
-    Make."""
-    ev = evaluate(app_dir, variables)
+    Make (`environ`: the environment)."""
+    ev = evaluate(app_dir, variables, environ)
     v = ev.v
     recipe = make_part(ev)
     build = build_part(app_dir, variables, builddir, v.get("BINDIR").strip())
@@ -265,12 +275,13 @@ def plan_clean(app_dir: str, variables: dict, builddir: str = None) -> dict:
             "packages": v.words("PKG_PATHS"), "data": ev.clean_read, "whole": []}
 
 
-def plan_distclean(app_dir: str, variables: dict, builddir: str = None) -> dict:
+def plan_distclean(app_dir: str, variables: dict, builddir: str = None,
+                   environ: dict = None) -> dict:
     """What `make distclean` of the application does, and the build
     directory of the build without Make when it is not below BINDIRBASE
     (the same evaluation as clean; the plan keeps the key `clean` for Make's
-    part)."""
-    ev = evaluate(app_dir, variables)
+    part; `environ`: the environment)."""
+    ev = evaluate(app_dir, variables, environ)
     v = ev.v
     recipe = distclean_part(ev)
     bindirbase = v.get("BINDIRBASE").strip()
@@ -402,7 +413,7 @@ def cmd_generate(check: bool, files: list = None) -> int:
 
 def cmd_clean(args, variables: dict) -> int:
     plan = plan_distclean if args.command == "distclean" else plan_clean
-    result = plan(args.app, variables, args.builddir)
+    result = plan(args.app, variables, args.builddir, dict(os.environ))
     problems = refusals(result)
     if problems:
         for problem in problems:
@@ -421,6 +432,7 @@ def main(argv=None) -> int:
     try:
         if args.command == "generate":
             return cmd_generate(args.check, [os.path.abspath(f) for f in args.variables])
+        E.check_environment(os.environ, f"run {args.command} with make")
         return cmd_clean(args, variables)
     except OutOfScope as err:
         print(f"error: {err}", file=sys.stderr)

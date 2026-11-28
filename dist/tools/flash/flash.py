@@ -16,10 +16,12 @@
       flash data files of the repository without arguments)
 
 Inputs: the YAML data of the repository (resolver G0-2, build data G3-1,
-flash data `flash.yaml`/`<x>.flash.yaml`, see flashdata.py). Nothing here
-runs make, opens a Make file or parses Make syntax. Exit status: 0; 1 usage,
-a failed command or a missing flasher; 2 an error of the configuration; 3
-the request is outside the data.
+flash data `flash.yaml`/`<x>.flash.yaml`, see flashdata.py) and, as for
+Make, the variables of the environment (cmake_gen/environment.py). Nothing
+here runs make, opens a Make file or parses Make syntax. Exit status: 0; 1
+usage, a failed command or a missing flasher; 2 an error of the
+configuration; 3 the request is outside the data (also MAKEFLAGS or MFLAGS
+in the environment).
 
 What is algorithm (this file) and what it replaces (Make file:line, base
 5f5b94ff9c):
@@ -35,8 +37,9 @@ What is algorithm (this file) and what it replaces (Make file:line, base
   recipe                 Makefile.include:711-717 (check_cmd), :776-787
                          (default-flash-recipe, `flash: all $(FLASHDEPS)`)
   flasher_environment    `export` of Make: makefiles/vars.inc.mk (list in
-                         makefiles/vars.build.yaml), command line variables,
-                         target-export-variables of makefiles/utils/variables.mk
+                         makefiles/vars.build.yaml), command line and
+                         environment variables, target-export-variables of
+                         makefiles/utils/variables.mk
 """
 
 from __future__ import annotations
@@ -52,6 +55,7 @@ sys.path.insert(0, HERE)
 # pylint: disable=wrong-import-position
 import flashdata as F  # noqa: E402  (sets up the import path)
 import buildeval  # noqa: E402
+import environment as E  # noqa: E402
 import pipeline  # noqa: E402
 import plan as P  # noqa: E402
 import resolver  # noqa: E402
@@ -87,10 +91,10 @@ class FlashEvaluator(buildeval.BuildEvaluator):
         self.flash_read.append(rel(yaml_path))
         return rules
 
-    def run_file(self, yaml_path: str):
+    def run_file(self, yaml_path: str, sections=None):
         self.stack.append(yaml_path)
         try:
-            super().run_file(yaml_path)
+            super().run_file(yaml_path, sections)
         finally:
             self.stack.pop()
 
@@ -177,10 +181,12 @@ def check_scope(v):
         raise OutOfScope(f"FLASHDEPS ({v.get('FLASHDEPS').strip()}) are not converted to data")
 
 
-def evaluate(app_dir: str, variables: dict) -> FlashEvaluator:
+def evaluate(app_dir: str, variables: dict, environ: dict = None) -> FlashEvaluator:
     """The variables of Make for `flash` (plan.evaluate_application with the
-    flash data; Makefile.include:774 programmer.inc.mk at the end)."""
+    flash data; Makefile.include:774 programmer.inc.mk at the end);
+    `environ`: the environment (None: none)."""
     v = buildeval.BuildVariables(P.PROVIDERS)
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
@@ -190,11 +196,12 @@ def evaluate(app_dir: str, variables: dict) -> FlashEvaluator:
 
     def build_system():
         pipeline.prelude(ev)
+        P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
         P.directories(v)
         check_scope(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
-        ev.run_file(os.path.join(RIOTBASE, "build.yaml"))
+        P.late_sections(ev)
         ev.run_file(F.data_name(os.path.join(RIOTBASE, "makefiles", "tools",
                                              "programmer.inc.mk")))
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access
@@ -233,15 +240,17 @@ def shown(line: str) -> str:
     return line
 
 
-def flasher_environment(ev) -> dict:
+def flasher_environment(ev, environ: dict = None) -> dict:
     """What Make adds to the environment of the flasher: the exported
-    variables (vars.build.yaml), the command line variables and the
-    variables of target-export-variables. GNU Make (4.3) exports the global
+    variables (vars.build.yaml), the command line variables, the variables
+    of the environment with their value in Make and the variables of
+    target-export-variables. GNU Make (4.3) exports the global
     variable for every target once a target-specific `export V ?=` names
     it; an undefined one is exported (empty) for the targets named."""
     v = ev.v
     env = P.exported(v, v.words("BUILD_EXPORTED"))
     env.update(P.command_line(v))
+    env.update(E.exported(v, environ))
     for targets, names in ev.exports:
         for name in names:
             if v.defined(name):
@@ -251,11 +260,11 @@ def flasher_environment(ev) -> dict:
     return env
 
 
-def plan_flash(app_dir: str, variables: dict, report=None) -> dict:
+def plan_flash(app_dir: str, variables: dict, report=None, environ: dict = None) -> dict:
     """What `make flash` does after `all`: the recipe lines, the variables
     the flasher gets and Make's warnings (passed to `report` before a
-    configuration error, in Make's order)."""
-    ev = evaluate(app_dir, variables)
+    configuration error, in Make's order); `environ`: the environment."""
+    ev = evaluate(app_dir, variables, environ)
     v = ev.v
     messages = [f"{level}: {text}" for level, text in ev.messages if level == "warning"]
     warning = supported_warning(v)
@@ -263,7 +272,8 @@ def plan_flash(app_dir: str, variables: dict, report=None) -> dict:
         messages.append(f"warning: {warning}")
     for message in messages if report else []:
         report(message)
-    return {"recipe": recipe(v), "env": flasher_environment(ev), "messages": messages,
+    return {"recipe": recipe(v), "env": flasher_environment(ev, environ), "messages": messages,
+            "unset": E.withheld(v, environ),
             "programmer": v.get("PROGRAMMER").strip(), "flasher": v.get("FLASHER").strip(),
             "flashfile": v.get("FLASHFILE").strip(), "data": ev.flash_read}
 
@@ -340,7 +350,7 @@ def cmd_flash(args, variables: dict) -> int:
         if subprocess.run(build, check=False).returncode != 0:
             return 1
     result = plan_flash(args.app, dict(variables, BINDIR=directory),
-                        lambda message: print(message, file=sys.stderr))
+                        lambda message: print(message, file=sys.stderr), dict(os.environ))
     if args.print_env:
         for name in sorted(result["env"]):
             print(f"{name}={result['env'][name]}")
@@ -349,8 +359,7 @@ def cmd_flash(args, variables: dict) -> int:
         for line in result["recipe"]:
             print(shown(line))
         return 0
-    env = dict(os.environ)
-    env.update(result["env"])
+    env = E.child_environment(os.environ, result["env"], result["unset"])
     for line in result["recipe"]:
         if not line.lstrip().startswith("@"):
             print(shown(line), flush=True)
@@ -366,6 +375,7 @@ def main(argv=None) -> int:
     try:
         if args.command == "generate":
             return cmd_generate(args.check, [os.path.abspath(f) for f in args.variables])
+        E.check_environment(os.environ, "flash with make")
         return cmd_flash(args, variables)
     except OutOfScope as err:
         print(f"error: {err}", file=sys.stderr)

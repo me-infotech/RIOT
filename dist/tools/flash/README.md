@@ -142,7 +142,7 @@ python3 -m unittest discover -s dist/tools/flash/tests -v
 dist/tools/migration/run_tests.py --step g3-02-flash
 ```
 
-46 tests in 5 modules (about 70 s, Make one at a time).
+52 tests in 6 modules (about 80 s; step g3-04 added `test_environment`; Make one at a time).
 
 | Rule | Test classes | How |
 |---|---|---|
@@ -192,8 +192,40 @@ Mutation probe
 restored from the copy and compared byte by byte; data mutations regenerate
 the adapters, which are restored from their copies too).
 
+Variables of the environment (step g3-04)
+------------------------------------------
+
+`flash.py` takes the variables of the environment as Make does
+(`PROGRAMMER=openocd just flash …` = `PROGRAMMER=openocd make flash …`),
+with `dist/tools/cmake_gen/environment.py` (rules: cmake_gen README): the
+evaluation imports them, the flasher gets them with Make's value
+(`flasher_environment`), an unexported one (RCFLAGS) is removed, and the
+build it starts (`cmake_gen.py build`) reads the same environment.
+MAKEFLAGS/MFLAGS in the environment: exit 3 before anything is built.
+
+`tests/test_environment.py` against `tests/golden/environment__nrf52840dk.txt`
+(`tests/record_environment.py`, `git archive 07f71e61f8`), hello-world:
+`PROGRAMMER=openocd` (`?=`), with `OPENOCD_CONFIG=/g3/env.cfg` (the board's
+`=` replaces it, the flasher gets Make's value), with `PROGRAMMER=bmp` on the
+command line (wins), `PROGRAMMER=jlink DEBUG_ADAPTER_ID=…` (JLINK_SERIAL),
+`RCFLAGS`/`G3_ENV_PLAIN`/`JLINK_SPEED` (unexported removed, unknown kept,
+used by jlink.sh), `JLINK_FLASH_TARGETS=g3` (replaced by the data and exported
+by no rule: reaches the flasher with Make's value): commands, flasher
+environment and stub calls 6/6 each;
+MAKEFLAGS/MFLAGS exit 3.
+
 Limits
 ------
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 * Scope: three applications on nrf52840dk, programmers jlink, openocd, bmp
   (OpenOCD with the J-Link adapter only). Other adapters, programmers and

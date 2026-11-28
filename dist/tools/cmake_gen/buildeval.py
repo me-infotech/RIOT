@@ -73,6 +73,18 @@ def pkg_yaml_name(make_path: str) -> str:
     raise ValueError(f"no package data name for {make_path}")
 
 
+def select_sections(rules: list, names) -> list:
+    """The rules of the sections `names` (the rules after a `section` mark
+    up to the next one), in the order of the file."""
+    out, current = [], None
+    for rule in rules:
+        if "section" in rule:
+            current = rule["section"]
+        elif current in names:
+            out.append(rule)
+    return out
+
+
 class BuildVariables(Variables):
     """Variables with providers: a variable that the data does not define
     but a provider knows (the toolchain probes PROBE_*, values of the build
@@ -96,9 +108,15 @@ class BuildEvaluator(Evaluator):
     """The resolver's evaluator with the build data mapping of includes and
     LAST_MAKEFILEDIR (the directory of the Make file read last)."""
 
-    def run_file(self, yaml_path: str):
+    def run_file(self, yaml_path: str, sections=None):
+        """Run a data file; `sections` (schema 4 `section` marks): only the
+        rules of the sections it names (Makefile.include includes build.mk
+        once per section, at different places)."""
         self.v.set("LAST_MAKEFILEDIR", os.path.dirname(os.path.abspath(yaml_path)), "simple")
-        super().run_file(yaml_path)
+        if sections is None:
+            super().run_file(yaml_path)
+            return
+        self.run(select_sections(self.load(yaml_path), sections), rel(yaml_path))
 
     def include_one(self, path: str, optional: bool, where: str):
         name = rel(path)

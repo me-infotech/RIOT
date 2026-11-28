@@ -190,6 +190,16 @@ class EnvironmentTest(unittest.TestCase):
                          {"PROGRAMMER": "bmp"})
         self.assertIn("dist/tools/jlink/jlink.sh", r["recipe"][1])
 
+    def test_makeflags_and_makefiles_exit_3(self):
+        # decisions of 2026-11-28 (points 3, 4): as for test (environment.py)
+        for name, value in (("MAKEFLAGS", "-k"), ("MFLAGS", "-k"), ("MAKEFILES", "x.mk")):
+            for goal in ("debug", "debug-server", "debug-client"):
+                with self.subTest(name=name, goal=goal):
+                    res, _ = cli(goal, f"BOARD={S.BOARD}", "-n", env={name: value})
+                    self.assertEqual(res.returncode, 3, res.stderr)
+                    self.assertIn(f"{name} is set in the environment ({value})", res.stderr)
+                    self.assertIn("open the debugger with make", res.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57,6 +57,17 @@ CASES = {
     "in-source-packages": ("hello-world", {"PKG_BUILD_OUT_OF_SOURCE": "0"}),
     "docker": ("hello-world", {"BUILD_IN_DOCKER": "1"}),
 }
+# the environment (step g3-04): name -> (goal, application, command line
+# variables, environment); golden file environment__nrf52840dk.txt
+# (../../clean/tests/record_environment.py)
+ENV_CASES = {
+    "env-bindirbase": ("distclean", "hello-world", {}, {"BINDIRBASE": "@TMP@/elsewhere"}),
+    "env-pkgdirbase": ("distclean", "hello-world", {}, {"PKGDIRBASE": "@TMP@/pkg"}),
+    "env-command-line": ("distclean", "hello-world", {"PKGDIRBASE": "@TMP@/cli"},
+                         {"PKGDIRBASE": "@TMP@/pkg"}),
+    "env-in-source-packages": ("distclean", "hello-world", {},
+                               {"PKG_BUILD_OUT_OF_SOURCE": "0"}),
+}
 # tree -> application (the build goal: sample.GOALS)
 TREES = {"hello-world": "hello-world", "gnrc_networking": "gnrc_networking",
          "bindist": "bindist", "hello-world-locked": "hello-world"}

@@ -1,0 +1,275 @@
+# golden output of GNU Make for the environment cases of the flash (step g3-04)
+# generator: dist/tools/flash/tests/record_environment.py
+# commit: 07f71e61f8 (git archive; flasher scripts replaced only for the environment)
+# date: 2026-11-28
+# make: GNU Make 4.3
+# JLinkExe, openocd, pipx: stubs (sample.STUB); real ones: none
+# environment: env -i PATH HOME LC_ALL=C (PATH: stub directories first);
+#   stdout and stderr merged; BINDIRBASE outside the tree
+#   plus the variables of the case in the environment
+# flasher environment: BINDIR DEBUG_ADAPTER_ID FLASH_ADDR G3_ENV_PLAIN IMAGE_OFFSET IMAGE_TYPE JLINK JLINK_DEVICE JLINK_FLASH_TARGETS JLINK_IF JLINK_POST_FLASH JLINK_PRE_FLASH JLINK_RESET_FILE JLINK_SERIAL JLINK_SKIP_VERSION JLINK_SPEED OPENOCD OPENOCD_ADAPTER_INIT OPENOCD_CMD_RESET_HALT OPENOCD_CONFIG OPENOCD_EXTRA_INIT OPENOCD_EXTRA_RESET_INIT OPENOCD_POST_INIT_CMDS OPENOCD_PRE_FLASH_CHECK_SCRIPT OPENOCD_PRE_FLASH_CMDS OPENOCD_PRE_VERIFY_CMDS OPENOCD_RESET_USE_CONNECT_ASSERT_SRST OPENOCD_SKIP_VERIFY PROGRAMMER RCFLAGS RIOTTOOLS
+## env-programmer: make -n -o all flash [env PROGRAMMER=openocd] [examples/basic/hello-world]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh flash @BINDIR@/hello-world.elf
+## env-programmer: flasher environment [env PROGRAMMER=openocd] [examples/basic/hello-world]
+## exit: 0
+flasher dist/tools/openocd/openocd.sh [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN unset
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK unset
+JLINK_DEVICE unset
+JLINK_FLASH_TARGETS unset
+JLINK_IF unset
+JLINK_POST_FLASH unset
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS=[-c 'nrf52_recover']
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS=[-c 'flash fillw 0x10001200 0x00000012 2']
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[openocd]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-programmer: stub calls [env PROGRAMMER=openocd] [examples/basic/hello-world]
+## exit: 0
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [nrf52_recover] [-c] [targets] [-c] [reset halt] [-c] [flash write_image erase "@BINDIR@/hello-world.elf" 0 ] [-c] [flash fillw 0x10001200 0x00000012 2] [-c] [verify_image "@BINDIR@/hello-world.elf" 0] [-c] [reset run] [-c] [shutdown]
+## env-replaced: make -n -o all flash [env PROGRAMMER=openocd OPENOCD_CONFIG=/g3/env.cfg] [examples/basic/hello-world]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh flash @BINDIR@/hello-world.elf
+## env-replaced: flasher environment [env PROGRAMMER=openocd OPENOCD_CONFIG=/g3/env.cfg] [examples/basic/hello-world]
+## exit: 0
+flasher dist/tools/openocd/openocd.sh [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN unset
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK unset
+JLINK_DEVICE unset
+JLINK_FLASH_TARGETS unset
+JLINK_IF unset
+JLINK_POST_FLASH unset
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS=[-c 'nrf52_recover']
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS=[-c 'flash fillw 0x10001200 0x00000012 2']
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[openocd]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-replaced: stub calls [env PROGRAMMER=openocd OPENOCD_CONFIG=/g3/env.cfg] [examples/basic/hello-world]
+## exit: 0
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [nrf52_recover] [-c] [targets] [-c] [reset halt] [-c] [flash write_image erase "@BINDIR@/hello-world.elf" 0 ] [-c] [flash fillw 0x10001200 0x00000012 2] [-c] [verify_image "@BINDIR@/hello-world.elf" 0] [-c] [reset run] [-c] [shutdown]
+## env-command-line: make -n -o all flash [env PROGRAMMER=openocd] [examples/basic/hello-world PROGRAMMER=bmp]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/bmp/bmp.py >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/bmp/bmp.py is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/bmp/bmp.py  flash @BINDIR@/hello-world.elf
+## env-command-line: flasher environment [env PROGRAMMER=openocd] [examples/basic/hello-world PROGRAMMER=bmp]
+## exit: 0
+flasher dist/tools/bmp/bmp.py [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN unset
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK unset
+JLINK_DEVICE unset
+JLINK_FLASH_TARGETS unset
+JLINK_IF unset
+JLINK_POST_FLASH unset
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS unset
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[bmp]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-command-line: stub calls [env PROGRAMMER=openocd] [examples/basic/hello-world PROGRAMMER=bmp]
+## exit: 0
+pipx [run] [@RIOTBASE@/dist/tools/bmp/bmp.py] [flash] [@BINDIR@/hello-world.elf]
+## env-serial: make -n -o all flash [env PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456] [examples/basic/hello-world]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh flash @BINDIR@/hello-world.elf
+## env-serial: flasher environment [env PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456] [examples/basic/hello-world]
+## exit: 0
+flasher dist/tools/jlink/jlink.sh [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID=[000683123456]
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN unset
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_FLASH_TARGETS unset
+JLINK_IF unset
+JLINK_POST_FLASH=["Write4 0x10001200 00000012 00000012"]
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[000683123456]
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS unset
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[jlink]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-serial: stub calls [env PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456] [examples/basic/hello-world]
+## exit: 0
+JLinkExe [-selectemubysn '000683123456'] [-nogui] [1]
+JLinkExe [-selectemubysn] [000683123456] [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@BINDIR@/burn.seg]
+  commandfile: loadfile @BINDIR@/hello-world.elf
+  commandfile: Write4 0x10001200 00000012 00000012
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## env-exports: make -n -o all flash [env PROGRAMMER=jlink RCFLAGS=-DG3_ENV G3_ENV_PLAIN=kept JLINK_SPEED=4000] [examples/basic/hello-world]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh flash @BINDIR@/hello-world.elf
+## env-exports: flasher environment [env PROGRAMMER=jlink RCFLAGS=-DG3_ENV G3_ENV_PLAIN=kept JLINK_SPEED=4000] [examples/basic/hello-world]
+## exit: 0
+flasher dist/tools/jlink/jlink.sh [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN=[kept]
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_FLASH_TARGETS unset
+JLINK_IF unset
+JLINK_POST_FLASH=["Write4 0x10001200 00000012 00000012"]
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SKIP_VERSION unset
+JLINK_SPEED=[4000]
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS unset
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[jlink]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-exports: stub calls [env PROGRAMMER=jlink RCFLAGS=-DG3_ENV G3_ENV_PLAIN=kept JLINK_SPEED=4000] [examples/basic/hello-world]
+## exit: 0
+JLinkExe [] [-nogui] [1]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [4000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@BINDIR@/burn.seg]
+  commandfile: loadfile @BINDIR@/hello-world.elf
+  commandfile: Write4 0x10001200 00000012 00000012
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## env-replaced-passed-on: make -n -o all flash [env PROGRAMMER=jlink JLINK_FLASH_TARGETS=g3] [examples/basic/hello-world]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Flash program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh flash @BINDIR@/hello-world.elf
+## env-replaced-passed-on: flasher environment [env PROGRAMMER=jlink JLINK_FLASH_TARGETS=g3] [examples/basic/hello-world]
+## exit: 0
+flasher dist/tools/jlink/jlink.sh [flash] [@BINDIR@/hello-world.elf]
+BINDIR=[@BINDIR@]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+G3_ENV_PLAIN unset
+IMAGE_OFFSET unset
+IMAGE_TYPE unset
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_FLASH_TARGETS=[flash flash%]
+JLINK_IF unset
+JLINK_POST_FLASH=["Write4 0x10001200 00000012 00000012"]
+JLINK_PRE_FLASH unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_HALT unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_POST_INIT_CMDS unset
+OPENOCD_PRE_FLASH_CHECK_SCRIPT unset
+OPENOCD_PRE_FLASH_CMDS unset
+OPENOCD_PRE_VERIFY_CMDS unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+OPENOCD_SKIP_VERIFY unset
+PROGRAMMER=[jlink]
+RCFLAGS unset
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-replaced-passed-on: stub calls [env PROGRAMMER=jlink JLINK_FLASH_TARGETS=g3] [examples/basic/hello-world]
+## exit: 0
+JLinkExe [] [-nogui] [1]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@BINDIR@/burn.seg]
+  commandfile: loadfile @BINDIR@/hello-world.elf
+  commandfile: Write4 0x10001200 00000012 00000012
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## end

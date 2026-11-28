@@ -58,7 +58,6 @@ from __future__ import annotations
 import argparse
 import glob
 import os
-import re
 import signal
 import subprocess
 import sys
@@ -72,17 +71,13 @@ import termdata as T  # noqa: E402  (sets up the import path)
 import flash as FL  # noqa: E402
 import flashdata as F  # noqa: E402
 import buildeval  # noqa: E402
+import environment as E  # noqa: E402
 import pipeline  # noqa: E402
 import plan as P  # noqa: E402
 import resolver  # noqa: E402
 from buildeval import OutOfScope, ResolveError, rel, RIOTBASE  # noqa: E402
 
 GOALS = ("term", "cleanterm")
-ENVIRONMENT = "environment"
-# variables of the environment GNU Make does not take as its own
-NOT_IMPORTED = {"SHELL", "MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEFILES", "MAKEOVERRIDES",
-                "CURDIR", "MAKECMDGOALS", "MAKE_TERMOUT", "MAKE_TERMERR"}
-NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # Makefile.include:673 (`cleanterm: export PYTERMFLAGS += …`)
 CLEANTERM_PYTERMFLAGS = "--no-reconnect --noprefix --no-repeat-command-on-empty-line"
 # makefiles/utils/ansi.mk
@@ -246,13 +241,6 @@ class TermEvaluator(FL.FlashEvaluator):
                 super().run([rule], where)
 
 
-def import_environment(v, environ: dict):
-    """Make's variables of the environment (recursive, origin environment)."""
-    for name, value in environ.items():
-        if NAME_RE.match(name) and name not in NOT_IMPORTED:
-            v.set(name, value, "recursive", origin=ENVIRONMENT)
-
-
 def check_scope(v):
     """Requests whose terminal settings are not in the data."""
     if v.get("IOTLAB_NODE").strip():
@@ -285,8 +273,9 @@ def evaluate(app_dir: str, variables: dict, environ: dict, goals=("term",),
     `termdeps` False for a target without TERMDEPS (debug, step G2B-2),
     `providers` the probes (default PROVIDERS; test.py adds PROBE_TESTS,
     step G2B-3)."""
+    E.check_environment(environ, f"open {what} with make")   # MAKEFLAGS, MFLAGS, MAKEFILES
     v = TermVariables(providers or PROVIDERS)
-    import_environment(v, environ)
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
@@ -297,11 +286,12 @@ def evaluate(app_dir: str, variables: dict, environ: dict, goals=("term",),
     def build_system():
         pipeline.prelude(ev)
         check_board(v, what)
+        P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
         P.directories(v)
         check_scope(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
-        ev.run_file(os.path.join(RIOTBASE, "build.yaml"))
+        P.late_sections(ev)
         # Makefile.include:454 (DEBUG_ELFFILE), :629 (programmer.inc.mk)
         ev.run_file(T.data_name(os.path.join(RIOTBASE, "Makefile.include"), "debug"))
         ev.run_file(F.data_name(os.path.join(RIOTBASE, "makefiles", "tools",
@@ -355,9 +345,7 @@ def terminal_environment(ev, goal: str, environ: dict) -> dict:
     v = ev.v
     env = P.exported(v, v.words("BUILD_EXPORTED"))
     env.update(P.command_line(v))
-    for name in environ:     # with Make's value, also when a Make file replaced it
-        if NAME_RE.match(name) and name not in NOT_IMPORTED and v.defined(name):
-            env[name] = v.get(name)
+    env.update(E.exported(v, environ))   # with Make's value, also when a Make file replaced it
     for targets, names in ev.exports:
         for name in names:
             if v.defined(name):
@@ -390,6 +378,7 @@ def plan_term(app_dir: str, variables: dict, goal: str, environ: dict, report=No
         v.add("PYTERMFLAGS", CLEANTERM_PYTERMFLAGS)
     lines, sh = recipe(v, goal, isatty)
     return {"recipe": lines, "shell": sh, "env": terminal_environment(ev, goal, environ),
+            "unset": E.withheld(v, environ),
             "messages": messages, "terminal": v.get("RIOT_TERMINAL").strip(),
             "termprog": v.get("TERMPROG").strip(), "data": ev.term_read}
 
@@ -427,8 +416,7 @@ def die_by(sig: int):
 
 
 def run(result: dict) -> int:
-    env = dict(os.environ)
-    env.update(result["env"])
+    env = E.child_environment(os.environ, result["env"], result.get("unset", []))
     for line in result["recipe"]:
         if not line.lstrip().startswith("@"):
             print(FL.shown(line), flush=True)

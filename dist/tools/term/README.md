@@ -110,7 +110,9 @@ them in Python with the same shell.
 Algorithm, not data (`term.py`, each part names the Make lines of the base
 it replaces): Make's variables of the environment (origin environment:
 `?=` keeps them, `=` replaces them, the command line wins; passed on with
-Make's value), the probes, the order of reading (flash, debugger, terminal
+Make's value, an unexported one such as RCFLAGS removed; shared with build,
+flash, bindist, clean and distclean in `dist/tools/cmake_gen/environment.py`
+since step g3-04), the probes, the order of reading (flash, debugger, terminal
 data of a Make file before its build data; the programmer's flash and
 debugger data after the CPU's Make file, Makefile.include:312; the terminal
 data of serial.inc.mk after it, :316; DEBUG_ELFFILE, :454), the scope checks,
@@ -194,7 +196,7 @@ python3 -m unittest discover -s dist/tools/term/tests -v
 dist/tools/migration/run_tests.py --step g2b-01-term
 ```
 
-60 tests in 6 modules (about 2.5 min, Make one at a time).
+63 tests in 6 modules (about 2.5 min; step g3-04 added the unexport test; Make one at a time).
 
 | Rule | Test classes | How |
 |---|---|---|
@@ -257,6 +259,16 @@ Mutation probe
 
 Limits
 ------
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 * Scope: three applications on nrf52840dk. Other boards (they may set the
   terminal in Make, e.g. native64) need their terminal data first.

@@ -76,3 +76,31 @@ def section(sections: dict, suffix: str) -> str:
         if title.endswith(suffix):
             return text
     raise KeyError(suffix)
+
+
+# --- the environment (step g3-04) -----------------------------------------------------
+# name -> (application, environment, command line variables); the golden
+# file environment__nrf52840dk.txt holds, per case, the digest of Make's
+# commands (makeparity.digest) of `make -n -k` with prepared packages
+ENV_CASES = {
+    "default": ("hello-world", {}, {}),
+    "cflags": ("hello-world", {"CFLAGS": "-DG3_ENV_CFLAGS"}, {}),
+    "cflags-command-line": ("hello-world", {"CFLAGS": "-DG3_ENV_CFLAGS"},
+                            {"CFLAGS": "-DG3_CLI_CFLAGS"}),
+    "develhelp-kept": ("hello-world", {"DEVELHELP": "0"}, {}),
+    "develhelp-replaced": ("hello-world", {"VERBOSE_ASSERT": "1", "DEVELHELP": "0"}, {}),
+    "ccache": ("hello-world", {"CCACHE": "ccache"}, {}),
+    "rcflags-unexported": ("hello-world", {"RCFLAGS": "-DG3_ENV_RCFLAGS"}, {}),
+    "gnrc-cflags": ("gnrc_networking", {"CFLAGS": "-DG3_ENV_CFLAGS"}, {}),
+}
+
+
+def env_golden_path() -> str:
+    return os.path.join(GOLDEN, f"environment__{BOARD}.txt")
+
+
+def env_title(case: str) -> str:
+    app, environ, variables = ENV_CASES[case]
+    words = [f"{k}={v}" for k, v in environ.items()] + [APPS[app]] + \
+        [f"{k}={v}" for k, v in variables.items()]
+    return f"## {case}: env {' '.join(words)} make -n -k"

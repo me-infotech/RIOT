@@ -152,6 +152,8 @@ generate-config-data:
 
 # Build an application without Make: CMake + Ninja from the data (step G3-1).
 # Example: just build examples/basic/hello-world nrf52840dk; VAR=VALUE as for make.
+# VAR=VALUE and the variables of the environment as for make (this applies to
+# build, flash, bindist, clean, distclean, term, debug, test; step g3-04).
 build app board *vars:
     @./dist/tools/cmake_gen/cmake_gen.py build -C {{ quote(app) }} BOARD={{ quote(board) }} {{ vars }}
 

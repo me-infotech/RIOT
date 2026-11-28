@@ -19,9 +19,13 @@ CLI = os.path.join(sample.TOOL, "flash.py")
 class Case:
     """A temporary directory with the stub tools and the image directory."""
 
-    def __init__(self, app_dir: str, variables: dict, jlink_found: bool):
+    def __init__(self, app_dir: str, variables: dict, jlink_found: bool, environ: dict = None,
+                 names: list = None):
         self.tmp = tempfile.TemporaryDirectory(prefix="g3-flash-")
         self.app_dir, self.variables = app_dir, variables
+        # variables of the environment of the case (step g3-04) and the
+        # names of the flasher environment compared
+        self.environ, self.names = dict(environ or {}), names or sample.ENV_NAMES
         self.bindirbase = os.path.join(self.tmp.name, "bin")
         self.bindir = os.path.join(self.bindirbase, sample.BOARD)
         self.stubs = sample.make_stubs(os.path.join(self.tmp.name, "stubs"))
@@ -41,13 +45,13 @@ class Case:
         argv = [sys.executable, CLI, "flash", *options, "-C", self.app_dir,
                 f"BOARD={sample.BOARD}", "-B", self.bindir] + \
             [f"{k}={v}" for k, v in self.variables.items()]
-        env = sample.environment(path or self.path, **(extra_env or {}))
+        env = sample.environment(path or self.path, **self.environ, **(extra_env or {}))
         return subprocess.run(argv, cwd=sample.RIOTBASE, env=env, capture_output=True,
                               text=True, check=False)
 
     def make(self, extra: list, extra_env=None):
         argv = sample.make_argv(self.app_dir, self.variables, self.bindirbase, extra)
-        env = sample.environment(self.path, **(extra_env or {}))
+        env = sample.environment(self.path, **self.environ, **(extra_env or {}))
         return subprocess.run(argv, cwd=sample.RIOTBASE, env=env, capture_output=True,
                               text=True, check=False)
 
@@ -67,13 +71,30 @@ class Case:
         res = self.tool("--print-env")
         if res.returncode != 0:
             raise AssertionError(res.stderr)
-        env = sample.environment(self.path)
+        env = sample.environment(self.path, **self.environ)
         for line in res.stdout.split("\n"):
             if line:
                 name, value = line.split("=", 1)
                 env[name] = value
         return [self.norm(f"{n}=[{env[n]}]") if n in env else f"{n} unset"
-                for n in sample.ENV_NAMES]
+                for n in self.names]
+
+    def flasher_environment(self) -> list:
+        """The golden form of the environment the flash without Make gives
+        the flasher (flash.py cmd_flash: environment.child_environment, so
+        a variable a Make file unexports is gone), computed in this process
+        with the environment of the case."""
+        if sample.TOOL not in sys.path:
+            sys.path.insert(0, sample.TOOL)
+        import flash as FL  # pylint: disable=import-outside-toplevel  (sets up the path)
+        import environment as E  # pylint: disable=import-outside-toplevel
+        environ = sample.environment(self.path, **self.environ)
+        result = FL.plan_flash(os.path.join(sample.RIOTBASE, self.app_dir),
+                               dict(self.variables, BOARD=sample.BOARD, BINDIR=self.bindir),
+                               environ=environ)
+        env = E.child_environment(environ, result["env"], result["unset"])
+        return [self.norm(f"{n}=[{env[n]}]") if n in env else f"{n} unset"
+                for n in self.names]
 
     def stub_run(self, tool=True) -> tuple:
         sample.fake_image(self.bindir, self.app_dir)

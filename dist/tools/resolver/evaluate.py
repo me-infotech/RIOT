@@ -34,6 +34,9 @@ from variables import keep  # noqa: E402
 
 RIOTBASE = R.RIOTBASE
 EXPORTED = "BUILD_EXPORTED"
+# the names of `unexport`: Make passes them to no sub-make or recipe, also
+# when they come from the environment (environment.py)
+UNEXPORTED = "BUILD_UNEXPORTED"
 
 # Make files included by the data that only add compiler flags (group 3,
 # build): they change no module, package, feature or CPU variable.
@@ -148,6 +151,9 @@ class Evaluator:
             elif "unexport" in rule:
                 self.v.set_words(EXPORTED, [n for n in self.v.words(EXPORTED)
                                             if n not in rule["unexport"]])
+                self.v.set_words(UNEXPORTED, self.v.words(UNEXPORTED) +
+                                 [n for n in rule["unexport"]
+                                  if n not in self.v.words(UNEXPORTED)])
             elif "include" in rule:
                 self.include(rule["include"], where)
             elif "error" in rule:
@@ -162,6 +168,9 @@ class Evaluator:
         for name in names:
             if name not in self.v.words(EXPORTED):
                 self.v.add(EXPORTED, name)
+        if any(name in self.v.words(UNEXPORTED) for name in names):
+            self.v.set_words(UNEXPORTED, [n for n in self.v.words(UNEXPORTED)
+                                          if n not in names])
 
     def _branch(self, rule: dict) -> list:
         if self.condition(rule["if"]):

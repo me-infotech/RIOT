@@ -120,7 +120,7 @@ class ScopeTest(unittest.TestCase):
 
     def test_check_environment(self):
         TT.check_environment({"MAKEFLAGS": " ", "MFLAGS": ""})
-        for name in ("MAKEFLAGS", "MFLAGS"):
+        for name in ("MAKEFLAGS", "MFLAGS", "MAKEFILES"):
             with self.subTest(name=name), self.assertRaises(OutOfScope):
                 TT.check_environment({name: "-j4"})
 

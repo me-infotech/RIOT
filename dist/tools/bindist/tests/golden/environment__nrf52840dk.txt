@@ -1,0 +1,108 @@
+# golden output of GNU Make for the environment cases of bindist (step g3-04)
+# generator: dist/tools/bindist/tests/record_environment.py
+# commit: 07f71e61f8 (git checkout, unchanged; the application copied outside it)
+# date: 2026-11-28
+# make: GNU Make 4.3
+# cp: cp (GNU coreutils) 9.4
+# environment: env -i PATH HOME LC_ALL=C; umask 022; stdout, then stderr
+#   plus the variables of the case in the environment
+# sources: mode 0644/0755, mtime 1700000000; stand-in build products (objects, ELF, binary of the build plan)
+# masked: RIOT_VERSION computed from git (not when set on the command line), git describe
+## env-dist-files [env DIST_FILES=abc/abc.c]: make -n -o all bindist [examples/advanced/bindist]
+## exit: 0
+mkdir -p bindist
+for i in abc/abc.c Makefile bin/nrf52840dk/abc/*.o bin/nrf52840dk/application_bindist/*.o ; do \
+	echo Copying $i to bindist. ; \
+	cp -a --parents $i bindist ; \
+	done
+cp -a bin/nrf52840dk/bindist.bin bindist
+echo "BINDIST_RIOT_VERSION=@RIOT_VERSION@" > bindist/Makefile.distcheck
+echo "BINDIST_GIT_HEAD=$(git -C @RIOTBASE@ describe)" >> bindist/Makefile.distcheck
+## env-dist-files [env DIST_FILES=abc/abc.c]: make -o all bindist [examples/advanced/bindist]
+## exit: 0
+Copying abc/abc.c to bindist.
+Copying Makefile to bindist.
+Copying bin/nrf52840dk/abc/abc.o to bindist.
+Copying bin/nrf52840dk/application_bindist/main.o to bindist.
+## env-dist-files [env DIST_FILES=abc/abc.c]: tree bindist/ [examples/advanced/bindist]
+Makefile file 0644 1142 698906908b2b mtime=kept
+Makefile.distcheck file 0644 (content: own section) mtime=new
+abc dir 0755 mtime=kept
+abc/abc.c file 0644 454 6818b15b7157 mtime=kept
+bin dir 0755 mtime=kept
+bin/nrf52840dk dir 0755 mtime=kept
+bin/nrf52840dk/abc dir 0755 mtime=kept
+bin/nrf52840dk/abc/abc.o file 0644 19 84aaf80464c6 mtime=kept
+bin/nrf52840dk/application_bindist dir 0755 mtime=kept
+bin/nrf52840dk/application_bindist/main.o file 0644 36 9a501adc7c36 mtime=kept
+bindist.bin file 0644 21 9a681281b48b mtime=kept
+## env-dist-files [env DIST_FILES=abc/abc.c]: file bindist/Makefile.distcheck [examples/advanced/bindist]
+BINDIST_RIOT_VERSION=@RIOT_VERSION@
+BINDIST_GIT_HEAD=@GIT_DESCRIBE@
+## env-riot-version [env RIOT_VERSION=9.9-test]: make -n -o all bindist [examples/advanced/bindist]
+## exit: 0
+mkdir -p bindist
+for i in Makefile bin/nrf52840dk/abc/*.o bin/nrf52840dk/application_bindist/*.o ; do \
+	echo Copying $i to bindist. ; \
+	cp -a --parents $i bindist ; \
+	done
+cp -a bin/nrf52840dk/bindist.bin bindist
+echo "BINDIST_RIOT_VERSION=9.9-test" > bindist/Makefile.distcheck
+echo "BINDIST_GIT_HEAD=$(git -C @RIOTBASE@ describe)" >> bindist/Makefile.distcheck
+## env-riot-version [env RIOT_VERSION=9.9-test]: make -o all bindist [examples/advanced/bindist]
+## exit: 0
+Copying Makefile to bindist.
+Copying bin/nrf52840dk/abc/abc.o to bindist.
+Copying bin/nrf52840dk/application_bindist/main.o to bindist.
+## env-riot-version [env RIOT_VERSION=9.9-test]: tree bindist/ [examples/advanced/bindist]
+Makefile file 0644 1142 698906908b2b mtime=kept
+Makefile.distcheck file 0644 (content: own section) mtime=new
+bin dir 0755 mtime=kept
+bin/nrf52840dk dir 0755 mtime=kept
+bin/nrf52840dk/abc dir 0755 mtime=kept
+bin/nrf52840dk/abc/abc.o file 0644 19 84aaf80464c6 mtime=kept
+bin/nrf52840dk/application_bindist dir 0755 mtime=kept
+bin/nrf52840dk/application_bindist/main.o file 0644 36 9a501adc7c36 mtime=kept
+bindist.bin file 0644 21 9a681281b48b mtime=kept
+## env-riot-version [env RIOT_VERSION=9.9-test]: file bindist/Makefile.distcheck [examples/advanced/bindist]
+BINDIST_RIOT_VERSION=9.9-test
+BINDIST_GIT_HEAD=@GIT_DESCRIBE@
+## env-command-line [env RIOT_VERSION=9.9-test]: make -n -o all bindist [examples/advanced/bindist RIOT_VERSION=9.9-cli]
+## exit: 0
+mkdir -p bindist
+for i in Makefile bin/nrf52840dk/abc/*.o bin/nrf52840dk/application_bindist/*.o ; do \
+	echo Copying $i to bindist. ; \
+	cp -a --parents $i bindist ; \
+	done
+cp -a bin/nrf52840dk/bindist.bin bindist
+echo "BINDIST_RIOT_VERSION=9.9-cli" > bindist/Makefile.distcheck
+echo "BINDIST_GIT_HEAD=$(git -C @RIOTBASE@ describe)" >> bindist/Makefile.distcheck
+## env-command-line [env RIOT_VERSION=9.9-test]: make -o all bindist [examples/advanced/bindist RIOT_VERSION=9.9-cli]
+## exit: 0
+Copying Makefile to bindist.
+Copying bin/nrf52840dk/abc/abc.o to bindist.
+Copying bin/nrf52840dk/application_bindist/main.o to bindist.
+## env-command-line [env RIOT_VERSION=9.9-test]: tree bindist/ [examples/advanced/bindist RIOT_VERSION=9.9-cli]
+Makefile file 0644 1142 698906908b2b mtime=kept
+Makefile.distcheck file 0644 (content: own section) mtime=new
+bin dir 0755 mtime=kept
+bin/nrf52840dk dir 0755 mtime=kept
+bin/nrf52840dk/abc dir 0755 mtime=kept
+bin/nrf52840dk/abc/abc.o file 0644 19 84aaf80464c6 mtime=kept
+bin/nrf52840dk/application_bindist dir 0755 mtime=kept
+bin/nrf52840dk/application_bindist/main.o file 0644 36 9a501adc7c36 mtime=kept
+bindist.bin file 0644 21 9a681281b48b mtime=kept
+## env-command-line [env RIOT_VERSION=9.9-test]: file bindist/Makefile.distcheck [examples/advanced/bindist RIOT_VERSION=9.9-cli]
+BINDIST_RIOT_VERSION=9.9-cli
+BINDIST_GIT_HEAD=@GIT_DESCRIBE@
+## env-bindirbase [env BINDIRBASE=@TMP@/elsewhere]: make -n -o all bindist [examples/advanced/bindist]
+## exit: 0
+mkdir -p bindist
+for i in Makefile bin/nrf52840dk/abc/*.o bin/nrf52840dk/application_bindist/*.o ; do \
+	echo Copying $i to bindist. ; \
+	cp -a --parents $i bindist ; \
+	done
+cp -a bin/nrf52840dk/bindist.bin bindist
+echo "BINDIST_RIOT_VERSION=@RIOT_VERSION@" > bindist/Makefile.distcheck
+echo "BINDIST_GIT_HEAD=$(git -C @RIOTBASE@ describe)" >> bindist/Makefile.distcheck
+## end

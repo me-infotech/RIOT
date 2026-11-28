@@ -99,6 +99,16 @@ still say `make debug` (D10, R4 deferred).
 Deviations from Make and limits (decided 2026-11-22)
 ----------------------------------------------------
 
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
+
 * **D5** No combined `make flash debug`: two calls.
 * **D7** On an error the message is printed without Make's `make: ***`
   line; `warning:`/`error:` instead of Make's `<file>:<line>:`.

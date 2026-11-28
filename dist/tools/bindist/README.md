@@ -154,7 +154,7 @@ python3 -m unittest discover -s dist/tools/bindist/tests -v
 dist/tools/migration/run_tests.py --step g3-03-bindist
 ```
 
-49 tests in 5 modules (about 35 s, Make one at a time; 1 skipped without
+54 tests in 6 modules (about 40 s; step g3-04 added `test_environment`; Make one at a time; 1 skipped without
 arm-none-eabi-gcc).
 
 | Rule | Test classes | How |
@@ -209,8 +209,32 @@ restored from the copy and compared by SHA-256 afterwards; data mutations
 regenerate the adapter, which is restored from its copy too; git status
 unchanged).
 
+Variables of the environment (step g3-04)
+------------------------------------------
+
+`bindist.py` takes the variables of the environment as Make does, with
+`dist/tools/cmake_gen/environment.py` (rules: cmake_gen README): the
+evaluation imports them, the recipe gets them with Make's value (an
+unexported one is removed), the build reads the same environment;
+MAKEFLAGS/MFLAGS: exit 3. `tests/test_environment.py` against
+`tests/golden/environment__nrf52840dk.txt` (`tests/record_environment.py`,
+git checkout of 07f71e61f8): `DIST_FILES=abc/abc.c` (the application's `+=`
+appends), `RIOT_VERSION=9.9-test` (`?=`), the same with
+`RIOT_VERSION=9.9-cli` on the command line (wins), `BINDIRBASE` elsewhere:
+commands 4/4, output, tree and Makefile.distcheck 3/3.
+
 Limits
 ------
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 * Scope: one application on nrf52840dk. Another application with
   DIST_FILES/BIN_USEMODULE needs its application data (G0-1); another board

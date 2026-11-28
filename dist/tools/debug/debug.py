@@ -56,6 +56,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "term"))
 import term as TM  # noqa: E402  (sets up the import path)
 import termdata as T  # noqa: E402
 import flash as FL  # noqa: E402
+import environment as E  # noqa: E402
 from buildeval import OutOfScope, ResolveError, rel  # noqa: E402
 
 GOALS = ("debug", "debug-server", "debug-client")
@@ -129,6 +130,7 @@ def plan_debug(app_dir: str, variables: dict, goal: str, environ: dict, report=N
         raise ResolveError(f"FLASHFILE is not defined for this board: {v.get('BOARD').strip()}")
     lines, sh = recipe(v, goal, isatty)
     return {"recipe": lines, "shell": sh, "env": TM.terminal_environment(ev, goal, environ),
+            "unset": E.withheld(v, environ),
             "messages": messages, "data": ev.term_read}
 
 

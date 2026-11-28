@@ -15,10 +15,13 @@
       writes riot-build.cmake, plan.json and compile_commands.json
 
 Inputs: the YAML data of the repository (resolver of G0-2, build data,
-module data, package data) and the toolchain probes. Nothing here runs or
-reads make or a Make file. VAR=VALUE are command line variables as for
-make (e.g. BUILD_DIR=…, WERROR=0). Exit status: 0; 1 usage or a failed
-command; 2 an error of the configuration; 3 the request is outside the data.
+module data, package data), the toolchain probes and, as for Make, the
+variables of the environment (environment.py; `plan` reads them when CMake
+runs it, i.e. on every `build`). Nothing here runs or reads make or a Make
+file. VAR=VALUE are command line variables as for make (e.g. BUILD_DIR=…,
+WERROR=0); they win over the environment. Exit status: 0; 1 usage or a
+failed command; 2 an error of the configuration; 3 the request is outside
+the data (also MAKEFLAGS or MFLAGS in the environment).
 """
 
 from __future__ import annotations
@@ -35,6 +38,7 @@ sys.path.insert(0, HERE)
 
 # pylint: disable=wrong-import-position
 import emit  # noqa: E402
+import environment as E  # noqa: E402
 import pkg_prepare  # noqa: E402
 import plan as P  # noqa: E402
 from buildeval import OutOfScope, ResolveError, RIOTBASE  # noqa: E402
@@ -77,7 +81,7 @@ def cmd_plan(args, variables: dict) -> int:
     def prepare(spec):
         if not args.no_packages:
             pkg_prepare.prepare(spec, RIOTBASE)
-    result = P.build_plan(args.app, variables, prepare)
+    result = P.build_plan(args.app, variables, prepare, dict(os.environ))
     out_dir = os.path.dirname(os.path.abspath(args.cmake or args.json or
                                               os.path.join(variables["BINDIR"], "x")))
     os.makedirs(out_dir, exist_ok=True)
@@ -124,6 +128,7 @@ def cmd_build(args, variables: dict) -> int:
 def main(argv=None) -> int:
     args, variables = parse(sys.argv[1:] if argv is None else argv)
     try:
+        E.check_environment(os.environ, "build with make")
         if args.command == "plan":
             return cmd_plan(args, variables)
         if args.command == "generate":

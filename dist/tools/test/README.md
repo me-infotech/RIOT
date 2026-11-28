@@ -76,7 +76,7 @@ between there and its former place reads it.
 | RIOTPROJECT (Makefile.include:66) | `probe_riotproject` | A2, D2, D3, P2 |
 | DLCACHE_DIR, PYTHONPATH (Makefile.include:72, :138), abspath (setup_dirs.inc.mk:33, :39) | `directories` | D2, A7, P2 (`environment`) |
 | docker branch (tests.inc.mk:26-28, docker.inc.mk:31-33, :41-46), TEST_DEPS (tests.inc.mk:31) | `in_docker_goal`, `check_scope` | A3, P3 (`docker`) |
-| MAKEFLAGS of the environment | `check_environment` | A3, A8 |
+| MAKEFLAGS, MFLAGS, MAKEFILES of the environment | `check_environment` (`environment.check_environment`, shared since step g3-04; MAKEFILES: decision 2026-11-28) | A3, A8 |
 | loop (tests.inc.mk:32-34), `$(Q)` (Makefile.include:270-274) | `recipe_test`, `quiet` | A4, P1-P2 (`two`, `executor`, `quiet0`, `fails`) |
 | test/available (tests.inc.mk:37-48) | `recipe_available` | A5, P1-P2 (`available*`, `whitelist-*`, `blacklist-*`) |
 | MAKEFLAGS/MFLAGS/MAKELEVEL (GNU Make 4.3, Makefile.include:3, :82-101, :272) | `makeflags`, `quote_for_env` | A6, P2 (`quoting`, `quiet0`), R1 |
@@ -93,6 +93,16 @@ cases are in `tests/tsample.py`. Run: `dist/tools/migration/run_tests.py
 --step g2b-03-test`.
 
 ## Deviations and limits
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 - **Script environment (decision B, 2026-11-22):** the parity is for the
   variables the scripts read (`TEST_READS` in `tests/tsample.py`:

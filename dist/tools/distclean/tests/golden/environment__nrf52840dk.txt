@@ -1,0 +1,44 @@
+# golden output of GNU Make for the environment cases of distclean (step g3-04)
+# generator: dist/tools/clean/tests/record_environment.py
+# commit: 07f71e61f8 (git checkout, unchanged; the applications copied outside it)
+# date: 2026-11-28
+# make: GNU Make 4.3
+# environment: env -i PATH HOME LC_ALL=C GIT_ALLOW_PROTOCOL=file; umask 022; stdout, then stderr
+#   plus the variables of the case in the environment
+## env-bindirbase: env BINDIRBASE=@TMP@/elsewhere make -n distclean [examples/basic/hello-world]
+## exit: 0
+"make" -C @RIOTBASE@/pkg/cmsis/ distclean 
+rm -rf @TMP@/elsewhere/nrf52840dk/pkg-build/cmsis
+rm -rf @RIOTBASE@/build/pkg/cmsis
+"make" -C @RIOTBASE@/pkg/mpaland-printf/ distclean 
+rm -rf @TMP@/elsewhere/nrf52840dk/pkg-build/mpaland-printf
+rm -rf @RIOTBASE@/build/pkg/mpaland-printf
+rm -rf @TMP@/elsewhere
+## env-pkgdirbase: env PKGDIRBASE=@TMP@/pkg make -n distclean [examples/basic/hello-world]
+## exit: 0
+"make" -C @RIOTBASE@/pkg/cmsis/ distclean 
+rm -rf @APPDIR@/bin/nrf52840dk/pkg-build/cmsis
+rm -rf @TMP@/pkg/cmsis
+"make" -C @RIOTBASE@/pkg/mpaland-printf/ distclean 
+rm -rf @APPDIR@/bin/nrf52840dk/pkg-build/mpaland-printf
+rm -rf @TMP@/pkg/mpaland-printf
+rm -rf @APPDIR@/bin
+## env-command-line: env PKGDIRBASE=@TMP@/pkg make -n distclean [examples/basic/hello-world PKGDIRBASE=@TMP@/cli]
+## exit: 0
+"make" -C @RIOTBASE@/pkg/cmsis/ distclean 
+rm -rf @APPDIR@/bin/nrf52840dk/pkg-build/cmsis
+rm -rf @TMP@/cli/cmsis
+"make" -C @RIOTBASE@/pkg/mpaland-printf/ distclean 
+rm -rf @APPDIR@/bin/nrf52840dk/pkg-build/mpaland-printf
+rm -rf @TMP@/cli/mpaland-printf
+rm -rf @APPDIR@/bin
+## env-in-source-packages: env PKG_BUILD_OUT_OF_SOURCE=0 make -n distclean [examples/basic/hello-world]
+## exit: 0
+"make" -C @RIOTBASE@/pkg/cmsis/ distclean 
+test -d @APPDIR@/bin/nrf52840dk/pkg/cmsis && git -C @APPDIR@/bin/nrf52840dk/pkg/cmsis --git-dir=.git --work-tree=. clean -xdff '**' -e '.pkg-state.git*'
+rm -rf @APPDIR@/bin/nrf52840dk/pkg/cmsis
+"make" -C @RIOTBASE@/pkg/mpaland-printf/ distclean 
+test -d @APPDIR@/bin/nrf52840dk/pkg/mpaland-printf && git -C @APPDIR@/bin/nrf52840dk/pkg/mpaland-printf --git-dir=.git --work-tree=. clean -xdff '**' -e '.pkg-state.git*'
+rm -rf @APPDIR@/bin/nrf52840dk/pkg/mpaland-printf
+rm -rf @APPDIR@/bin
+## end

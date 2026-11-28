@@ -189,7 +189,7 @@ python3 -m unittest discover -s dist/tools/clean/tests -v
 dist/tools/migration/run_tests.py --step g2c-01-clean
 ```
 
-52 tests in 5 modules (about 35 s; make, just, cmake, ninja, git; one
+54 tests in 6 modules (about 40 s; step g3-04 added `test_environment`; make, just, cmake, ninja, git; one
 build at a time with `-j 1`).
 
 | Rule | Test classes | How |
@@ -245,8 +245,36 @@ restored from the copy and compared by SHA-256 afterwards; X1 regenerates
 the adapter, which is restored from its copy too; run with HOME set to a
 temporary directory, so S2 and S4 could not reach the real home directory).
 
+Variables of the environment (step g3-04)
+------------------------------------------
+
+`clean.py clean` and `clean.py distclean` take the variables of the
+environment as Make does (`BINDIRBASE=/x just clean …` = `BINDIRBASE=/x make
+clean …`), with `dist/tools/cmake_gen/environment.py` (rules: cmake_gen
+README): the evaluation imports them, the sub-make of each package gets them
+with Make's value (`plan.passed_on`); the safety rules S1-S5 apply to the
+values from the environment as to those of the command line.
+MAKEFLAGS/MFLAGS: exit 3, nothing removed. Tests against golden files of
+`make -n clean`/`make -n distclean` with the variables in the environment
+(`tests/record_environment.py`, git checkout of 07f71e61f8):
+`tests/test_environment.py` (clean: `BINDIRBASE` `?=`, command line wins,
+`SCANBUILD_OUTPUTDIR` replaced by scan-build's `=`, `PKG_BUILD_OUT_OF_SOURCE=0`
+reaches the package sub-makes: plan and `-n` 4/4; MAKEFLAGS for both goals)
+and `../distclean/tests/test_distclean_environment.py` (distclean:
+`BINDIRBASE`, `PKGDIRBASE`, command line wins, in-source packages: 4/4).
+
 Limits
 ------
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 * Scope: three applications on nrf52840dk; another board or application
   needs its build data (G3-1) and application data (G0-1).
@@ -402,7 +430,7 @@ python3 -m unittest discover -s dist/tools/distclean/tests -t dist/tools/distcle
 dist/tools/migration/run_tests.py --step g2c-02-distclean
 ```
 
-37 tests in 5 modules (about 40 s; make, just, cmake, ninja, git; one build
+38 tests in 6 modules (about 50 s; step g3-04 added `test_distclean_environment`; make, just, cmake, ninja, git; one build
 at a time with `-j 1`). The test helpers (`dsample.py`) build on the sample
 of G2C-1; the no-Make detectors are those of G2C-1.
 
@@ -462,6 +490,16 @@ temporary directory; the distclean tests, for clean.py also the clean tests).
 
 Limits
 ------
+
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.
 
 * Scope and exit 3 as for `clean` (three applications on nrf52840dk,
   PKG_SOURCE_LOCAL, packages without package data).

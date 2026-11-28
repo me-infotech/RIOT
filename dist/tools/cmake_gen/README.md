@@ -206,7 +206,7 @@ python3 -m unittest discover -s dist/tools/cmake_gen/tests -v
 dist/tools/migration/run_tests.py --step g3-01-all
 ```
 
-97 tests in 9 modules (about 16 s; 2 skipped without toolchain/network).
+116 tests in 10 modules (about 22 s; step g3-04 added `test_environment`; 2 skipped without toolchain/network).
 
 | Rule | Test classes | How |
 |---|---|---|
@@ -262,6 +262,112 @@ Mutation probe (each file copied before the change, restored from the copy)
 
 23/23 defects detected (2026-11-21; each file restored from its copy, compared byte by byte afterwards; the regenerated sys/ztimer/Makefile regenerated again from the restored YAML).
 
+Variables of the environment (step g3-04)
+------------------------------------------
+
+`just build` (and `just flash`, `just bindist`, `just clean`, `just
+distclean`, `just term`, `just debug`, `just test`) take the variables of the
+environment as GNU Make 4.3 does without `-e`
+(`CFLAGS=-DX just build …` = `CFLAGS=-DX make …`). One module,
+`environment.py`, used by all of them:
+
+| Make's rule | `environment.py` / caller |
+|---|---|
+| every variable of the environment is a variable of origin `environment` (recursive): `?=` keeps it, `=`/`:=` replace it, `+=` appends | `import_environment`, before the command line variables |
+| a command line variable wins | `Variables.command_line` (unchanged) |
+| not taken: SHELL, MAKEFLAGS, MFLAGS, MAKELEVEL, MAKEFILES, MAKEOVERRIDES, CURDIR, MAKECMDGOALS, MAKE_TERMOUT, MAKE_TERMERR, names that are no Make names | `NOT_IMPORTED`, `NAME_RE` |
+| exported to recipes and sub-makes with Make's value, also when a Make file replaced it | `exported`; sub-makes: `plan.passed_on` (build, clean's packages) |
+| `unexport` (makefiles/vars.build.yaml RCFLAGS, Makefile.base:14 DIRS) wins, also for the environment: not passed on, removed from a recipe's environment | `BUILD_UNEXPORTED` (resolver/evaluate.py), `withheld`, `child_environment` |
+| MAKEFLAGS/MFLAGS in the environment (a call from inside make: Make merges their options and variables) | `check_makeflags`: exit 3, as decided for `just test` (2026-11-22), for term and debug too (2026-11-28) |
+| MAKEFILES in the environment (Make reads those Make files first) | `check_makefiles`: exit 3 with a hint (decision 2026-11-28) |
+
+Order of build.yaml (step g3-04, decision A): Make includes build.mk's
+`flags` section at Makefile.include:266, before the dependency resolution
+(:303), the other sections after it. `plan.early_sections` runs `flags`
+between the resolver's prelude and its dependency resolution,
+`plan.late_sections` the rest where build.yaml was run before (build, flash,
+bindist, clean, distclean, term, debug, test); `buildeval.select_sections`
+picks the rules of a section. The resolver's own CLI (`info-*`, G0-2) is
+unchanged.
+
+`cmake_gen.py plan` reads its environment when CMake runs it at configure
+time; `just build` configures on every call, so each call sees its own
+environment, as Make does.
+
+Parity: `tests/golden/environment__nrf52840dk.txt`
+(`tests/record_environment.py`, `git archive 07f71e61f8`, GNU Make 4.3,
+packages stood in by empty files) holds per case Make's exit status, the
+number of objects, the SHA-256 of the normalised commands
+(`makeparity.digest`, the parts `compare()` compares) and the application's
+compile commands. The digest of the case `default` equals the one of the
+full golden file of G3-1.
+
+| Case (environment) | Make's rule | plan = Make |
+|---|---|---|
+| `CFLAGS=-DG3_ENV_CFLAGS` (hello-world, gnrc_networking) | `+=` appends to it, sub-makes get it | yes (2/2) |
+| same, `CFLAGS=-DG3_CLI_CFLAGS` on the command line | command line wins | yes |
+| `DEVELHELP=0` | `?=` of the application keeps it | yes |
+| `VERBOSE_ASSERT=1 DEVELHELP=0` | `:=` (build.mk flags section) replaces it, before the dependency resolution (mpu_stack_guard) | yes |
+| `CCACHE=ccache` | passed on to the sub-make of every module | yes |
+| `RCFLAGS=-DG3_ENV_RCFLAGS` | unexported: no module sees it (= default) | yes |
+
+Tests: `tests/test_environment.py` (V1-V7: assignments, command line,
+not imported, export/unexport, MAKEFLAGS exit 3, parity, the command line
+tool and CMake read the environment); per command `test_environment.py`
+in `dist/tools/flash`, `bindist`, `clean`, `distclean`
+(`test_distclean_environment.py`) against their own golden files, and
+`dist/tools/term/tests/test_algorithm.py` (unexported variable withheld).
+Mutation probe: see the table of step g3-04 below.
+
+Mutation probe of step g3-04 (2026-11-28; M20-M22 for the order of decision A; each file copied before the change, restored
+from the copy, SHA-256 compared: all identical; suites: the environment tests of
+cmake_gen, flash, bindist, clean, distclean and test_algorithm of term and test):
+
+| | File | Deliberate defect | Failing tests |
+|---|---|---|---|
+| M1 | environment.py | environment not imported | cmake_gen failures=16; flash failures=3; bindist failures=2; clean failures=2; distclean failures=3; term failures=2, errors=1; test failures=1 |
+| M2 | environment.py | environment imported as command line (wins over =, :=) | cmake_gen failures=10; flash failures=2; bindist failures=1; clean failures=1; term failures=4; test failures=1 |
+| M3 | plan.py | environment after the command line (build) | cmake_gen failures=6 |
+| M4 | environment.py | export with the environment's value, not Make's | cmake_gen failures=1; flash failures=1; term failures=1; test failures=1 |
+| M5 | environment.py | unexport ignored for the environment | cmake_gen failures=1; term failures=1 |
+| M6 | environment.py | withheld empty (unexported stays in the recipe environment) | cmake_gen failures=1; flash failures=1; term failures=1 |
+| M7 | environment.py | child_environment keeps unset | cmake_gen failures=1; flash failures=1; term failures=1 |
+| M8 | plan.py | sub-makes get only the exported variables | cmake_gen failures=2; clean failures=1; distclean failures=1 |
+| M9 | plan.py | Makefile.base without unexport DIRS | cmake_gen failures=1 |
+| M10 | resolver/evaluate.py | unexport rule not recorded | cmake_gen failures=2; flash failures=1; term failures=1 |
+| M11 | environment.py | MAKEFLAGS not checked | cmake_gen failures=5; flash failures=2; bindist failures=2; clean failures=4; test failures=3 |
+| M12 | environment.py | NOT_IMPORTED empty | cmake_gen failures=1; term failures=1 |
+| M13 | cmake_gen.py | cmake_gen plan without the environment | cmake_gen failures=2 |
+| M14 | flash/flash.py | flash.py without the environment | flash failures=1 |
+| M15 | bindist/bindist.py | bindist.py without the environment | bindist failures=2 |
+| M16 | clean/clean.py | clean.py without the environment | clean failures=2; distclean failures=3 |
+| M17 | clean/clean.py | clean: package sub-makes without the environment | clean failures=1; distclean failures=1 |
+| M18 | flash/flash.py | flasher environment without the variables of the environment | flash failures=1 (after adding the case env-replaced-passed-on; first run: not detected) |
+| M19 | bindist/bindist.py | bindist recipe environment without the variables of the environment | bindist errors=1 |
+
+| M20 | plan.py | `flags` section after the dependency resolution (the former order) | cmake_gen 2 |
+| M21 | plan.py | `flags` section run again after the resolution | cmake_gen 15 |
+| M22 | buildeval.py | `select_sections` ignores the section marks | cmake_gen 17, flash 6, term 3 |
+| M23 | environment.py | MAKEFILES not checked | cmake_gen 5, flash 1, bindist 1, clean 2, term 2, debug 3, test 1 |
+| M24 | term/term.py | term/debug without the environment check | term 6, debug 9 |
+
+24/24 defects detected.
+
+Decisions and deviations of step g3-04 (for review; file:line in this branch):
+
+| # | Decision / deviation | Where |
+|---|---|---|
+| D1 | the environment is taken as GNU Make 4.3 without `-e` takes it | `environment.py:46` `import_environment`, called before the command line variables (`plan.py`, `flash.py`, `bindist.py`, `clean.py`, `term.py` `evaluate`) |
+| D2 | not imported: SHELL, MAKEFLAGS, MFLAGS, MAKELEVEL, MAKEFILES, MAKEOVERRIDES, CURDIR, MAKECMDGOALS, MAKE_TERMOUT, MAKE_TERMERR, non-Make names | `environment.py:37-39` |
+| D3 | exported with Make's value; `unexport` wins and removes it from the recipe | `environment.py:54`, `:62`, `:69`; `resolver/evaluate.py:39`, `:154`; `plan.py:173` (sub-makes), `plan.py:210` (Makefile.base:14 `unexport DIRS`) |
+| D4 | MAKEFLAGS/MFLAGS → exit 3 (build, flash, bindist, clean, distclean, term, debug, test) | `environment.py:96`; callers `cmake_gen.py:131`, `flash.py:378`, `bindist.py:261`, `clean.py:435`, `term.py:276` (term, debug, test), `test.py:208` |
+| D5 | MAKEFILES → exit 3 with a hint (same callers) | `environment.py:86` |
+| D6 | build.mk `flags` section before the dependency resolution (decision A) | `plan.py:125-140`, `buildeval.py:76`; callers in `plan.py`, `flash.py`, `bindist.py`, `clean.py`, `term.py` |
+| D7 | clean data read at Makefile.include:211, before `flags` | `clean.py:131` |
+| D8 | deviation: `$(…)` in a value of the environment is not expanded (only `${…}`) | `environment.py:46`; Limits below |
+| D9 | `BINDIR`/`BINDIRBASE` from the environment as on the command line: the build directory of `just build` stays `<app>/bin/cmake-<board>` (unchanged decision of G3-1) | `cmake_gen.py` `builddir`, `flash.py` `builddir` |
+| D10 | not part of this step: the resolver's own CLI (`info-*`) ignores the environment (group 2A) | `dist/tools/resolver/README.md` Limits |
+
 Limits
 ------
 
@@ -278,3 +384,12 @@ Limits
   missing compiler fails at the first compile).
 * The link order equals `find | sort` in the C locale (as the goldens);
   Make in another locale may order differently.
+* **Environment, deviation (decision of 2026-11-28, point 2):** a value
+  from the environment is expanded with the data's `${NAME}` syntax only
+  (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make
+  also expands `$(NAME)` and functions such as `$(shell …)` in it when the
+  variable is used. `X='$(Y)' just …` differs from `X='$(Y)' make …`.
+* **Environment, exit 3 (decisions of 2026-11-22 and 2026-11-28, points 3
+  and 4):** MAKEFLAGS or MFLAGS (`environment.py:96`) and MAKEFILES
+  (`environment.py:86`) in the environment stop with exit 3 and a hint;
+  Make would merge their options/variables or read the Make files named.

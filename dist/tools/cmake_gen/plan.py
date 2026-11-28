@@ -6,8 +6,9 @@ Make's target `all` runs, computed from data only.
 Inputs: the resolved state of the resolver of G0-2 (modules, packages,
 features, CPU), the build data (`build.yaml`, `*.build.yaml`), the module
 data (`module.yaml`, the source of the generated module Makefiles), the
-package data (`pkg.yaml`, `*.pkg.yaml`) and the toolchain probes. No Make
-file is opened and make is never run.
+package data (`pkg.yaml`, `*.pkg.yaml`), the toolchain probes and, as for
+Make, the variables of the environment (environment.py). No Make file is
+opened and make is never run.
 
 What is data and what is algorithm: the data says what each Make file
 contributes (flags, include paths, sources, directories, packages); the
@@ -25,6 +26,8 @@ well:
                                    compile commands)
   exported                         `export` of the variables to sub-makes
                                    (list in makefiles/vars.build.yaml)
+  passed_on                        what a sub-make finds in its environment:
+                                   those and the variables of the environment
   packages                         Makefile.include:742-748 (pkg-prepare,
                                    pkg-build), cpu/nrf5x_common/Makefile.include:15
   link, binfile, print-size        Makefile.include:641-700
@@ -39,6 +42,7 @@ import os
 import shlex
 
 import buildeval
+import environment as E
 import toolchain
 from buildeval import (OutOfScope, ResolveError, BuildEvaluator, BuildVariables,  # noqa: F401
                        rel, RIOTBASE)
@@ -114,10 +118,33 @@ def directories(v):
         v.command_line(name, path)   # `override … := $(abspath …)`
 
 
-def evaluate_application(app_dir: str, variables: dict):
-    """Resolve and evaluate the build data of the application; returns the
-    evaluator with the variables of Make's top level after parsing."""
+BUILD_DATA = os.path.join(RIOTBASE, "build.yaml")
+# the sections of build.yaml (build.mk) that Makefile.include includes
+# before the dependency resolution (:266 `flags`, before :303); the others
+# follow it
+EARLY_SECTIONS = ("flags",)
+
+
+def early_sections(ev):
+    """build.mk's sections before the dependency resolution
+    (Makefile.include:266): e.g. `DEVELHELP := 1` of VERBOSE_ASSERT=1 is
+    seen by the dependencies (cpu/cortexm_common/Makefile.dep:27)."""
+    ev.run_file(BUILD_DATA, sections=EARLY_SECTIONS)
+
+
+def late_sections(ev):
+    """build.mk's other sections, after the resolution (board, toolchain,
+    version, files, link, vars, header)."""
+    names = [r["section"] for r in ev.load(BUILD_DATA) if "section" in r]
+    ev.run_file(BUILD_DATA, sections=[n for n in names if n not in EARLY_SECTIONS])
+
+
+def evaluate_application(app_dir: str, variables: dict, environ: dict = None):
+    """Resolve and evaluate the build data of the application (`environ`:
+    the environment, None for none); returns the evaluator with the
+    variables of Make's top level after parsing."""
     v = BuildVariables(PROVIDERS)
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
@@ -127,10 +154,11 @@ def evaluate_application(app_dir: str, variables: dict):
 
     def build_system():
         pipeline.prelude(ev)                       # resolver, G0-2
+        early_sections(ev)                         # Makefile.include:266
         pipeline.application(ev, info_goal=False)  # resolver, G0-2
         directories(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
-        ev.run_file(os.path.join(RIOTBASE, "build.yaml"))
+        late_sections(ev)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access
     return ev
 
@@ -140,6 +168,16 @@ def exported(v, names: list) -> dict:
     makefiles/vars.build.yaml), expanded: what a sub-make finds in its
     environment."""
     return {name: v.get(name) for name in names if v.defined(name)}
+
+
+def passed_on(v, env: dict, names: list) -> dict:
+    """The environment of a sub-make of this make: what this make found in
+    its environment (`env`; the variables of the environment and the
+    exported ones of the parent), with this make's values, and its exported
+    variables (`names`)."""
+    unexported = v.words(E.UNEXPORTED)
+    return {**{name: v.get(name) for name in env if v.defined(name) and name not in unexported},
+            **exported(v, names)}
 
 
 def command_line(v) -> dict:
@@ -169,6 +207,7 @@ def makefile_base(v, curdir: str) -> dict:
     """Makefile.base:16-150 at the point where a module Makefile includes it:
     the module name, its sources and objects, the compile commands and the
     sub-directories. Returns the module."""
+    v.set_words(E.UNEXPORTED, v.words(E.UNEXPORTED) + ["DIRS"])   # Makefile.base:14
     dirs = sorted(set(os.path.normpath(os.path.join(curdir, d)) for d in v.words("DIRS")))
     module = v.get("MODULE").strip() or os.path.basename(curdir)
     v.set("MODULE", module, "conditional")
@@ -241,7 +280,7 @@ def walk_module(env: dict, cmdline: dict, curdir: str, data_file: str, extra: di
     module = found[0]
     module["data"] = rel(data_file)
     modules.append(module)
-    sub_env = {**env, **exported(v, names)}
+    sub_env = passed_on(v, env, names)
     for directory in module["dirs"]:
         walk_module(sub_env, cmdline, directory,
                     os.path.join(directory, R.MODULE_DATA), {}, modules, read, names)
@@ -277,19 +316,20 @@ def package(env: dict, cmdline: dict, make_file: str, curdir: str, read: list,
     if get("PKG_BUILD_MODULE_FILE"):
         build = {"dir": get("PKG_BUILD_MODULE_DIR"),
                  "data": R.module_yaml_name(get("PKG_BUILD_MODULE_FILE")),
-                 "env": {**env, **exported(v, names)}}
+                 "env": passed_on(v, env, names)}
     return spec, build
 
 
 # --- the plan ---------------------------------------------------------------------------
-def build_plan(app_dir: str, variables: dict, prepare=None) -> Plan:
-    """The plan of `make all` for the application and board of `variables`.
-    `prepare(spec)` is called for each package before its modules are
-    evaluated (the package step: sources must exist, as for Make)."""
-    ev = evaluate_application(app_dir, variables)
+def build_plan(app_dir: str, variables: dict, prepare=None, environ: dict = None) -> Plan:
+    """The plan of `make all` for the application and board of `variables`
+    and the environment `environ` (None: none). `prepare(spec)` is called
+    for each package before its modules are evaluated (the package step:
+    sources must exist, as for Make)."""
+    ev = evaluate_application(app_dir, variables, environ)
     v = ev.v
     names = v.words("BUILD_EXPORTED")
-    env, cmdline = exported(v, names), command_line(v)
+    env, cmdline = passed_on(v, E.exported(v, environ), names), command_line(v)
     read = list(ev.read)
     modules: list = []
     packages = []

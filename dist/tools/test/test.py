@@ -75,6 +75,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "term"))
 import term as TM  # noqa: E402  (sets up the import path)
 import termdata as T  # noqa: E402
 import flash as FL  # noqa: E402
+import environment as E  # noqa: E402
 from buildeval import OutOfScope, ResolveError, rel, RIOTBASE  # noqa: E402
 
 GOALS = ("test", "test/available")
@@ -202,11 +203,9 @@ def makeflags(v, command_line: list, environ: dict) -> dict:
 
 def check_environment(environ: dict):
     """Make merges MAKEFLAGS and MFLAGS of its environment (a call from
-    inside make): not converted (exit 3)."""
-    for name in ("MAKEFLAGS", "MFLAGS"):
-        if environ.get(name, "").strip():
-            raise OutOfScope(f"{name} is set in the environment ({environ[name].strip()}); "
-                             "run the tests with make")
+    inside make) and MAKEFILES: not converted (exit 3,
+    environment.check_environment)."""
+    E.check_environment(environ, "run the tests with make")
 
 
 # --- plan -----------------------------------------------------------------------
@@ -238,7 +237,8 @@ def plan_test(app_dir: str, command_line: list, goal: str, environ: dict, report
     env.update(makeflags(v, command_line, environ))
     if isatty(1) and isatty(2):                 # GNU Make 4.3 (output to a terminal)
         env["MAKE_TERMOUT"] = env["MAKE_TERMERR"] = os.ttyname(1)
-    return {"recipe": lines, "shell": sh, "env": env, "messages": messages,
+    return {"recipe": lines, "shell": sh, "env": env, "unset": E.withheld(v, environ),
+            "messages": messages,
             "curdir": v.get("CURDIR"), "data": ev.term_read}
 
 

@@ -64,7 +64,8 @@ def classify(lines: list, cc: str, link: str) -> dict:
         words = line.split()
         if not words:
             continue
-        if words[0] == cc and " -c " in line:
+        first = words[1] if words[0] == "ccache" and len(words) > 1 else words[0]
+        if first == cc and " -c " in line:
             argv = shlex.split(line)
             out["compile"][argv[argv.index("-o") + 1]] = argv
         elif words[0] == link and ("$(find" in line or " -o " in line) and " -c " not in line:
@@ -153,3 +154,18 @@ def compare(make: dict, other: dict) -> list:
     if pp_args(make["pp_header"]) != pp_args(other["pp_header"]):
         problems.append("preprocessor_successor.h command differs")
     return problems
+
+
+def canonical(cmds: dict) -> dict:
+    """The parts of the commands that compare() compares, in that form."""
+    return {"compile": cmds["compile"], "link": cmds["link"], "objcopy": cmds["objcopy"],
+            "size": cmds["size"], "riotbuild": header_args(cmds["riotbuild"]),
+            "pp_header": pp_args(cmds["pp_header"])}
+
+
+def digest(cmds: dict) -> str:
+    """SHA-256 of the canonical commands: equal digests, compare() is empty."""
+    import hashlib  # pylint: disable=import-outside-toplevel
+    import json  # pylint: disable=import-outside-toplevel
+    text = json.dumps(canonical(cmds), sort_keys=True)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()

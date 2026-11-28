@@ -210,3 +210,38 @@ def recipe_lines(body: list) -> tuple:
     """(exit status, command lines) of a `make -n` section."""
     status = int(body[0].split(":", 1)[1]) if body and body[0].startswith("## exit:") else None
     return status, [line for line in body[1:] if line]
+
+
+# --- the environment (step g3-04) -----------------------------------------------------
+# hello-world only: name -> (environment, command line variables, J-Link
+# Commander on PATH); golden file environment__nrf52840dk.txt with the
+# sections of the other cases and the flasher environment of ENV_RECORDED
+ENV_CASES = {
+    "env-programmer": ({"PROGRAMMER": "openocd"}, {}, False),                  # ?=
+    "env-replaced": ({"PROGRAMMER": "openocd", "OPENOCD_CONFIG": "/g3/env.cfg"}, {},
+                     False),                                                  # =
+    "env-command-line": ({"PROGRAMMER": "openocd"}, {"PROGRAMMER": "bmp"}, False),
+    "env-serial": ({"PROGRAMMER": "jlink", "DEBUG_ADAPTER_ID": "000683123456"}, {}, True),
+    "env-exports": ({"PROGRAMMER": "jlink", "RCFLAGS": "-DG3_ENV", "G3_ENV_PLAIN": "kept",
+                     "JLINK_SPEED": "4000"}, {}, True),
+    # replaced by jlink.flash.yaml (`=`) and exported by no rule: the
+    # flasher gets Make's value only because it came from the environment
+    "env-replaced-passed-on": ({"PROGRAMMER": "jlink", "JLINK_FLASH_TARGETS": "g3"}, {},
+                               True),
+}
+ENV_APP = "hello-world"
+# the flasher environment of the environment cases: the flasher's names and
+# the case's variables (exported with Make's value, unexported, unknown to Make)
+ENV_RECORDED = sorted(set(ENV_NAMES) | {"DEBUG_ADAPTER_ID", "G3_ENV_PLAIN", "JLINK_FLASH_TARGETS",
+                                         "PROGRAMMER", "RCFLAGS"})
+
+
+def env_golden_path() -> str:
+    return os.path.join(GOLDEN, f"environment__{BOARD}.txt")
+
+
+def env_title(case: str, what: str) -> str:
+    environ, variables, _ = ENV_CASES[case]
+    env = " ".join(shlex.quote(f"{k}={v}") for k, v in environ.items())
+    shown = " ".join(shlex.quote(f"{k}={v}") for k, v in variables.items())
+    return f"## {case}: {what} [env {env}] [{APPS[ENV_APP]}{' ' + shown if shown else ''}]"

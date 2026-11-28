@@ -347,3 +347,43 @@ def count_products(app_copy: str) -> list:
         files = sum(len(f) for _, _, f in os.walk(os.path.join(app_copy, "bin", name)))
         out.append(f"bin/{name}: {files} files")
     return out
+
+
+# --- the environment (step g3-04) -----------------------------------------------------
+# name -> (goal, application, command line variables, environment); golden
+# file environment__nrf52840dk.txt (clean; distclean: ../../distclean/tests)
+ENV_CASES = {
+    "env-bindirbase": ("clean", "hello-world", {}, {"BINDIRBASE": "@TMP@/elsewhere"}),
+    "env-command-line": ("clean", "hello-world", {"BINDIRBASE": "@TMP@/cli"},
+                         {"BINDIRBASE": "@TMP@/elsewhere"}),
+    "env-scanbuild-dir": ("clean", "hello-world", {},
+                          {"SCANBUILD_OUTPUTDIR": "scan-build/other"}),
+    "env-in-source-packages": ("clean", "hello-world", {}, {"PKG_BUILD_OUT_OF_SOURCE": "0"}),
+}
+
+
+def env_golden_path(directory: str = GOLDEN) -> str:
+    return os.path.join(directory, f"environment__{BOARD}.txt")
+
+
+def env_dry_title(case: str, cases: dict = None) -> str:
+    goal, app, variables, environ = (cases or ENV_CASES)[case]
+    extra = shown(variables)
+    return (f"## {case}: env {shown(environ)} make -n {goal} "
+            f"[{APPS[app]}{' ' + extra if extra else ''}]")
+
+
+def env_dry_case(case: str, tmp: str, make_root: str = None, cases: dict = None) -> tuple:
+    """(status, normalised lines) of `make -n <goal>` (make_root: the RIOT
+    tree Make runs in) or `clean.py <goal> -n` (make_root None) with the
+    variables of the case in the environment."""
+    goal, app, variables, environ = (cases or ENV_CASES)[case]
+    riotbase = make_root or RIOTBASE
+    app_copy = copy_app(riotbase, tmp, app)
+    values = real(variables, tmp)
+    argv = make_argv(app_copy, make_root, values, ["-n", goal]) if make_root else \
+        [sys.executable, CLI, goal, "-n", "-C", app_copy, f"BOARD={BOARD}",
+         f"RIOTBASE={RIOTBASE}"] + [f"{k}={v}" for k, v in values.items()]
+    status, text = run(argv, environment(**real(environ, tmp)))
+    pairs = [(riotbase, "@RIOTBASE@"), (app_copy, "@APPDIR@"), (tmp, "@TMP@")]
+    return status, normalise(text, pairs).split("\n") if text else []

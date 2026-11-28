@@ -57,6 +57,14 @@ CASES = {
     "no-products": ({}, True),
 }
 NO_PRODUCTS = "no-products"   # the layout run without build products
+# the environment (step g3-04): name -> (command line variables, layout
+# case, environment); golden file environment__nrf52840dk.txt
+ENV_CASES = {
+    "env-dist-files": ({}, True, {"DIST_FILES": "abc/abc.c"}),                 # +=
+    "env-riot-version": ({}, True, {"RIOT_VERSION": "9.9-test"}),              # ?=
+    "env-command-line": ({"RIOT_VERSION": "9.9-cli"}, True, {"RIOT_VERSION": "9.9-test"}),
+    "env-bindirbase": ({}, False, {"BINDIRBASE": "@TMP@/elsewhere"}),
+}
 
 for _sub in ("cmake_gen", "resolver", "config_data"):
     sys.path.insert(0, os.path.join(TOOL, "..", _sub))
@@ -64,6 +72,25 @@ for _sub in ("cmake_gen", "resolver", "config_data"):
 
 def golden_path() -> str:
     return os.path.join(GOLDEN, f"{APP}__{BOARD}.txt")
+
+
+def env_golden_path() -> str:
+    return os.path.join(GOLDEN, f"environment__{BOARD}.txt")
+
+
+def spec(case: str) -> tuple:
+    """(command line variables, layout case, environment) of a case."""
+    if case in CASES:
+        return CASES[case] + ({},)
+    return ENV_CASES[case]
+
+
+def label(case: str) -> str:
+    """The name of a case in the titles (an environment case shows it)."""
+    environ = spec(case)[2]
+    if not environ:
+        return case
+    return f"{case} [env {' '.join(shlex.quote(f'{k}={v}') for k, v in environ.items())}]"
 
 
 def title(case: str, variables: dict, what: str) -> str:
@@ -239,14 +266,15 @@ DISTCHECK = "file bindist/Makefile.distcheck"
 def sections_of(case: str, variables: dict, dry: tuple, run: tuple = None,
                 app_copy: str = None, pairs: list = ()) -> list:
     """The golden lines of one case: dry = (status, text), run = (status, text)."""
-    out = [title(case, variables, DRY), f"## exit: {dry[0]}",
-           normalise(dry[1], pairs, variables)]
+    name, masked = label(case), dict(spec(case)[2], **variables)
+    out = [title(name, variables, DRY), f"## exit: {dry[0]}",
+           normalise(dry[1], pairs, masked)]
     if run is not None:
-        out += [title(case, variables, RUN), f"## exit: {run[0]}",
-                normalise(run[1], pairs, variables),
-                title(case, variables, TREE)] + tree(os.path.join(app_copy, "bindist"))
-        out += [title(case, variables, DISTCHECK)] + [
-            normalise(line, pairs, variables)
+        out += [title(name, variables, RUN), f"## exit: {run[0]}",
+                normalise(run[1], pairs, masked),
+                title(name, variables, TREE)] + tree(os.path.join(app_copy, "bindist"))
+        out += [title(name, variables, DISTCHECK)] + [
+            normalise(line, pairs, masked)
             for line in read(os.path.join(app_copy, "bindist", "Makefile.distcheck"))]
     return out
 
@@ -261,10 +289,11 @@ def run(argv: list, env: dict = None) -> tuple:
 def run_case(case: str, tmp: str, make_root: str = None) -> list:
     """The golden lines of one case, from Make (make_root: the RIOT tree Make
     runs in) or from the bindist without Make (make_root None)."""
-    variables, layout = CASES[case]
+    variables, layout, environ = spec(case)
     riotbase = make_root or RIOTBASE
     app_copy = prepare(riotbase, tmp, case)
     values = real(variables, tmp)
+    env = environment(**real(environ, tmp))
     if make_root:
         argv = lambda extra: make_argv(app_copy, make_root, values, extra)  # noqa: E731
         dry, go = ["-n", "-o", "all", "bindist"], ["-o", "all", "bindist"]
@@ -272,6 +301,6 @@ def run_case(case: str, tmp: str, make_root: str = None) -> list:
         argv = lambda extra: tool_argv(app_copy, values, extra)  # noqa: E731
         dry, go = ["-n"], ["--no-build"]
     pairs = [(riotbase, "@RIOTBASE@"), (app_copy, "@APPDIR@"), (tmp, "@TMP@")]
-    dry_result = run(argv(dry))
-    run_result = run(argv(go)) if layout else None
+    dry_result = run(argv(dry), env)
+    run_result = run(argv(go), env) if layout else None
     return sections_of(case, variables, dry_result, run_result, app_copy, pairs)

@@ -164,9 +164,40 @@ class EnvironmentTest(unittest.TestCase):
                          os.path.join(sample.RIOTBASE, "dist/tools/jlink/jlink.sh"))
 
     def test_not_imported(self):
-        v = evaluate(environ=dict(BASE_ENV, SHELL="/bin/zsh", MAKEFLAGS="-k")).v
+        v = evaluate(environ=dict(BASE_ENV, SHELL="/bin/zsh", MAKELEVEL="1")).v
         self.assertFalse(v.defined("SHELL"))
-        self.assertFalse(v.defined("MAKEFLAGS"))
+        self.assertFalse(v.defined("MAKELEVEL"))
+
+    def test_makeflags_and_makefiles_exit_3(self):
+        # decisions of 2026-11-28 (points 3, 4): term and debug as test
+        for name, value in (("MAKEFLAGS", "-k"), ("MFLAGS", "-k"), ("MAKEFILES", "x.mk")):
+            for goal in ("term", "cleanterm"):
+                with self.subTest(name=name, goal=goal):
+                    res = cli(goal, "-C", sample.APPS["hello-world"], f"BOARD={sample.BOARD}",
+                              "-n", env=dict(BASE_ENV, **{name: value}))
+                    self.assertEqual(res.returncode, 3, res.stderr)
+                    self.assertIn(f"{name} is set in the environment ({value})", res.stderr)
+                    self.assertIn("open the terminal with make", res.stderr)
+        self.assertEqual(cli("term", "-C", sample.APPS["hello-world"], f"BOARD={sample.BOARD}",
+                             "-n", env=dict(BASE_ENV, MAKEFLAGS=" ")).returncode, 0)
+
+    def test_unexported_variable_is_withheld(self):
+        # makefiles/vars.inc.mk `unexport RCFLAGS`: GNU Make removes it from
+        # the environment of the recipe also when it comes from the
+        # environment (step g3-04, cmake_gen/environment.py)
+        result = term.plan_term(HELLO, {"BOARD": sample.BOARD}, "term",
+                                dict(BASE_ENV, RCFLAGS="-DX", G3_PLAIN="kept"))
+        self.assertEqual(result["unset"], ["RCFLAGS"])
+        self.assertNotIn("RCFLAGS", result["env"])
+        self.assertEqual(result["env"]["G3_PLAIN"], "kept")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "out")
+            line = f'@printf "%s %s" "${{RCFLAGS-unset}}" "${{G3_PLAIN-unset}}" > {out}'
+            with mock.patch.dict(os.environ, {"RCFLAGS": "-DX", "G3_PLAIN": "kept"}):
+                status = term.run({"recipe": [line], "shell": "/bin/sh", "env": {},
+                                   "unset": result["unset"]})
+            with open(out, encoding="utf-8") as file:
+                self.assertEqual((status, file.read()), (0, "unset kept"))
 
 
 class OrderTest(unittest.TestCase):
