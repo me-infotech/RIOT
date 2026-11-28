@@ -14,13 +14,16 @@ pipeline.py.
 
 TARGET: info-modules, info-packages, info-features-used,
 info-features-missing, info-features-provided, info-cpu (output as
-`make TARGET`), info-debug-variable-NAME, info-boards-supported (with
-BOARDS=…; the boards to check, Make takes them from the environment),
-json (the resolved state for later steps). VAR=VALUE are command line
-variables as for make, e.g. BOARD=nrf52840dk.
+`make TARGET`), info-debug-variable-NAME, info-boards-supported (as `make
+info-boards-supported`, step G2A-1: dist/tools/info_boards), json (the
+resolved state for later steps). VAR=VALUE are command line variables as
+for make, e.g. BOARD=nrf52840dk; the variables of the environment are
+Make's variables of the environment (dist/tools/cmake_gen/environment.py,
+decision 5 of correction g3-04).
 
 Exit status: 0; 1 usage; 2 an error of the configuration (Make's
-`$(error …)`); 3 the data does not cover the request.
+`$(error …)`); 3 the data does not cover the request (also MAKEFLAGS,
+MFLAGS or MAKEFILES in the environment).
 """
 
 from __future__ import annotations
@@ -31,8 +34,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+CMAKE_GEN = os.path.join(os.path.dirname(HERE), "cmake_gen")
+if CMAKE_GEN not in sys.path:
+    sys.path.append(CMAKE_GEN)
 
 # pylint: disable=wrong-import-position
+import environment as E  # noqa: E402  (dist/tools/cmake_gen)
 import pipeline  # noqa: E402
 from evaluate import Evaluator, OutOfScope, ResolveError, RIOTBASE, rel  # noqa: E402
 from variables import Variables  # noqa: E402
@@ -43,8 +50,11 @@ INFO_TARGETS = ("info-modules", "info-packages", "info-features-used", "info-fea
                 "info-features-provided", "info-cpu")
 
 
-def _evaluator(app_dir: str, variables: dict) -> Evaluator:
+def _evaluator(app_dir: str, variables: dict, environ: dict = None) -> Evaluator:
+    """`environ`: the variables of the environment, taken as Make takes
+    them (origin environment, before the command line)."""
     v = Variables()
+    E.import_environment(v, environ)
     for name, value in variables.items():
         v.command_line(name, value)
     curdir = os.path.abspath(app_dir)
@@ -72,11 +82,13 @@ def _run_application(ev, build_system):
         raise ResolveError(f"{rel(path)} does not include ${{RIOTBASE}}/Makefile.include")
 
 
-def resolve(app_dir: str, variables: dict = None, info_goal: bool = True) -> dict:
+def resolve(app_dir: str, variables: dict = None, info_goal: bool = True,
+            environ: dict = None) -> dict:
     """The resolved state of an application. `variables` are command line
     variables (BOARD, …); `info_goal`: as for Make's info-% goals (the
-    warnings about insecure modules are not errors then)."""
-    ev = _evaluator(app_dir, dict(variables or {}))
+    warnings about insecure modules are not errors then); `environ`: the
+    variables of the environment (none by default)."""
+    ev = _evaluator(app_dir, dict(variables or {}), environ)
     passes = []
 
     def build_system():
@@ -121,31 +133,42 @@ def state(ev, passes: int) -> dict:
     }
 
 
-def boards_supported(app_dir: str, boards: list, variables: dict = None) -> list:
+def board_supported(app_dir: str, board: str, variables: dict = None,
+                    environ: dict = None) -> tuple:
+    """The sub-make `info-boards-collect` of makefiles/info-global.inc.mk
+    (:135, :26-75) for one board: (supported, messages, the board after its
+    alias, makefiles/board_alias.inc.mk). As in Make, a missing board
+    directory is no error of its own (:28): Makefile.features stops."""
+    ev = _evaluator(app_dir, {**dict(variables or {}), "BOARD": board}, environ)
+    ev.defer_missing = True
+    result = []
+
+    def one():
+        pipeline.prelude(ev, board=False)
+        pipeline.info_boarddir(ev.v)
+        result.append(pipeline.board_supported(ev))
+        ev.check_missing()
+    _run_application(ev, one)
+    return result[0], [list(m) for m in ev.messages], ev.v.get("BOARD").strip()
+
+
+def boards_supported(app_dir: str, boards: list, variables: dict = None,
+                     environ: dict = None) -> list:
     """`make info-boards-supported` for the given boards
     (makefiles/info-global.inc.mk): the boards the application can be
-    built for, sorted."""
+    built for, sorted. The command itself (BOARDS from the environment or
+    the command line, the file bin/.INFO_BOARDS_SUPPORTED, the data check of
+    the boards) is dist/tools/info_boards (step G2A-1)."""
     variables = dict(variables or {})
-    ev = _evaluator(app_dir, variables)
+    ev = _evaluator(app_dir, variables, environ)
     candidates = []
 
     def top():
         pipeline.prelude(ev, board=False)
         candidates.extend(pipeline.candidate_boards(ev.v, boards))
     _run_application(ev, top)
-    supported = []
-    for board in candidates:
-        ev = _evaluator(app_dir, {**variables, "BOARD": board})
-        result = []
-
-        def one(ev=ev, result=result):
-            pipeline.prelude(ev, board=False)
-            pipeline.find_boarddir(ev.v)
-            result.append(pipeline.board_supported(ev))
-        _run_application(ev, one)
-        if result[0]:
-            supported.append(board)
-    return sorted(supported)
+    results = [board_supported(app_dir, board, variables, environ) for board in candidates]
+    return sorted(real for supported, _, real in results if supported)
 
 
 def info(result: dict, target: str) -> list:
@@ -166,6 +189,16 @@ def info(result: dict, target: str) -> list:
         name = target[len("info-debug-variable-"):]
         return [" ".join(result["variables"].get(name, "").split())]
     raise ValueError(f"unknown target {target}")
+
+
+def _info_boards():
+    """dist/tools/info_boards (step G2A-1), imported when it is needed: it
+    builds on this module."""
+    tool = os.path.join(os.path.dirname(HERE), "info_boards")
+    if tool not in sys.path:
+        sys.path.insert(0, tool)
+    import info_boards  # noqa: E402  pylint: disable=import-outside-toplevel
+    return info_boards
 
 
 def main(argv=None) -> int:
@@ -189,25 +222,26 @@ def main(argv=None) -> int:
     if not targets:
         print("error: no target (see --help)", file=sys.stderr)
         return 1
+    for target in targets:
+        if target not in INFO_TARGETS + ("json", "info-boards-supported") \
+                and not target.startswith("info-debug-variable-"):
+            print(f"error: unknown target {target}", file=sys.stderr)
+            return 1
     if not os.path.isabs(app_dir):
         app_dir = os.path.join(os.getcwd(), app_dir)
+    environ = dict(os.environ)
     out = []
     try:
+        E.check_environment(environ, "run make " + " ".join(targets))
         result = None
         for target in targets:
             if target == "info-boards-supported":
-                boards = variables.pop("BOARDS", "").split()
-                if not boards:
-                    print("error: info-boards-supported needs BOARDS=…", file=sys.stderr)
-                    return 1
-                out.append(" ".join(boards_supported(app_dir, boards, variables)))
+                out.append(_info_boards().info_boards_supported(
+                    app_dir, variables, environ,
+                    lambda message: sys.stderr.write(message)))
                 continue
-            if target not in INFO_TARGETS + ("json",) \
-                    and not target.startswith("info-debug-variable-"):
-                print(f"error: unknown target {target}", file=sys.stderr)
-                return 1
             if result is None:
-                result = resolve(app_dir, variables)
+                result = resolve(app_dir, variables, environ=environ)
                 for level, text in result["messages"]:
                     print(f"{level}: {text}", file=sys.stderr)
             if target == "json":
@@ -220,6 +254,9 @@ def main(argv=None) -> int:
     except ResolveError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
+    except OSError as err:          # the file of info-boards-supported
+        print(f"error: {err}", file=sys.stderr)
+        return 2
     for line in out:
         print(line)
     return 0
@@ -229,4 +266,4 @@ if __name__ == "__main__":
     sys.exit(main())
 
 
-__all__ = ["resolve", "boards_supported", "info", "RIOTBASE"]
+__all__ = ["resolve", "board_supported", "boards_supported", "info", "RIOTBASE"]

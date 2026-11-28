@@ -13,18 +13,29 @@ dist/tools/resolver/resolver.py -C examples/basic/hello-world BOARD=nrf52840dk i
 dist/tools/resolver/resolver.py -C <app> BOARD=<board> info-packages info-features-used \
     info-features-missing info-features-provided info-cpu
 dist/tools/resolver/resolver.py -C <app> BOARD=<board> info-debug-variable-CPU_MODEL
-dist/tools/resolver/resolver.py -C <app> BOARDS="nrf52840dk native64" info-boards-supported
+BOARDS=nrf52840dk dist/tools/resolver/resolver.py -C <app> BOARD=nrf52840dk info-boards-supported
 dist/tools/resolver/resolver.py -C <app> BOARD=<board> json     # resolved state (group 3)
 ```
 
 The `info-*` outputs are those of `make <target>`. `VAR=VALUE` arguments
 are command line variables as for Make (they win over every assignment in
-the data). Messages (Make's `$(info …)`) go to stderr. Exit status: 0; 1
-usage; 2 an error of the configuration (Make's `$(error …)`, e.g. missing
-features); 3 the request is outside the data (a file is not converted).
+the data). The variables of the environment are Make's variables of the
+environment (`dist/tools/cmake_gen/environment.py`, as `just build`; decision
+5 of correction g3-04, done with step G2A-1): `?=` keeps them, `+=` appends to
+them, the command line wins. `info-boards-supported` is the command of step
+G2A-1 (`dist/tools/info_boards`, the same code as `just
+info-boards-supported`: BOARDS from the environment or the command line, the
+file `bin/.INFO_BOARDS_SUPPORTED`, exit 3 for a board without data).
+Messages (Make's `$(info …)`) go to stderr. Exit status: 0; 1 usage; 2 an
+error of the configuration (Make's `$(error …)`, e.g. missing features); 3
+the request is outside the data (a file is not converted; MAKEFLAGS, MFLAGS
+or MAKEFILES in the environment).
 
-API (`import resolver`): `resolve(app_dir, {"BOARD": …}) -> dict`,
-`boards_supported(app_dir, boards) -> list`, `info(state, target) -> lines`.
+API (`import resolver`): `resolve(app_dir, {"BOARD": …}, environ=None) -> dict`,
+`boards_supported(app_dir, boards, environ=None) -> list`,
+`board_supported(app_dir, board, variables, environ=None) -> (bool, messages)`
+(one sub-make `info-boards-collect`), `info(state, target) -> lines`. The API
+takes no environment unless `environ` is given.
 Requirements: Python 3, PyYAML.
 
 | File | Purpose |
@@ -79,12 +90,12 @@ Decisions:
 
 | Algorithm (pipeline.py) | Replaces (Make file:line, base 827338cf72) |
 |---|---|
-| `prelude` | `Makefile.include:27-38` directories, `:53` Makefile.local, `:74-75` board aliases (rejected), `:128-129` OS, `:153-171` TOOLCHAIN, `:173` (`cargo-settings.inc.mk:49-59`, rejected), `:193-202` BOARDDIR |
+| `prelude` | `Makefile.include:27-38` directories, `:53` Makefile.local, `:76` board aliases (`board_alias`: the aliases are data, `makefiles/board_aliases.inc.yaml`; refused for the board goals, applied for `info-boards-supported`, step G2A-1), `:128-129` OS, `:153-171` TOOLCHAIN, `:173` (`cargo-settings.inc.mk:49-59`, rejected), `:193-202` BOARDDIR |
 | `application` | `Makefile.include:333` Makefile.features, `:343` default modules, `:349` features check, `:352-355`, `:358` dependency resolution, `:496` APPLICATION_MODULE, `:532` + `bindist.inc.mk:2` BIN_USEMODULE |
 | `features_check` | `makefiles/features_check.inc.mk:1-93` (also the hook for its `include` in `sys/ztimer/deps.yaml`) |
 | `dependency_pass`, `resolve_dependencies` | `makefiles/dependency_resolution.inc.mk:5-40` (one pass, fixpoint over USEMODULE, USEPKG, FEATURES_USED), `:42-95` finalisation, `:97-140` insecure-module checks (not for info goals) |
 | `expected_errors` | `Makefile.include:908-993` (DISABLE_MODULE, missing/blacklisted/conflicting features, BOARDS_SUPPORTED/UNSUPPORTED, CONTINUE_ON_EXPECTED_ERRORS) |
-| `candidate_boards`, `board_supported` | `makefiles/info-global.inc.mk:14-15`, `:26-74` (info-boards-supported) |
+| `candidate_boards`, `board_supported`, `info_boarddir` | `makefiles/info-global.inc.mk:14-15`, `:26-74`, `:28` (info-boards-supported; a missing include is reported after the evaluation, as Make: `Evaluator.defer_missing`) |
 | `features_existing` | reads `features.yaml` (source of `features_existing.inc.mk`) |
 
 How the evaluation keeps Make's semantics: the generated Make files use
@@ -110,7 +121,8 @@ Scope
 pipeline files, 3 applications). Requests outside the data stop with exit
 status 3 and name the file: another application without `riot-app.yaml`,
 another board or module whose `Makefile.dep`/`Makefile.features` is not
-converted, a board alias (`native`), `Makefile.local`, Kconfig files
+converted, a board alias (`native`) for the board goals (`info-modules`, …;
+Make would use native64: give the board itself), `Makefile.local`, Kconfig files
 (`app.config`, `user.config`), `RIOT_MAKEFILES_GLOBAL_PRE`,
 `APPLICATION_RUST_MODULE`.
 
@@ -135,8 +147,9 @@ python3 -m unittest discover -s dist/tools/config_data/tests -v   # schema 2, ad
 | A5 checks, board filter | `test_algorithm.ExpectedErrorsTest`, `BoardFilterTest`, `MakeOnlyFilesTest` | each problem, CONTINUE_ON_EXPECTED_ERRORS, insecure modules, candidates, missing/conflicting features |
 | P1 parity with Make | `test_info_parity.InfoParityTest` | 6 pairs x 10 outputs (info-modules, -packages, -features-used/-missing/-provided, info-cpu, CPU_MODEL/CORE/FAM/ARCH) vs. golden files |
 | P2 same work | `test_info_parity.SameWorkTest` | passes = includes of `dependency_resolution.inc.mk` in MAKEFILE_LIST; YAML read = data of the files Make read |
-| P3 board filter | `test_info_parity.BoardsSupportedTest` | info-boards-supported (API and CLI) vs. golden |
+| P3 board filter | `test_info_parity.BoardsSupportedTest` | info-boards-supported: API vs. golden; the CLI exits 3 for the sample's boards (alias `native`, native64 without data; step G2A-1) |
 | P4 command line | `test_info_parity.CommandLineTest` | all targets of a pair, json, exit codes 1/2/3 |
+| P5 environment | `test_environment.*` | CLI with variables in the environment vs. golden `environment.txt` (BOARD from the environment, command line wins, `+=`, `?=`); MAKEFLAGS/MFLAGS/MAKEFILES exit 3; the API only with `environ` |
 | N1-N3 no Make | `test_no_make.*` | audit-hook trace over the whole sample and three requests outside the data: no Make file opened, no process; stub `make` on PATH never called; no process module imported; positive probes for each detector |
 | S1-S5 schema 2, adapters | `config_data/tests/test_schema2.*`, `test_adapters.UpToDateTest` | validator, translator, generator, normal form, file names; generated pipeline/app Makefiles up to date |
 | M make parity | `config_data/tests/test_parity.LiveMakeParityTest` | live `make info-*` (11 targets, 6 pairs) and `make -n -k` (hello-world) with the generated files vs. golden |
@@ -180,7 +193,8 @@ recorded on 827338cf72), extended by `info-cpu` and
 from `git archive` (`record_golden.py --root … --add …`; the archive gave
 the identical output for the targets already recorded); and
 `tests/golden/boards-supported.txt` (`tests/record_golden.py`, BOARDS in
-the environment). The build command list is compared with RIOT_VERSION
+the environment); `tests/golden/environment.txt` (`tests/record_environment.py`,
+base efe36f7f10, step G2A-1). The build command list is compared with RIOT_VERSION
 masked (it names the branch of the checkout).
 
 Limits
@@ -190,10 +204,10 @@ Limits
   converted (`config_data.py translate`, `scope.yaml`).
 - Not modelled: the toolchain check (`Makefile.include:970-984`, needs
   `TOOLCHAINS_SUPPORTED` of the CPU's `Makefile.include`; both CPUs support
-  `gnu`), Kconfig, board aliases, the environment (only command line
-  variables; the golden files were recorded with `env -i`), messages of
+  `gnu`), Kconfig, board aliases for the board goals (refused), messages of
   deprecated boards/CPUs, colours. `equals` compares values word by word
   (Make compares the text).
-- Messages go to stderr (Make prints `$(info …)` on stdout, e.g. the alias
-  line of info-boards-supported).
+- Messages go to stderr (Make prints `$(info …)` on stdout).
+- A value of the environment is expanded with the data's `${NAME}` only
+  (Make also expands `$(NAME)`; documented deviation of correction g3-04).
 - `several` is `_is_greater(n, 1)` in Make, exact for every count.

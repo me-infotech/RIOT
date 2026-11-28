@@ -1,0 +1,21 @@
+# Rules of the build system (board_aliases) in makefiles. This file is the source: board_aliases.inc.mk
+# next to it is generated from it (`just generate-config-data`).
+# Format: dist/tools/config_data/README.md
+#
+# Written by hand (step G2A-1): the board aliases of
+# makefiles/board_alias.inc.mk, which includes the generated file where the
+# `BOARD_ALIAS +=` lines were (after `_platform_bits`, the result of
+# `getconf LONG_BIT`; the resolver sets it, dist/tools/resolver/pipeline.py
+# `board_alias`). The use of the aliases stays algorithm: Make in
+# board_alias.inc.mk, Python in pipeline.py. Make parity checks it.
+schema: 1
+rules:
+  - comment: |-
+      define board aliases as follows
+      BOARD_ALIAS += alias-name:real-name
+    add:
+      BOARD_ALIAS:
+        - feather-nrf52840:adafruit-feather-nrf52840-express
+        - feather-nrf52840-sense:adafruit-feather-nrf52840-sense
+  - comment: default to native32 or native64 depending on host platform
+    add: {BOARD_ALIAS: ['native:native${_platform_bits}']}

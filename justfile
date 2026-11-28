@@ -20,7 +20,9 @@
 # debug`, `just debug-server` and `just debug-client` (dist/tools/debug);
 # their test scripts run with `just test` and `just test-available`
 # (dist/tools/test); all others are still built, flashed, distributed,
-# cleaned, opened, debugged and tested with make in their directory.
+# cleaned, opened, debugged and tested with make in their directory. `just
+# info-boards-supported` lists the boards of an application from the data
+# (dist/tools/info_boards).
 # Tested with just 1.59.0.
 
 # Recipe lines run with /bin/sh, as GNU Make ran them.
@@ -254,3 +256,15 @@ test app board *vars:
 [positional-arguments]
 test-available app board *vars:
     @app="$1" board="$2"; shift 2; exec ./dist/tools/test/test.py test/available -C "$app" BOARD="$board" "$@"
+
+# The boards an application can be built for, as `make info-boards-supported`
+# (step G2A-1), from the configuration data (dist/tools/info_boards): BOARDS
+# from the environment or as VAR=VALUE (from the command line, as for make,
+# it is not filtered and each board lists the whole value), writes
+# <app>/bin/.INFO_BOARDS_SUPPORTED as Make. Each argument is one VAR=VALUE,
+# so BOARDS can name several boards. Exit 3 for a board without data (only
+# nrf52840dk has data; without BOARDS Make checks all boards): use make.
+# Example: just info-boards-supported examples/basic/hello-world BOARD=nrf52840dk BOARDS=nrf52840dk
+[positional-arguments]
+info-boards-supported app *vars:
+    @app="$1"; shift; exec ./dist/tools/info_boards/info_boards.py info-boards-supported -C "$app" "$@"

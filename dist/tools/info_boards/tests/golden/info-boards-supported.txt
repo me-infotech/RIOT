@@ -1,0 +1,600 @@
+# golden output of GNU Make for the parity tests of step G2A-1 (info-boards-supported without Make)
+# generator: dist/tools/info_boards/tests/record_golden.py
+# commit: efe36f7f10 (git archive, unchanged)
+# date: 2026-11-28
+# make: GNU Make 4.3
+# sort: sort (GNU coreutils) 9.4
+# environment: env -i PATH HOME LC_ALL=C GIT_ALLOW_PROTOCOL=file and the case's;
+#   @TMP@ a temporary directory (HOME, BINDIRBASE); lines end with `|`;
+#   file: the file $(BINDIRBASE)/.INFO_BOARDS_SUPPORTED afterwards
+# expect: parity (the tool as Make) or 3 (the tool exits 3; Make's result is
+#   the reference of the target Make keeps)
+## case: env-one-hello-world
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: env-one-gnrc_networking
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/networking/gnrc/networking info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: env-one-bindist
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/advanced/bindist info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: env-duplicate
+## command: BOARDS='nrf52840dk nrf52840dk' make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: env-unsupported
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS_UNSUPPORTED=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+|
+## stderr:
+## file:
+empty
+## case: env-not-in-supported
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS_SUPPORTED=native64 BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+|
+## stderr:
+## file:
+empty
+## case: env-missing-feature
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk FEATURES_REQUIRED=periph_eth BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+|
+## stderr:
+## file:
+empty
+## case: env-empty
+## command: BOARDS='' make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+|
+## stderr:
+## file:
+empty
+## case: env-board
+## command: BOARD=nrf52840dk BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: cmd-one
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: cmd-duplicate
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS='nrf52840dk  nrf52840dk' BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk nrf52840dk|
+## stderr:
+## file:
+nrf52840dk  nrf52840dk |
+## case: cmd-unsupported
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS=nrf52840dk BOARDS_UNSUPPORTED=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: cmd-missing-feature
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS=nrf52840dk FEATURES_REQUIRED=periph_eth BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: cmd-empty
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS='' BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+|
+## stderr:
+## file:
+empty
+## case: cmd-over-env
+## command: BOARDS=native64 make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: unknown-board
+## command: BOARDS=no-such-board make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 2
+## stdout:
+## stderr:
+@RIOTBASE@/Makefile.features:22: *** no-such-board: CPU must be defined by board / board_common Makefile.features.  Stop.|
+make: *** [@RIOTBASE@/makefiles/info-global.inc.mk:135: .board-result-no-such-board] Error 2|
+## file:
+empty
+## case: known-then-unknown
+## command: BOARDS='nrf52840dk no-such-board' make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 2
+## stdout:
+## stderr:
+@RIOTBASE@/Makefile.features:22: *** no-such-board: CPU must be defined by board / board_common Makefile.features.  Stop.|
+make: *** [@RIOTBASE@/makefiles/info-global.inc.mk:135: .board-result-no-such-board] Error 2|
+## file:
+nrf52840dk |
+## case: stale-file
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: directory-in-the-way
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: appdir
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk APPDIR=@TMP@/app
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: utf8-locale
+## command: BOARDS=nrf52840dk LC_ALL=en_US.UTF-8 make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+## case: alias-default-board
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+nrf52840dk |
+## case: alias-default-board-cmd
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARDS=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+nrf52840dk |
+## case: alias-unsupported
+## command: BOARDS='nrf52840dk native64' BOARDS_UNSUPPORTED=native make --no-print-directory -C examples/basic/hello-world info-boards-supported BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+nrf52840dk |
+## case: alias-deprecated
+## command: BOARDS=nrf52840dk make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=feather-nrf52840 BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+Warning: BOARD="feather-nrf52840" is a deprecated alias. Consider using BOARD="adafruit-feather-nrf52840-express" instead.|
+## file:
+nrf52840dk |
+## case: env-without-data
+## command: BOARDS='nrf52840dk native64' make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: 3
+## exit: 0
+## stdout:
+native64 nrf52840dk|
+## stderr:
+## file:
+nrf52840dk |
+native64 |
+## case: cmd-without-data
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BOARDS='nrf52840dk native64' BINDIRBASE=@TMP@/bin
+## expect: 3
+## exit: 0
+## stdout:
+nrf52840dk native64 nrf52840dk native64|
+## stderr:
+## file:
+nrf52840dk native64 |
+nrf52840dk native64 |
+## case: all-boards
+## command: make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: 3
+## exit: 0
+## stdout:
+acd52832 adafruit-clue adafruit-feather-nrf52840-express adafruit-feather-nrf52840-sense adafruit-grand-central-m4-express adafruit-itsybitsy-m4 adafruit-itsybitsy-nrf52 adafruit-metro-m4-express adafruit-pybadge airfy-beacon alientek-pandora arduino-due arduino-duemilanove arduino-leonardo arduino-mega2560 arduino-mkr1000 arduino-mkrfox1200 arduino-mkrwan1300 arduino-mkrzero arduino-nano arduino-nano-33-ble arduino-nano-33-ble-sense arduino-nano-33-iot arduino-nano-esp32 arduino-uno arduino-zero atmega1284p atmega256rfr2-xpro atmega328p atmega328p-xplained-mini atmega8 atxmega-a1-xplained atxmega-a1u-xpro atxmega-a3bu-xplained avr-rss2 avsextrem b-l072z-lrwan1 b-l475e-iot01a b-u585i-iot02a bastwan bitcraze-crazyflie21-main blackpill-stm32f103c8 blackpill-stm32f103cb bluepill-stm32f030c8 bluepill-stm32f103c8 bluepill-stm32f103cb calliope-mini cc1312-launchpad cc1350-launchpad cc1352-launchpad cc1352p-launchpad cc2538dk cc2650-launchpad cc2650stk derfmega128 derfmega256 dwm1001 e104-bt5010a-tb e104-bt5011a-tb e180-zg120b-tb ek-lm4f120xl elecrow-crowpanel-esp32s3-rotary-128 esp32-ethernet-kit-v1_0 esp32-ethernet-kit-v1_1 esp32-ethernet-kit-v1_2 esp32-heltec-lora32-v2 esp32-mh-et-live-minikit esp32-olimex-evb esp32-ttgo-t-beam esp32-wemos-d1-r32 esp32-wemos-lolin-d32-pro esp32-wroom-32 esp32-wrover-kit esp32c3-devkit esp32c3-wemos-mini esp32c6-devkit esp32h2-devkit esp32s2-devkit esp32s2-lilygo-ttgo-t8 esp32s2-wemos-mini esp32s3-box esp32s3-devkit esp32s3-pros3 esp32s3-usb-otg esp32s3-wt32-sc01-plus esp8266-esp-12x esp8266-olimex-mod esp8266-sparkfun-thing f4vi1 feather-m0 feather-m0-lora feather-m0-wifi firefly frdm-k22f frdm-k64f frdm-kl43z frdm-kw41z gba_cartridge gd32vf103c-start generic-cc2538-cc2592-dk hamilton hifive1 hifive1b hip-badge i-nucleo-lrwan1 ikea-tradfri im880b iotlab-a8-m3 iotlab-m3 limifrog-v1 lobaro-lorabox lora-e5-dev lsn50 maple-mini mbed_lpc1768 mcb2388 mega-xplained microbit microbit-v2 microduino-corerf msb-430 msb-430h msba2 msbiot mulle native32 native64 nrf51dk nrf51dongle nrf52832-mdk nrf52840-mdk nrf52840-mdk-dongle nrf52840dk nrf52840dongle nrf52dk nrf5340dk-app nrf9160dk nucleo-c031c6 nucleo-c071rb nucleo-f030r8 nucleo-f031k6 nucleo-f042k6 nucleo-f070rb nucleo-f072rb nucleo-f091rc nucleo-f103rb nucleo-f207zg nucleo-f302r8 nucleo-f303k8 nucleo-f303re nucleo-f303ze nucleo-f334r8 nucleo-f401re nucleo-f410rb nucleo-f411re nucleo-f412zg nucleo-f413zh nucleo-f429zi nucleo-f439zi nucleo-f446re nucleo-f446ze nucleo-f722ze nucleo-f746zg nucleo-f767zi nucleo-g031k8 nucleo-g070rb nucleo-g071rb nucleo-g431rb nucleo-g474re nucleo-g491re nucleo-h753zi nucleo-l011k4 nucleo-l031k6 nucleo-l053r8 nucleo-l073rz nucleo-l152re nucleo-l412kb nucleo-l432kc nucleo-l433rc nucleo-l452re nucleo-l476rg nucleo-l496zg nucleo-l4r5zi nucleo-l552ze-q nucleo-u385rg-q nucleo-u575zi-q nucleo-wl55jc nz32-sc151 olimex-msp430-h1611 olimex-msp430-h2618 olimexino-stm32 omote opencm904 openlabs-kw41z-mini openlabs-kw41z-mini-256kib openmote-b openmote-cc2538 p-l496g-cell02 p-nucleo-wb55 particle-argon particle-boron particle-xenon pba-d-01-kw2x phynode-kw41z pinetime pro-micro-nrf52840 pyboard qn9080dk reel remote-pa remote-reva remote-revb rpi-pico rpi-pico-2-arm rpi-pico-2-riscv rpi-pico-w ruuvitag sam4s-xpro samd10-xmini samd20-xpro samd21-xpro same51-curiosity-nano same54-xpro saml10-xpro saml11-xpro saml21-xpro samr21-xpro samr30-xpro samr34-xpro seeedstudio-gd32 seeedstudio-sensecap-t1000e seeedstudio-xiao-esp32c3 seeedstudio-xiao-esp32c6 seeedstudio-xiao-esp32s3 seeedstudio-xiao-nrf52840 seeedstudio-xiao-nrf52840-sense seeeduino_arch-pro seeeduino_xiao sensebox_samd21 serpente sipeed-longan-nano sipeed-longan-nano-tft slstk3301a slstk3400a slstk3401a slstk3402a slstk3701a sltb001a sltb009a slwstk6000b-slwrb4150a slwstk6000b-slwrb4162a slwstk6220a sodaq-autonomo sodaq-explorer sodaq-one sodaq-sara-aff sodaq-sara-sff spark-core stk3200 stk3600 stk3700 stm32c0116-dk stm32c0316-dk stm32f030f4-demo stm32f0discovery stm32f3discovery stm32f429i-disc1 stm32f429i-disco stm32f469i-disco stm32f4discovery stm32f723e-disco stm32f746g-disco stm32f7508-dk stm32f769i-disco stm32g0316-disco stm32l0538-disco stm32l476g-disco stm32l496g-disco stm32mp157c-dk2 teensy31 telosb thingy52 ublox-c030-u201 udoo usb-kw41z waveshare-esp32s3-touch-lcd-128 waveshare-nrf52840-eval-kit weact-f401cc weact-f401ce weact-f411ce weact-g030f6 wemos-zero xg23-pk6068a yarm yunjia-nrf51822 z1 zedboard-noelv zigduino|
+## stderr:
+## file:
+acd52832 |
+adafruit-clue |
+adafruit-feather-nrf52840-express |
+adafruit-feather-nrf52840-sense |
+adafruit-grand-central-m4-express |
+adafruit-itsybitsy-m4 |
+adafruit-itsybitsy-nrf52 |
+adafruit-metro-m4-express |
+adafruit-pybadge |
+airfy-beacon |
+alientek-pandora |
+arduino-due |
+arduino-duemilanove |
+arduino-leonardo |
+arduino-mega2560 |
+arduino-mkr1000 |
+arduino-mkrfox1200 |
+arduino-mkrwan1300 |
+arduino-mkrzero |
+arduino-nano |
+arduino-nano-33-ble |
+arduino-nano-33-ble-sense |
+arduino-nano-33-iot |
+arduino-nano-esp32 |
+arduino-uno |
+arduino-zero |
+atmega1284p |
+atmega256rfr2-xpro |
+atmega328p |
+atmega328p-xplained-mini |
+atmega8 |
+atxmega-a1-xplained |
+atxmega-a1u-xpro |
+atxmega-a3bu-xplained |
+avr-rss2 |
+avsextrem |
+b-l072z-lrwan1 |
+b-l475e-iot01a |
+b-u585i-iot02a |
+bastwan |
+bitcraze-crazyflie21-main |
+blackpill-stm32f103c8 |
+blackpill-stm32f103cb |
+bluepill-stm32f030c8 |
+bluepill-stm32f103c8 |
+bluepill-stm32f103cb |
+calliope-mini |
+cc1312-launchpad |
+cc1350-launchpad |
+cc1352-launchpad |
+cc1352p-launchpad |
+cc2538dk |
+cc2650-launchpad |
+cc2650stk |
+derfmega128 |
+derfmega256 |
+dwm1001 |
+e104-bt5010a-tb |
+e104-bt5011a-tb |
+e180-zg120b-tb |
+ek-lm4f120xl |
+elecrow-crowpanel-esp32s3-rotary-128 |
+esp32-ethernet-kit-v1_0 |
+esp32-ethernet-kit-v1_1 |
+esp32-ethernet-kit-v1_2 |
+esp32-heltec-lora32-v2 |
+esp32-mh-et-live-minikit |
+esp32-olimex-evb |
+esp32-ttgo-t-beam |
+esp32-wemos-d1-r32 |
+esp32-wemos-lolin-d32-pro |
+esp32-wroom-32 |
+esp32-wrover-kit |
+esp32c3-devkit |
+esp32c3-wemos-mini |
+esp32c6-devkit |
+esp32h2-devkit |
+esp32s2-devkit |
+esp32s2-lilygo-ttgo-t8 |
+esp32s2-wemos-mini |
+esp32s3-box |
+esp32s3-devkit |
+esp32s3-pros3 |
+esp32s3-usb-otg |
+esp32s3-wt32-sc01-plus |
+esp8266-esp-12x |
+esp8266-olimex-mod |
+esp8266-sparkfun-thing |
+f4vi1 |
+feather-m0 |
+feather-m0-lora |
+feather-m0-wifi |
+firefly |
+frdm-k22f |
+frdm-k64f |
+frdm-kl43z |
+frdm-kw41z |
+gba_cartridge |
+gd32vf103c-start |
+generic-cc2538-cc2592-dk |
+hamilton |
+hifive1 |
+hifive1b |
+hip-badge |
+i-nucleo-lrwan1 |
+ikea-tradfri |
+im880b |
+iotlab-a8-m3 |
+iotlab-m3 |
+limifrog-v1 |
+lobaro-lorabox |
+lora-e5-dev |
+lsn50 |
+maple-mini |
+mbed_lpc1768 |
+mcb2388 |
+mega-xplained |
+microbit |
+microbit-v2 |
+microduino-corerf |
+msb-430 |
+msb-430h |
+msba2 |
+msbiot |
+mulle |
+native32 |
+native64 |
+nrf51dk |
+nrf51dongle |
+nrf52832-mdk |
+nrf52840-mdk |
+nrf52840-mdk-dongle |
+nrf52840dk |
+nrf52840dongle |
+nrf52dk |
+nrf5340dk-app |
+nrf9160dk |
+nucleo-c031c6 |
+nucleo-c071rb |
+nucleo-f030r8 |
+nucleo-f031k6 |
+nucleo-f042k6 |
+nucleo-f070rb |
+nucleo-f072rb |
+nucleo-f091rc |
+nucleo-f103rb |
+nucleo-f207zg |
+nucleo-f302r8 |
+nucleo-f303k8 |
+nucleo-f303re |
+nucleo-f303ze |
+nucleo-f334r8 |
+nucleo-f401re |
+nucleo-f410rb |
+nucleo-f411re |
+nucleo-f412zg |
+nucleo-f413zh |
+nucleo-f429zi |
+nucleo-f439zi |
+nucleo-f446re |
+nucleo-f446ze |
+nucleo-f722ze |
+nucleo-f746zg |
+nucleo-f767zi |
+nucleo-g031k8 |
+nucleo-g070rb |
+nucleo-g071rb |
+nucleo-g431rb |
+nucleo-g474re |
+nucleo-g491re |
+nucleo-h753zi |
+nucleo-l011k4 |
+nucleo-l031k6 |
+nucleo-l053r8 |
+nucleo-l073rz |
+nucleo-l152re |
+nucleo-l412kb |
+nucleo-l432kc |
+nucleo-l433rc |
+nucleo-l452re |
+nucleo-l476rg |
+nucleo-l496zg |
+nucleo-l4r5zi |
+nucleo-l552ze-q |
+nucleo-u385rg-q |
+nucleo-u575zi-q |
+nucleo-wl55jc |
+nz32-sc151 |
+olimex-msp430-h1611 |
+olimex-msp430-h2618 |
+olimexino-stm32 |
+omote |
+opencm904 |
+openlabs-kw41z-mini |
+openlabs-kw41z-mini-256kib |
+openmote-b |
+openmote-cc2538 |
+p-l496g-cell02 |
+p-nucleo-wb55 |
+particle-argon |
+particle-boron |
+particle-xenon |
+pba-d-01-kw2x |
+phynode-kw41z |
+pinetime |
+pro-micro-nrf52840 |
+pyboard |
+qn9080dk |
+reel |
+remote-pa |
+remote-reva |
+remote-revb |
+rpi-pico |
+rpi-pico-2-arm |
+rpi-pico-2-riscv |
+rpi-pico-w |
+ruuvitag |
+sam4s-xpro |
+samd10-xmini |
+samd20-xpro |
+samd21-xpro |
+same51-curiosity-nano |
+same54-xpro |
+saml10-xpro |
+saml11-xpro |
+saml21-xpro |
+samr21-xpro |
+samr30-xpro |
+samr34-xpro |
+seeedstudio-gd32 |
+seeedstudio-sensecap-t1000e |
+seeedstudio-xiao-esp32c3 |
+seeedstudio-xiao-esp32c6 |
+seeedstudio-xiao-esp32s3 |
+seeedstudio-xiao-nrf52840 |
+seeedstudio-xiao-nrf52840-sense |
+seeeduino_arch-pro |
+seeeduino_xiao |
+sensebox_samd21 |
+serpente |
+sipeed-longan-nano |
+sipeed-longan-nano-tft |
+slstk3301a |
+slstk3400a |
+slstk3401a |
+slstk3402a |
+slstk3701a |
+sltb001a |
+sltb009a |
+slwstk6000b-slwrb4150a |
+slwstk6000b-slwrb4162a |
+slwstk6220a |
+sodaq-autonomo |
+sodaq-explorer |
+sodaq-one |
+sodaq-sara-aff |
+sodaq-sara-sff |
+spark-core |
+stk3200 |
+stk3600 |
+stk3700 |
+stm32c0116-dk |
+stm32c0316-dk |
+stm32f030f4-demo |
+stm32f0discovery |
+stm32f3discovery |
+stm32f429i-disc1 |
+stm32f429i-disco |
+stm32f469i-disco |
+stm32f4discovery |
+stm32f723e-disco |
+stm32f746g-disco |
+stm32f7508-dk |
+stm32f769i-disco |
+stm32g0316-disco |
+stm32l0538-disco |
+stm32l476g-disco |
+stm32l496g-disco |
+stm32mp157c-dk2 |
+teensy31 |
+telosb |
+thingy52 |
+ublox-c030-u201 |
+udoo |
+usb-kw41z |
+waveshare-esp32s3-touch-lcd-128 |
+waveshare-nrf52840-eval-kit |
+weact-f401cc |
+weact-f401ce |
+weact-f411ce |
+weact-g030f6 |
+wemos-zero |
+xg23-pk6068a |
+yarm |
+yunjia-nrf51822 |
+z1 |
+zedboard-noelv |
+zigduino |
+## case: alias-candidate
+## command: BOARDS=native make --no-print-directory -C examples/basic/hello-world info-boards-supported BOARD=nrf52840dk BINDIRBASE=@TMP@/bin
+## expect: 3
+## exit: 0
+## stdout:
+native64|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+native64 |
+## case: alias-supported
+## command: BOARDS=nrf52840dk BOARDS_SUPPORTED='native nrf52840dk' make --no-print-directory -C examples/basic/hello-world info-boards-supported BINDIRBASE=@TMP@/bin
+## expect: parity
+## exit: 0
+## stdout:
+nrf52840dk|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+nrf52840dk |
+## case: alias-supported-native64
+## command: BOARDS='nrf52840dk native64' BOARDS_SUPPORTED='native nrf52840dk' make --no-print-directory -C examples/basic/hello-world info-boards-supported BINDIRBASE=@TMP@/bin
+## expect: 3
+## exit: 0
+## stdout:
+native64 nrf52840dk|
+## stderr:
+using BOARD="native64" as "native" on a 64-bit system|
+## file:
+nrf52840dk |
+native64 |
+## end

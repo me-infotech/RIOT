@@ -84,6 +84,11 @@ class Evaluator:
         self.read: list = []          # YAML files read, in order
         self.skipped: list = []       # MAKE_ONLY files
         self.messages: list = []      # (level, text)
+        # Make reports a missing include only after reading every Make file
+        # (an `$(error …)` after the include comes first); True: as Make,
+        # the missing files are collected (`missing`, check_missing())
+        self.defer_missing = False
+        self.missing: list = []
 
     # -- data files --------------------------------------------------------------
     def load(self, yaml_path: str) -> list:
@@ -216,4 +221,13 @@ class Evaluator:
                              "the request is outside the scope of the data "
                              "(dist/tools/config_data/scope.yaml)")
         elif not optional:
+            if self.defer_missing:
+                self.missing.append(f"{where}: {name}: no such file")
+                return
             raise ResolveError(f"{where}: {name}: no such file")
+
+    def check_missing(self):
+        """The first missing include (defer_missing), as Make reports it
+        after reading the Make files."""
+        if self.missing:
+            raise ResolveError(self.missing[0])

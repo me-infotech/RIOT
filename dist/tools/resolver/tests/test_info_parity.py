@@ -4,8 +4,9 @@
 """P1: the resolver prints what Make printed on the base commit, for every
 application and board of the sample (golden files of steps G0-1/G0-2);
 P2: it takes as many dependency passes and reads the data of exactly the
-files Make read; P3: info-boards-supported; P4: the command line, its
-exit codes and the errors for requests outside the data.
+files Make read; P3: info-boards-supported (the API; the command is
+step G2A-1); P4: the command line, its exit codes and the errors for
+requests outside the data (the environment: test_environment.py).
 
 No Make is run here: the reference is the golden files.
 
@@ -56,9 +57,11 @@ def make_list(app: str, app_dir: str, board: str) -> list:
                             sample.RIOTBASE) for w in words]
 
 
-def run(args):
+def run(args, **environ):
+    """The CLI in a clean environment (it takes Make's variables of the
+    environment, decision 5 of correction g3-04)."""
     return subprocess.run([sys.executable, CLI] + args, cwd=sample.RIOTBASE, capture_output=True,
-                          text=True, check=False)
+                          text=True, check=False, env={**sample.environment(), **environ})
 
 
 class InfoParityTest(unittest.TestCase):
@@ -102,6 +105,10 @@ class SameWorkTest(unittest.TestCase):
                 make_read = {R.yaml_name(p) for p in make_list(app, app_dir, board)
                              if p in converted}
                 make_read.add(os.path.join(app_dir, "riot-app.yaml"))   # MAKEFILE_LIST: `Makefile`
+                # the board aliases of makefiles/board_alias.inc.mk are data
+                # since step G2A-1 (the Make file of the base had them)
+                if "makefiles/board_alias.inc.mk" in make_list(app, app_dir, board):
+                    make_read.add("makefiles/board_aliases.inc.yaml")
                 self.assertEqual(set(resolved(app_dir, board)["data_files"]), make_read)
 
 
@@ -131,9 +138,13 @@ class BoardsSupportedTest(unittest.TestCase):
                 api = resolver.boards_supported(os.path.join(sample.RIOTBASE, app_dir),
                                                 sample.BOARDS)
                 self.assertEqual(" ".join(api), expected)
-                cli = run(["-C", app_dir, "BOARDS=" + " ".join(sample.BOARDS),
-                           "info-boards-supported"])
-                self.assertEqual((cli.returncode, cli.stdout), (0, expected + "\n"))
+                # the CLI is `make info-boards-supported` now (step G2A-1,
+                # dist/tools/info_boards): native64 has no data, so it exits
+                # 3 (decisions I1, I2); its parity: dist/tools/info_boards/tests
+                cli = run(["-C", app_dir, "info-boards-supported"],
+                          BOARDS=" ".join(sample.BOARDS))
+                self.assertEqual((cli.returncode, cli.stdout), (3, ""))
+                self.assertIn("board native64 is not in the data", cli.stderr)
 
 
 class CommandLineTest(unittest.TestCase):
@@ -181,7 +192,7 @@ class CommandLineTest(unittest.TestCase):
 
     def test_usage_errors(self):
         for args in ([], ["-x", "info-modules"], ["BOARD=native64", "info-nothing"],
-                     ["info-boards-supported"]):
+                     ["BOARD=nrf52840dk", "info-boards-supported", "info-nothing"]):
             with self.subTest(args=args):
                 self.assertEqual(run(["-C", "examples/basic/hello-world"] + args).returncode, 1)
 

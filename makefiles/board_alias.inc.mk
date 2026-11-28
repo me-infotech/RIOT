@@ -1,11 +1,9 @@
-# define board aliases as follows
-# BOARD_ALIAS += alias-name:real-name
-BOARD_ALIAS += feather-nrf52840:adafruit-feather-nrf52840-express
-BOARD_ALIAS += feather-nrf52840-sense:adafruit-feather-nrf52840-sense
-
-# default to native32 or native64 depending on host platform
+# the board aliases (BOARD_ALIAS += alias-name:real-name) are data:
+# makefiles/board_aliases.inc.yaml; the file included here is generated from
+# it (`just generate-config-data`). native is native32 or native64 depending
+# on the host platform.
 _platform_bits := $(shell getconf LONG_BIT)
-BOARD_ALIAS += native:native$(_platform_bits)
+include $(RIOTMAKE)/board_aliases.inc.mk
 
 # include color echo macros
 include $(RIOTMAKE)/utils/ansi.mk

@@ -314,3 +314,16 @@ steps:
       pip: [pyyaml]
       tools: [just@1.59.0]
     docs: dist/tools/test/README.md
+  - id: g2a-01-info-boards-supported
+    title: List the boards an application can be built for (info-boards-supported) from the configuration data, without Make
+    group: "2A"
+    targets:
+      - name: info-boards-supported
+        now: just info-boards-supported <application> [BOARD=<board>] [BOARDS="<board>…"] [VAR=VALUE…] (BOARDS also from the environment; exit 3 for a board without data, then make)
+        hardware: false
+    tests:
+      - dist/tools/info_boards/tests
+    requires:
+      pip: [pyyaml]
+      tools: [just@1.59.0]
+    docs: dist/tools/info_boards/README.md

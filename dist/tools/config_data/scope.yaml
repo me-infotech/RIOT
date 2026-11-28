@@ -73,6 +73,9 @@ pipeline:
 # auto_init submodules).
 - makefiles/application.inc.mk
 - makefiles/auto_init.inc.mk
+# Step G2A-1: the board aliases (makefiles/board_alias.inc.mk includes the
+# generated file; the use of the aliases is algorithm).
+- makefiles/board_aliases.inc.mk
 # Step G3-1 (build without Make): the module Makefiles Make reads when it
 # builds the applications above for nrf52840dk (the directories of its
 # DIRS recursion and the package module file). Their YAML is
@@ -174,6 +177,7 @@ modules:
 restructured:
 - drivers/periph_common/Makefile
 - makefiles/auto_init.inc.mk
+- makefiles/board_aliases.inc.mk
 # Step G0-3: the build data (step G3-1) is the only source of the build part
 # of these Make files. For each data file: the Make file it describes and
 # what is generated from it - `whole`: the Make file itself; `part`: the

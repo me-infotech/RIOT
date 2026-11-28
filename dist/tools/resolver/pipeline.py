@@ -13,6 +13,7 @@ fixpoint, the features check and the checks of the result are code.
 from __future__ import annotations
 
 import os
+import struct
 import sys
 
 from evaluate import OutOfScope, ResolveError, RIOTBASE, rel
@@ -25,7 +26,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "features_yaml2mx"))
 import yaml  # noqa: E402
 
 MAX_PASSES = 50           # the fixpoint is reached after 3-4 passes in the scope
-BOARD_ALIASES = ("native", "feather-nrf52840", "feather-nrf52840-sense")
+# the board aliases are data (step G2A-1); board_alias.inc.mk includes the
+# Make file generated from it
+ALIAS_DATA = "makefiles/board_aliases.inc.yaml"
+# makefiles/utils/ansi.mk:8, :11 (as `echo -e` prints them)
+ANSI_RED, ANSI_RESET = "\033[1;31m", "\033[0m"
+# the level of a message that is printed as it is (Make's `echoinfo` and
+# `echoerr` of makefiles/color.inc.mk:71-76, on stderr)
+RAW = "raw"
 
 
 def data(path: str) -> str:
@@ -182,10 +190,61 @@ def insecure_checks(ev):
                                        "only partly implemented and not yet thouroughly tested."))
 
 
+# --- makefiles/board_alias.inc.mk -------------------------------------------------------
+def board_aliases(v) -> dict:
+    """BOARD_ALIAS (alias:board words of the data) as alias -> board."""
+    out = {}
+    for word in v.words("BOARD_ALIAS"):
+        alias, _, real = word.partition(":")
+        out.setdefault(alias, real)
+    return out
+
+
+def board_alias(ev, apply: bool = True, isatty=os.isatty):
+    """makefiles/board_alias.inc.mk (Makefile.include:76): the aliases are
+    data (ALIAS_DATA); `apply`: use the alias as Make does (:13-33: BOARD
+    becomes the board, BOARDS_SUPPORTED, BOARDS_UNSUPPORTED and
+    TEST_ON_CI_BLACKLIST get it where they name the alias, Make's message on
+    stderr); otherwise only tell it. Returns the alias used, or None."""
+    v = ev.v
+    v.set("_platform_bits", str(8 * struct.calcsize("l")), "simple")   # :5 getconf LONG_BIT
+    ev.run_file(data(ALIAS_DATA))                                         # :6
+    patterns = f"{v.get('BOARD')}:%".split()                              # :13
+    used = " ".join(keep(patterns, v.words("BOARD_ALIAS"))).replace(":", " ").split()
+    v.set_words("_BOARD_ALIAS_USED", used)
+    if not used:
+        return None
+    alias, real = used[0], used[-1]                                       # :15-16
+    if not apply:
+        return alias
+    v.set_words("_alias", [alias])
+    v.set_words("_board", [real])
+    v.command_line("BOARD", real)                                         # :19 override
+    for name, copy in (("BOARDS_SUPPORTED", "_boards_supported"),         # :20-25
+                       ("BOARDS_UNSUPPORTED", "_boards_unsupported"),
+                       ("TEST_ON_CI_BLACKLIST", "_test_blacklist")):
+        before = v.words(name)
+        v.set_words(copy, before)
+        v.add(name, real if keep([alias], before) else "")
+    if alias == "native":                                                 # :27-28 echoinfo
+        bits = v.get("_platform_bits")
+        ev.messages.append((RAW, f'using BOARD="{real}" as "{alias}" on a {bits}-bit '
+                                 "system\n"))
+    else:                                                                 # :29-31 echoerr
+        text = (f'Warning: BOARD="{alias}" is a deprecated alias. Consider using '
+                f'BOARD="{real}" instead.\n')
+        # makefiles/color.inc.mk:17-25: red if stdout and stderr are terminals
+        if v.get("CC_NOCOLOR").strip() != "1" and isatty(1) and isatty(2):
+            text = ANSI_RED + text + ANSI_RESET
+        ev.messages.append((RAW, text))
+    return alias
+
+
 # --- Makefile.include ----------------------------------------------------------------
 def prelude(ev, board: bool = True):
     """Makefile.include:27-38 (directories), :53 (Makefile.local), :57-59,
-    :74-75 (board aliases), :128-129 (OS), :153-171 (TOOLCHAIN), :173
+    :76 (board aliases: applied for the global goals, `board` False; refused
+    otherwise), :128-129 (OS), :153-171 (TOOLCHAIN), :173
     (cargo-settings.inc.mk:49-59), :193-202 (BOARDDIR)."""
     v = ev.v
     root = os.path.normpath(v.get("RIOTBASE") or RIOTBASE)
@@ -203,6 +262,7 @@ def prelude(ev, board: bool = True):
         if os.path.exists(os.path.join(ev.curdir, name)):
             raise OutOfScope(f"{rel(os.path.join(ev.curdir, name))} exists; "
                              "not covered by the data")
+    alias = board_alias(ev, apply=not board)
     sysname, machine = os.uname().sysname, os.uname().machine
     v.set("OS", sysname, "simple")
     v.set("OS_ARCH", machine, "simple")
@@ -212,11 +272,22 @@ def prelude(ev, board: bool = True):
     if not board:
         return
     name = v.get("BOARD").strip()
-    if name in BOARD_ALIASES:
+    if alias is not None:
         raise OutOfScope(f"BOARD={name} is an alias (makefiles/board_alias.inc.mk); "
                          "give the board itself")
     v.set_words("BOARD", [name])
     find_boarddir(v)
+
+
+def info_boarddir(v):
+    """makefiles/info-global.inc.mk:28 (the sub-make of a board): the first
+    of BOARDSDIRS with a directory named BOARD, or empty (no error: Make
+    stops later, in Makefile.features)."""
+    board = v.get("BOARD").strip()
+    dirs = v.words("EXTERNAL_BOARD_DIRS") + v.words("RIOTBOARD")
+    v.set_words("BOARDSDIRS", dirs)
+    found = [d for d in dirs if board and os.path.isdir(os.path.join(d, board))]
+    v.set_words("BOARDDIR", [os.path.normpath(os.path.join(found[0], board))] if found else [])
 
 
 def find_boarddir(v):
