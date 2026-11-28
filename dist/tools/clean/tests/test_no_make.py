@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import sample  # noqa: E402
 
 JUST = shutil.which("just")
-MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
+MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=@])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
                        re.M)
 TRACER = textwrap.dedent("""
     import os, sys, json
@@ -221,11 +221,11 @@ class RecipeTest(unittest.TestCase):
 
     def test_detector(self):
         for text in ("make clean", "cd x && make -C y", '"make" -C pkg clean', "$(MAKE) -C x",
-                     "x;gmake"):
+                     "x;gmake", "@make clean", "@$(MAKE) -C x"):
             with self.subTest(text=text):
                 self.assertTrue(MAKE_CALL.findall(text))
         for text in ("cmake --build b", "makefiles/scan-build.inc.mk", "remake", "make_it.sh",
-                     "clean.py", "Makefile.include"):
+                     "clean.py", "Makefile.include", "@cmake --build b"):
             with self.subTest(text=text):
                 self.assertEqual(MAKE_CALL.findall(text), [])
 

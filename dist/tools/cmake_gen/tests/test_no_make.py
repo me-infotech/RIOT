@@ -33,7 +33,7 @@ sys.path.insert(0, HERE)
 import sample  # noqa: E402
 
 CMAKE, NINJA = shutil.which("cmake"), shutil.which("ninja")
-MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
+MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=@])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
                        re.M)
 
 TRACER = textwrap.dedent("""
@@ -181,14 +181,15 @@ class MakeCallDetectorTest(unittest.TestCase):
 
     def test_finds_calls(self):
         for text in ("make all", "cd x && make -C y", '"make" -C pkg', "$(MAKE) -C x",
-                     "command = /bin/sh -c 'gmake x'", "COMMAND make", "x;make"):
+                     "command = /bin/sh -c 'gmake x'", "COMMAND make", "x;make",
+                     "@make all", "@$(MAKE) -C x"):
             with self.subTest(text=text):
                 self.assertTrue(MAKE_CALL.findall(text))
 
     def test_ignores_other_words(self):
         for text in ("cmake --build b", "/usr/bin/cmake -E echo", "makefiles/cflags.build.yaml",
                      "CMAKE_MAKE_PROGRAM", "remake", "make_it.sh", "Makefile.include",
-                     "-DMODULE_MAKE_X"):
+                     "-DMODULE_MAKE_X", "@cmake --build b"):
             with self.subTest(text=text):
                 self.assertEqual(MAKE_CALL.findall(text), [])
 

@@ -119,7 +119,8 @@ class MakeCallDetectorTest(unittest.TestCase):
             self.assertEqual(recipes_calling_make(dump(path)), expected, body)
 
     def test_detects_calls(self):
-        for body in ("make all", "@make -C doc", "cd x && make", "gmake info", "$(MAKE) -C x"):
+        for body in ("make all", "@make -C doc", "cd x && make", "gmake info", "$(MAKE) -C x",
+                     "@$(MAKE) -C x"):
             with self.subTest(body=body):
                 self.check(body, ["r"])
 

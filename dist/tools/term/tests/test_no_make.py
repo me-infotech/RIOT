@@ -34,7 +34,7 @@ import harness  # noqa: E402
 import sample  # noqa: E402
 
 JUST = shutil.which("just")
-MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
+MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=@])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
                        re.M)
 TRACER = textwrap.dedent("""
     import os, sys, json
@@ -220,11 +220,12 @@ class RecipeTest(unittest.TestCase):
                 self.assertEqual(MAKE_CALL.findall(body), [])
 
     def test_detector(self):
-        for text in ("make term", "cd x && make -C y", '"make" -C pkg', "$(MAKE) -C x", "x;gmake"):
+        for text in ("make term", "cd x && make -C y", '"make" -C pkg', "$(MAKE) -C x", "x;gmake",
+                     "@make term", "@$(MAKE) -C x"):
             with self.subTest(text=text):
                 self.assertTrue(MAKE_CALL.findall(text))
         for text in ("cmake --build b", "makefiles/tools/serial.inc.mk", "remake", "make_it.sh",
-                     "Makefile.include", "term.py"):
+                     "Makefile.include", "term.py", "@cmake --build b"):
             with self.subTest(text=text):
                 self.assertEqual(MAKE_CALL.findall(text), [])
 

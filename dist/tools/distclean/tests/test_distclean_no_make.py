@@ -145,6 +145,8 @@ class RecipeTest(unittest.TestCase):
         self.assertIn("dist/tools/clean/clean.py distclean", body)
         self.assertEqual(N.MAKE_CALL.findall(body), [])
         self.assertTrue(N.MAKE_CALL.findall('"make" -C pkg distclean'))
+        self.assertTrue(N.MAKE_CALL.findall('@make -C pkg distclean'))
+        self.assertEqual(N.MAKE_CALL.findall('@cmake --build b'), [])
 
 
 if __name__ == "__main__":
