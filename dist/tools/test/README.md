@@ -92,6 +92,56 @@ Make on the base (`git archive db4fc1c576`, `tests/record_golden.py`); the
 cases are in `tests/tsample.py`. Run: `dist/tools/migration/run_tests.py
 --step g2b-03-test`.
 
+## Mutation probe
+
+Base `07f71e61f8`, run on 2026-11-28 (the first record of 2026-11-22 was lost
+and is replaced by this one). One deliberate defect per rule of the matrix
+above; every test module of `tests/` was run for each (`python3 -m unittest
+discover -s dist/tools/test/tests`), the number is the failed tests
+(failures, errors) with the modules that fail in brackets.
+
+| Id | Deliberate defect | Failing tests |
+|---|---|---|
+| D1 | TESTS default empty in the data | failures=9 (data, parity, transition) |
+| D2 | DLCACHE_DIR default changed in the data | failures=25 (data, parity, transition) |
+| D3 | PYTHONPATH default changed in the data | failures=26 (algorithm, data, parity, transition) |
+| D4 | TESTRUNNER_RESET_AFTER_TERM not exported for test in the data | failures=23, errors=1 (algorithm, data, parity, transition) |
+| G1 | adapter edited by hand | failures=1 (data) |
+| G2 | setup_dirs.inc.mk without the include of its adapter | failures=13 (data, transition) |
+| A1a | probe_tests keeps files ending with ~ | failures=4 (algorithm, parity) |
+| A1b | probe_tests keeps non-executable files | failures=4 (algorithm, parity) |
+| A1c | probe_tests in reverse order | failures=4 (algorithm, parity) |
+| A2 | RIOTPROJECT is the directory, not the git top | failures=1 (algorithm) |
+| A3 | DLCACHE_DIR not made absolute | failures=1 (algorithm) |
+| A4a | Docker rule applies to every board (not native only) | failures=4, errors=1 (algorithm, parity) |
+| A4b | Docker rule ignores that the run is already inside a container | failures=1 (algorithm) |
+| A4c | Docker rule also for test/available | errors=1 (algorithm) |
+| A4d | TEST_DEPS not rejected (exit 3) | failures=2 (algorithm) |
+| A5a | loop does not stop at the first failure | failures=20 (algorithm, parity) |
+| A5b | scripts run in sorted order, not in the order of TESTS | failures=1 (parity) |
+| A5c | $(Q) always quiet | failures=5 (algorithm, parity) |
+| A6a | empty whitelist checked (unset must not be) | failures=21 (algorithm, no_make, parity) |
+| A6b | blacklist entry all ignored | failures=3 (algorithm, parity) |
+| A6c | test -n gets TESTS with its blanks | failures=2 (algorithm, parity) |
+| A7a | MAKELEVEL not incremented | failures=13 (algorithm, parity) |
+| A7b | command line in MAKEFLAGS not reversed | failures=15 (algorithm, parity, transition) |
+| A7c | blank not escaped in MAKEFLAGS | failures=9 (algorithm, parity, transition) |
+| A7d | no --no-print-directory with QUIET=1 | failures=12 (algorithm, parity) |
+| A7e | MAKEFLAGS without flag r | failures=13 (algorithm, parity) |
+| E1 | MAKEFLAGS/MFLAGS of the environment not rejected | failures=1 (algorithm) |
+| E2 | MFLAGS of the environment not rejected | failures=1 (algorithm) |
+| E3 | no target export of TESTRUNNER_RESET_AFTER_TERM for test | failures=11, errors=1 (algorithm, parity) |
+| E4 | scripts not run in the application directory | failures=13 (algorithm, parity) |
+| X1 | outside the data exits 2, not 3 | failures=5 (algorithm) |
+| X2 | configuration error exits 1, not 2 | failures=1 (algorithm) |
+| X3 | unknown programmer: no FLASHFILE error | failures=1 (algorithm) |
+| N1 | test.py starts make | failures=70, errors=1 (algorithm, no_make, parity, transition) |
+| N2 | test.py opens a Make file | failures=14 (no_make) |
+| R1 | just recipe test calls make | failures=3, errors=1 (no_make, transition) |
+| O1 | register: test not hardware | failures=1 (transition) |
+
+37/37 defects detected (2026-11-28, base `07f71e61f8`; each file copied before the change, restored from the copy and compared by SHA-256; data mutations regenerate the adapters, which are restored from their copies too; HOME a temporary directory). No defect survived and no test was changed or added. The set includes the revised Docker rule (A4a: not only native boards; A4b: inside a container; A4c: also for `test/available`) and MAKEFLAGS/MFLAGS in the environment (E1, E2). Ids: D data and adapters, G generator and include, A algorithm, E environment of the scripts, X exit status, N no make, R just recipe, O register.
+
 ## Deviations and limits
 
 * **Environment, deviation (decision of 2026-11-28, point 2):** a value
