@@ -95,6 +95,7 @@ _doc-doxygen-version:
 # directory, without arguments and with the absolute path, as Make did.
 # List the serial TTYs connected to this host.
 [no-cd]
+[no-exit-message]
 list-ttys:
     @{{ justfile_directory() }}/dist/tools/usb-serial/ttys.py
 
