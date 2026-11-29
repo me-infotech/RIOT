@@ -268,6 +268,11 @@ class Variables:
             if "arith" in term:
                 value = arith(self.arith_text(term["arith"]))
                 return hex(value) if term["arith"].get("format") == "hex" else str(value)
+            if "lines" in term:
+                # schema 5: the lines joined by newlines (Make's define)
+                return "\n".join("".join(self.term(p) for p in (line if isinstance(line, list)
+                                                                   else [line]))
+                                  for line in term["lines"])
             if "when" in term:
                 # Make's `$(if …)`: `then` if the selection is not empty
                 when = term["when"]

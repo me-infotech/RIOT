@@ -7,7 +7,8 @@ Unit tests for the register of migration steps (steps.yaml) and its runner.
 They enforce the organisation of the migration tests:
 
 * O1  the register is consistent (keys, groups, unique targets, existing
-      test directories with test modules, hardware targets have a board test);
+      test directories with test modules, hardware targets have a board test,
+      pinned sources of `requires: git:` with a full commit and SHA-256);
 * O2  every target that is run with just is registered, and every registered
       just target exists, so no migrated target can exist without tests;
 * O3  only the migration-tests workflow runs migration tests, and it takes
@@ -16,6 +17,7 @@ They enforce the organisation of the migration tests:
 Run: python3 -m unittest discover -s dist/tools/migration/tests -v
 """
 import copy
+import io
 import json
 import os
 import shutil
@@ -23,6 +25,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL_DIR = os.path.dirname(HERE)
@@ -116,6 +120,32 @@ class ValidatorTest(unittest.TestCase):
         del step["requires"]
         self.assert_problem("missing key 'requires'", step)
 
+    GIT = {"url": "https://github.com/x/y", "commit": "a" * 40,
+           "files": [{"from": "y.py", "to": "dist/tools/y/y.py", "sha256": "b" * 64}]}
+
+    def with_git(self, **changes):
+        source = copy.deepcopy(self.GIT)
+        source.update(changes)
+        return self.changed(requires={"pip": [], "tools": [], "git": [source]})
+
+    def test_requires_git_valid(self):
+        self.assertEqual(self.problems(self.with_git()), [])
+
+    def test_requires_git_problems(self):
+        for changes, text in (({"url": "http://x/y"}, "url must be https://"),
+                              ({"commit": "abc"}, "full SHA-1"),
+                              ({"files": []}, "no files"),
+                              ({"files": [{"from": "a", "to": "b", "sha256": "c"}]},
+                               "64 hex digits"),
+                              ({"files": [{"from": "a", "to": "../b", "sha256": "b" * 64}]},
+                               "not inside the tree"),
+                              ({"files": [{"from": "a", "sha256": "b" * 64}]}, "file needs 'to'"),
+                              ({"branch": "main"}, "unknown key 'branch'")):
+            with self.subTest(changes=changes):
+                self.assert_problem(text, self.with_git(**changes))
+        self.assert_problem("requires: unknown key 'apt'",
+                            self.changed(requires={"pip": [], "apt": []}))
+
     def test_group_id_accepted_and_bad_ones_rejected(self):
         self.assertEqual(self.problems(self.changed(id="g2a-01-info-x")), [])
         for bad in ("g0-1-config", "g9-01-x", "G0-01-x", "g0-01"):
@@ -187,7 +217,25 @@ class SelectionTest(unittest.TestCase):
     def test_matrix_has_one_job_per_step(self):
         jobs = rt.matrix(self.steps)["include"]
         self.assertEqual([j["id"] for j in jobs], ["p9-example-step", "p6-build"])
-        self.assertEqual(set(jobs[0]), {"id", "group", "pip", "tools"})
+        self.assertEqual(set(jobs[0]), {"id", "group", "pip", "tools", "fetch"})
+        self.assertEqual(jobs[0]["fetch"], "")
+
+    def test_matrix_fetch_for_pinned_sources(self):
+        step = copy.deepcopy(VALID_STEP)
+        step["requires"]["git"] = [copy.deepcopy(ValidatorTest.GIT)]
+        self.assertEqual(rt.matrix([step])["include"][0]["fetch"], "1")
+
+    def test_fetch_dry_run_prints_the_pinned_commands(self):
+        step = copy.deepcopy(VALID_STEP)
+        step["requires"]["git"] = [copy.deepcopy(ValidatorTest.GIT)]
+        out = io.StringIO()
+        with redirect_stdout(out), mock.patch.object(rt.subprocess, "run") as run:
+            self.assertEqual(rt.fetch([step], dry_run=True), [])
+        run.assert_not_called()                         # nothing is cloned
+        text = out.getvalue()
+        self.assertIn(f"fetch -q --depth 1 https://github.com/x/y {'a' * 40}", text)
+        self.assertIn("checkout -q FETCH_HEAD", text)
+        self.assertIn(f"cp y.py dist/tools/y/y.py  # sha256 {'b' * 64}", text)
 
     def test_matrix_command_prints_json(self):
         result = subprocess.run([sys.executable, os.path.join(TOOL_DIR, "run_tests.py"),
@@ -239,6 +287,10 @@ class WorkflowOrganisationTest(unittest.TestCase):
         self.assertIn("run_tests.py --matrix", text)
         self.assertIn("fromJSON(needs.register.outputs.matrix)", text)
         self.assertIn("run_tests.py --step", text)
+        # pinned sources (requires git) are fetched before the tests of a step
+        fetch = text.index("--fetch")
+        self.assertIn("if: matrix.fetch != ''", text[:fetch])
+        self.assertLess(fetch, text.index("--verbose"))
         for step in rt.load():
             for test_dir in step["tests"]:
                 with self.subTest(test_dir=test_dir):

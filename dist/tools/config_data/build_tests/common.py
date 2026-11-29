@@ -29,6 +29,10 @@ BUILD = SCOPE["build"]
 # The commit the Make files were split from (G3-1 on the fork's master): the
 # build part of these Make files is unchanged there (scope.yaml build_base).
 BASE = SCOPE["build_base"]
+# Build data of later steps, split from their Make files after build_base:
+# data file -> (step, the commit of its golden files, golden/<step>/)
+LATER = {"makefiles/kconfig.build.yaml": ("g2a-03", "1b0c1c1499"),
+         "makefiles/tools/kconfiglib.build.yaml": ("g2a-03", "1b0c1c1499")}
 
 APPS = {
     "hello-world": "examples/basic/hello-world",
@@ -108,11 +112,18 @@ def exported_variables(rules: list) -> set:
     return names
 
 
-def all_rules() -> list:
+def all_rules(step: str = None) -> list:
+    """The rules of the build data of step G0-3 (`step` None: all data files
+    except those of LATER) or of the later step `step`."""
     out = []
     for data in sorted(BUILD):
-        out += rules_of(data)
+        if (LATER[data][0] if data in LATER else None) == step:
+            out += rules_of(data)
     return out
+
+
+def golden_dir(step: str = None) -> str:
+    return GOLDEN if step is None else os.path.join(GOLDEN, step)
 
 
 def environment() -> dict:

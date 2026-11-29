@@ -12,16 +12,26 @@ Examples (from the repository root):
     dist/tools/migration/run_tests.py --group 1
     dist/tools/migration/run_tests.py --target print-versions
     dist/tools/migration/run_tests.py --matrix              # CI job matrix
+    dist/tools/migration/run_tests.py --step <id> --fetch   # CI: pinned sources
 
 Every test directory runs in its own `python -m unittest discover`, so test
 modules of different steps never share a process or a module name.
+
+`requires: git:` names files a step's tests need that are not in git (e.g.
+Kconfiglib, which Make downloads): a repository, the commit it is pinned to
+and per file its place in the tree and its SHA-256. `--fetch` (CI only)
+clones the repository at that commit and copies the files; `--fetch
+--dry-run` prints the commands.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 import yaml
 
@@ -36,6 +46,11 @@ FOUNDATION = "G0"
 STEP_KEYS = {"id", "title", "group", "targets", "tests", "requires", "docs"}
 OPTIONAL_STEP_KEYS = {"provides"}
 TARGET_KEYS = {"name", "now", "hardware", "board_test"}
+REQUIRES_KEYS = {"pip", "tools", "git"}
+GIT_KEYS = {"url", "commit", "files"}
+GIT_FILE_KEYS = {"from", "to", "sha256"}
+COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 # `p3-topic` (roadmap phase) or `g0-01-topic` (group and number, like the branch)
 ID_PATTERN = re.compile(r"^(p[0-9]+|g(0|1|2a|2b|2c|3)-[0-9]{2})-[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -94,6 +109,37 @@ def validate(steps, root=RIOTBASE):
         docs = step.get("docs")
         if docs and not os.path.isfile(os.path.join(root, docs)):
             problems.append(f"{where}: docs file {docs} does not exist")
+        problems += requires_problems(where, step.get("requires"))
+    return problems
+
+
+def requires_problems(where, requires):
+    """The form of `requires` (pip, tools, git: pinned files not in git)."""
+    if not isinstance(requires, dict):
+        return [] if requires is None else [f"{where}: requires must be a mapping"]
+    problems = [f"{where}: requires: unknown key {k!r}"
+                for k in sorted(set(requires) - REQUIRES_KEYS)]
+    for source in requires.get("git") or []:
+        url = source.get("url", "<no url>")
+        problems += [f"{where}: requires git {url}: unknown key {k!r}"
+                     for k in sorted(set(source) - GIT_KEYS)]
+        problems += [f"{where}: requires git {url}: missing key {k!r}"
+                     for k in sorted(GIT_KEYS - set(source))]
+        if not str(url).startswith("https://"):
+            problems.append(f"{where}: requires git {url}: url must be https://")
+        if not COMMIT_PATTERN.match(str(source.get("commit", ""))):
+            problems.append(f"{where}: requires git {url}: commit must be a full SHA-1")
+        for entry in source.get("files") or []:
+            problems += [f"{where}: requires git {url}: file needs {k!r}"
+                         for k in sorted(GIT_FILE_KEYS - set(entry))]
+            if not SHA256_PATTERN.match(str(entry.get("sha256", ""))):
+                problems.append(f"{where}: requires git {url}: sha256 of {entry.get('to')} "
+                                "must be 64 hex digits")
+            to = str(entry.get("to", ""))
+            if to.startswith("/") or ".." in to.split("/"):
+                problems.append(f"{where}: requires git {url}: {to} is not inside the tree")
+        if not source.get("files"):
+            problems.append(f"{where}: requires git {url}: no files")
     return problems
 
 
@@ -119,7 +165,45 @@ def matrix(steps):
         "group": str(s["group"]),
         "pip": " ".join(s["requires"].get("pip", [])),
         "tools": ",".join(s["requires"].get("tools", [])),
+        "fetch": "1" if s["requires"].get("git") else "",
     } for s in steps]}
+
+
+def fetch_commands(source, workdir):
+    """The commands that get the pinned commit of one `requires: git:`
+    source into workdir (no history, only that commit)."""
+    return [["git", "init", "-q", workdir],
+            ["git", "-C", workdir, "fetch", "-q", "--depth", "1", source["url"], source["commit"]],
+            ["git", "-C", workdir, "checkout", "-q", "FETCH_HEAD"]]
+
+
+def sha256(path):
+    with open(path, "rb") as file:
+        return hashlib.sha256(file.read()).hexdigest()
+
+
+def fetch(steps, dry_run=False, root=RIOTBASE):
+    """Clone each pinned source at its commit and copy its files into the
+    tree, checking their SHA-256 (CI). Returns a list of problems."""
+    problems = []
+    for step in steps:
+        for source in step["requires"].get("git") or []:
+            with tempfile.TemporaryDirectory(prefix="migration-fetch-") as workdir:
+                for cmd in fetch_commands(source, workdir):
+                    if dry_run:
+                        print(" ".join(cmd))
+                    elif subprocess.run(cmd, check=False).returncode != 0:
+                        return problems + [f"{step['id']}: {' '.join(cmd)} failed"]
+                for entry in source["files"]:
+                    target = os.path.join(root, entry["to"])
+                    if dry_run:
+                        print(f"cp {entry['from']} {entry['to']}  # sha256 {entry['sha256']}")
+                        continue
+                    shutil.copyfile(os.path.join(workdir, entry["from"]), target)
+                    if sha256(target) != entry["sha256"]:
+                        problems.append(f"{step['id']}: {entry['to']}: SHA-256 differs from "
+                                        "the register")
+    return problems
 
 
 def run_step(step, verbosity):
@@ -140,6 +224,9 @@ def main(argv=None):
     parser.add_argument("--target")
     parser.add_argument("--list", action="store_true", help="list steps and targets")
     parser.add_argument("--matrix", action="store_true", help="print the CI job matrix")
+    parser.add_argument("--fetch", action="store_true",
+                        help="CI: get the pinned files of `requires: git:` into the tree")
+    parser.add_argument("--dry-run", action="store_true", help="with --fetch: print only")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -156,6 +243,11 @@ def main(argv=None):
     if args.matrix:
         print(json.dumps(matrix(chosen)))
         return 0
+    if args.fetch:
+        problems = fetch(chosen, args.dry_run)
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        return 1 if problems else 0
     if args.list:
         for s in chosen:
             names = ", ".join(t["name"] for t in entries(s))

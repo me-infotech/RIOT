@@ -233,7 +233,9 @@ class DataFilesTest(unittest.TestCase):
                 with open(os.path.join(RIOTBASE, path), encoding="utf-8") as file:
                     text = file.read()
                 self.assertEqual(schema.validate(yaml.safe_load(text)), [])
-                self.assertIn("G3-1", text.split("schema:")[0])
+                head = text.split("schema:")[0]
+                # the data of a later step (G2A-3: Kconfig) names that step
+                self.assertTrue("G3-1" in head or "(step G2A-3)" in head, path)
 
     def test_each_build_data_file_has_its_make_file(self):
         for path in data_files():

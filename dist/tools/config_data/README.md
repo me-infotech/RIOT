@@ -258,7 +258,8 @@ data by `just generate-config-data` (`config_data.py generate`), like the
 module Makefiles and the dependency files. Make reads the generated files,
 the build without Make (`just build`) reads the data: one source.
 
-`scope.yaml` `build` names, for each of the 35 data files, the Make file it
+`scope.yaml` `build` names, for each of the 37 data files (35 of steps G0-3/G3, the two
+Kconfig files of step G2A-3), the Make file it
 describes and its adapter:
 
 | Adapter | Files | Generated | The Make file |
@@ -331,6 +332,16 @@ file said (every schema 1-3 file stays valid):
 | condition `defined: VAR` | the variable has a non-empty value, not expanded | `ifdef VAR` / `ifndef VAR` |
 | condition `count: {var, match?, except?, is: N}` | the selection has N words (repetitions count) | `ifeq (N,$(words SEL))` |
 
+Schema 5 (step G2A-3, decision of 2026-11-29) adds one value, for a value
+of several lines (the header text of autoconf.h, `makefiles/kconfig.build.yaml`):
+
+| Construct | Meaning | Make (generated) |
+|---|---|---|
+| `set: {var: X, value: {lines: [LINE, …]}, export?: true}`; LINE: a text, or a list of parts (texts, `when` values) written one after the other | the lines joined by newlines; only the value of a recursive `set`; a line is no `define`/`endef` | `define X`, the lines (not indented), `endef`, then `export X` (Make leaves the newline before `endef` out of the value) |
+
+Tests: `build_tests/test_schema5.py` (validator samples, generator text, the
+build without Make and GNU Make give the same value byte for byte).
+
 The schema 3 constructs that were "build data only" are written as Make
 now: `arith` as `$(shell echo $$((…)))` or `printf "0x%x"` with
 `$(V:%K=%*1024)`, `unique` as `$(strip $(call uniq,…))` of `Makefile.include`
@@ -370,7 +381,7 @@ dist/tools/migration/run_tests.py --step g0-03-build-flags-data
 | B1 schema 4 validator | `test_schema4.ValidatorTest` | 14 positive, 17 negative samples; schema 4 needed |
 | B2 generator | `test_schema4.GeneratorTest` | exact Make text of each construct, sections, stand-ins left out, `##` lines |
 | B3 evaluator | `test_schema4.EvaluatorTest` | `when` lazy, `defined` unexpanded, `count` with repetitions, export/unexport, sorted files, unique before the pattern, stand-in and section rules read |
-| B4 register | `test_adapters.RegisterTest` | all 35 data files in scope.yaml `build`, Make file next to the data, `none` = only stand-ins |
+| B4 register | `test_adapters.RegisterTest` | all 37 data files in scope.yaml `build`, Make file next to the data, `none` = only stand-ins |
 | B5 one source | `test_adapters.OneSourceTest` | `generate --check`; header; a split Make file includes its part once per section and holds none of its lines; stand-ins name Make files that are not generated; every probe defined once for Make and known to the build without Make |
 | B6 round trip | `test_adapters.RoundTripTest` | original (scope.yaml `build_base`) = generated = data for the 10 files written by the translator; Doxygen lines unchanged; a changed rule is found (skipped without the base commit) |
 | B7 Make parity | `test_make_parity.*` | live Make: value of every variable the data writes (173) and the exported environment (98) for the three applications on nrf52840dk = golden files of the base commit (`record_golden.py`); detector sample |

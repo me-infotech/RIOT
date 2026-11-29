@@ -28,7 +28,7 @@ RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 # `section` and `stand_in` rules, `export`, `unexport`, the value `when`, `sort` of
 # `files`, `once` of `arith` and the conditions `defined` and `count`.
 SCHEMA = 4
-SCHEMAS = (1, 2, 3, 4)
+SCHEMAS = (1, 2, 3, 4, 5)
 
 # `${NAME}` in a text: the value of the variable NAME. It is the only
 # reference the data format knows; Make functions are not allowed.
@@ -252,8 +252,15 @@ def _schema4(rules: list) -> bool:
     return False
 
 
+def _schema5(rules: list) -> bool:
+    """Schema 5 (step G2A-3): the value `lines` (a value of several lines)."""
+    return any(isinstance(value, dict) and "lines" in value for value in _values(rules))
+
+
 def needed_schema(rules: list) -> int:
-    """1 unless the rules use a construct of schema 2, 3 or 4."""
+    """1 unless the rules use a construct of schema 2, 3, 4 or 5."""
+    if _schema5(rules):
+        return 5
     if _schema4(rules):
         return 4
     if _schema3(rules):

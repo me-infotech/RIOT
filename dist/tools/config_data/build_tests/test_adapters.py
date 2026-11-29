@@ -77,7 +77,7 @@ class RegisterTest(unittest.TestCase):
 
     def test_every_data_file_is_registered(self):
         self.assertEqual(sorted(C.BUILD), build_data_files())
-        self.assertEqual(len(C.BUILD), 35)
+        self.assertEqual(len(C.BUILD), 37)          # 35 of G0-3/G3, 2 of G2A-3 (kconfig)
 
     def test_generate_and_check_read_every_data_file(self):
         import config_data  # pylint: disable=import-outside-toplevel

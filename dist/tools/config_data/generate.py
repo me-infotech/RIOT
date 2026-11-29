@@ -164,6 +164,9 @@ def _action(rule: dict, pad: str) -> list:
         (var, items), = rule["add"].items()
         # one line per item, as RIOT writes them
         return [f"{pad}{var} += {value_text(item)}" for item in items]
+    if "set" in rule and isinstance(rule["set"]["value"], dict) \
+            and "lines" in rule["set"]["value"]:
+        return _define(rule["set"], pad)
     if "set" in rule:
         op = {"recursive": "=", "simple": ":=", "conditional": "?="}[
             rule["set"].get("flavor", "recursive")]
@@ -180,6 +183,20 @@ def _action(rule: dict, pad: str) -> list:
         if level in rule:
             return [f"{pad}$({level} {to_make_text(rule[level])})"]
     raise ValueError(f"unknown rule {sorted(rule)}")
+
+
+def _define(spec: dict, pad: str) -> list:
+    """Schema 5 `lines`: `define VAR` … `endef` (the body lines are not
+    indented: Make keeps their blanks), then `export VAR`."""
+    var = spec["var"]
+    out = [f"{pad}define {var}"]
+    for line in spec["value"]["lines"]:
+        parts = line if isinstance(line, list) else [line]
+        out.append("".join(value_text(part) for part in parts))
+    out.append(f"{pad}endef")
+    if spec.get("export"):
+        out.append(f"{pad}export {var}")
+    return out
 
 
 def _comment(text: str, pad: str) -> list:

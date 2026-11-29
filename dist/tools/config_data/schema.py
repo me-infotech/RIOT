@@ -13,6 +13,8 @@ function or other Make syntax is accepted. Schema 2 adds `select` values,
 `nonempty`. Schema 4 (step G0-3) adds the `section` and `stand_in` rules,
 `export` (a rule, and a flag of `set`), `unexport`, the value `when`, `sort` of `files`,
 `once` and `kilo` of `arith` and the conditions `defined` and `count`.
+Schema 5 (step G2A-3) adds the value `lines` (a value of several lines, only
+as the value of a recursive `set`; Make: `define … endef`).
 """
 
 import re
@@ -197,6 +199,8 @@ def value_problems(value, where):
             if body.get("format", "dec") not in ("dec", "hex"):
                 problems.append(f"{here}.format: dec or hex")
         return problems
+    if key == "lines":
+        return [f"{where}: `lines` is only the value of a recursive `set`"]
     if key == "when":
         problems = _keys_problems(body, here, ("test",), ("then", "else"))
         if not problems:
@@ -215,7 +219,37 @@ def value_problems(value, where):
                     if isinstance(body[branch], str) and "," in body[branch]:
                         problems.append(f"{here}.{branch}: `,` is not allowed")
         return problems
-    return [f"{where}: unknown value {key!r} (select, files, subdirs, arith, when)"]
+    return [f"{where}: unknown value {key!r} (select, files, subdirs, arith, when, lines)"]
+
+
+def lines_problems(value, where, flavor):
+    """Schema 5: `{lines: [LINE, …]}`, the value of a recursive `set`; a LINE
+    is a text or a list of parts (texts and `when` values) written one after
+    the other. The value is the lines joined by newlines (Make: the body of
+    `define`, whose last newline before `endef` is not part of the value)."""
+    here = f"{where}.lines"
+    body = value["lines"]
+    problems = [] if flavor == "recursive" else [
+        f"{where}: `lines` needs the flavor recursive (Make's define)"]
+    if not isinstance(body, list) or not body:
+        return problems + [f"{here}: must be a non-empty list"]
+    for i, line in enumerate(body):
+        parts = line if isinstance(line, list) else [line]
+        if isinstance(line, list) and not line:
+            problems.append(f"{here}[{i}]: must not be an empty list")
+        for j, part in enumerate(parts):
+            at = f"{here}[{i}]" + (f"[{j}]" if isinstance(line, list) else "")
+            if isinstance(part, dict):
+                if set(part) != {"when"}:
+                    problems.append(f"{at}: a part of a line is a text or a `when` value")
+                else:
+                    problems += value_problems(part, at)
+            else:
+                problems += _text_problems(part, at)
+                if isinstance(part, str) and part.strip() in ("endef", "define") \
+                        or isinstance(part, str) and part.lstrip().startswith(("endef ", "define ")):
+                    problems.append(f"{at}: a line must not be `define` or `endef`")
+    return problems
 
 
 def condition_problems(cond, where, negated=False):
@@ -310,7 +344,13 @@ def _action_problems(rule, key, where):
         if "export" in value and value["export"] is not True:
             problems.append(f"{where}.export: must be true")
         problems += _name_problems(value["var"], f"{where}.var")
-        if isinstance(value["value"], dict):
+        if isinstance(value["value"], dict) and "lines" in value["value"]:
+            if len(value["value"]) != 1:
+                problems.append(f"{where}.value: a structured value has exactly one key")
+            else:
+                problems += lines_problems(value["value"], f"{where}.value",
+                                           value.get("flavor", "recursive"))
+        elif isinstance(value["value"], dict):
             problems += value_problems(value["value"], f"{where}.value")
         else:
             problems += _text_problems(value["value"], f"{where}.value")

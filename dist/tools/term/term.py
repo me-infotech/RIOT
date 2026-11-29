@@ -267,12 +267,15 @@ def check_board(v, what="the terminal"):
 
 
 def evaluate(app_dir: str, variables: dict, environ: dict, goals=("term",),
-             what="the terminal", termdeps=True, providers=None) -> TermEvaluator:
+             what="the terminal", termdeps=True, providers=None,
+             hooks=None) -> TermEvaluator:
     """The variables of Make for `term` (plan.evaluate_application with the
     flash, debugger and terminal data); `goals` are Make's MAKECMDGOALS,
     `termdeps` False for a target without TERMDEPS (debug, step G2B-2),
     `providers` the probes (default PROVIDERS; test.py adds PROBE_TESTS,
-    step G2B-3)."""
+    step G2B-3), `hooks` algorithms called with the evaluator where Make
+    includes a Make file that is no data (menuconfig: makefiles/kconfig.mk,
+    step G2A-3)."""
     E.check_environment(environ, f"open {what} with make")   # MAKEFLAGS, MFLAGS, MAKEFILES
     v = TermVariables(providers or PROVIDERS)
     E.import_environment(v, environ)
@@ -282,6 +285,8 @@ def evaluate(app_dir: str, variables: dict, environ: dict, goals=("term",),
     v.set("CURDIR", curdir, "simple")
     ev = TermEvaluator(v, curdir, goals, what)
     ev.hooks["makefiles/features_check.inc.mk"] = lambda: pipeline.features_check(v)
+    for name, hook in (hooks or {}).items():
+        ev.hooks[name] = lambda hook=hook: hook(ev)
 
     def build_system():
         pipeline.prelude(ev)
@@ -386,7 +391,7 @@ def plan_term(app_dir: str, variables: dict, goal: str, environ: dict, report=No
 
 
 # --- running ----------------------------------------------------------------------------
-def run_line(argv: list, env: dict) -> tuple:
+def run_line(argv: list, env: dict, cwd: str = None) -> tuple:
     """Run one recipe line as Make does: the terminal shares the process
     group (Ctrl+C reaches it from the tty); a signal to this process is
     remembered (SIGTERM passed on), the line is waited for. Returns (exit
@@ -400,7 +405,7 @@ def run_line(argv: list, env: dict) -> tuple:
             proc.send_signal(sig)
     old = {sig: signal.signal(sig, handler) for sig in SIGNALS}
     try:
-        proc = subprocess.Popen(argv, env=env)   # pylint: disable=consider-using-with
+        proc = subprocess.Popen(argv, env=env, cwd=cwd)  # pylint: disable=consider-using-with
         status = proc.wait()
     finally:
         for sig, previous in old.items():

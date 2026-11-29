@@ -204,9 +204,11 @@ build:
   makefiles/cflags.build.yaml: {make: makefiles/cflags.inc.mk, adapter: whole}
   makefiles/default-radio-settings.build.yaml: {make: makefiles/default-radio-settings.inc.mk, adapter: whole}
   makefiles/git_version.build.yaml: {make: makefiles/git_version.inc.mk, adapter: whole}
+  makefiles/kconfig.build.yaml: {make: makefiles/kconfig.mk, adapter: part}
   makefiles/libc/newlib.build.yaml: {make: makefiles/libc/newlib.mk, adapter: part}
   makefiles/pseudomodules.build.yaml: {make: makefiles/pseudomodules.inc.mk, adapter: whole}
   makefiles/toolchain/gnu.build.yaml: {make: makefiles/toolchain/gnu.inc.mk, adapter: part}
+  makefiles/tools/kconfiglib.build.yaml: {make: makefiles/tools/kconfiglib.inc.mk, adapter: part}
   makefiles/vars.build.yaml: {make: makefiles/vars.inc.mk, adapter: whole}
   pkg/cmsis/build.yaml: {make: pkg/cmsis/Makefile.include, adapter: whole}
   pkg/cmsis/pkg.yaml: {make: pkg/cmsis/Makefile, adapter: part}

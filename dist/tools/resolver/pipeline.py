@@ -308,6 +308,10 @@ def application(ev, info_goal: bool = True) -> int:
     v = ev.v
     ev.include_one(os.path.join(RIOTBASE, "Makefile.features"), False, "pipeline")    # :333
     ev.run_file(data("makefiles/defaultmodules_regular.inc.yaml"))                     # :343
+    if "makefiles/kconfig.mk" in ev.hooks:
+        # Makefile.include:291 (base 1b0c1c1499): kconfig.mk is no data; a
+        # command that needs it (menuconfig, step G2A-3) gives its algorithm
+        ev.hooks["makefiles/kconfig.mk"]()
     features_check(v)                                                                  # :349
     for module in drop(v.words("DISABLE_MODULE"), v.words("DEFAULT_MODULE")):          # :352
         v.add("USEMODULE", module)

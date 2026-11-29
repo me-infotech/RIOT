@@ -1,0 +1,11 @@
+# Build data of makefiles/tools/kconfiglib.inc.mk (step G2A-3): the Kconfig
+# programs. The generated kconfiglib.build.mk holds it as Make;
+# kconfiglib.inc.mk includes it first and keeps the download of Kconfiglib.
+# menuconfig without Make (dist/tools/menuconfig) reads this file.
+# Format: dist/tools/config_data/README.md
+schema: 4
+rules:
+  - comment: Define tools to use
+    set: {var: MENUCONFIG, value: '${RIOTTOOLS}/kconfiglib/riot_menuconfig.py', flavor: conditional}
+  - set: {var: BASE_MENUCONFIG, value: '${RIOTTOOLS}/kconfiglib/menuconfig.py', flavor: conditional}
+  - set: {var: GENCONFIG, value: '${RIOTTOOLS}/kconfiglib/genconfig.py', flavor: simple}

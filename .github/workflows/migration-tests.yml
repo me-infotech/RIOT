@@ -58,5 +58,8 @@ jobs:
       uses: taiki-e/install-action@v2
       with:
         tool: ${{ matrix.tools }}
+    - name: Fetch pinned sources (requires git)
+      if: matrix.fetch != ''
+      run: python dist/tools/migration/run_tests.py --step ${{ matrix.id }} --fetch
     - name: Run unit tests
       run: python dist/tools/migration/run_tests.py --step ${{ matrix.id }} --verbose

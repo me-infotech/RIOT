@@ -1,0 +1,5004 @@
+# golden output of GNU Make for the parity tests of step G2A-3 (menuconfig without Make)
+# generator: dist/tools/menuconfig/tests/record_golden.py
+# commit: 1b0c1c1499 (git archive; genconfig.py and riot_menuconfig.py replaced only for the environment sessions)
+# date: 2026-11-29
+# make: GNU Make 4.3
+# python: 3.12.3
+# kconfiglib.py sha256 d81c16ca77a451e52e93c99d39ad9451d645506450766c9a6b7193d55c439103
+# menuconfig.py sha256 fbb3d5fa16d2523750add69358f20b9143c83b80900f79983925c273a98819f4
+# environment: env -i PATH HOME LC_ALL=C TMPDIR GIT_ALLOW_PROTOCOL=file BUILD_DIR G2A_ENV_LOG [TERM=xterm]; pseudo terminal 24x80;
+#   output as written to the terminal, the menu as @TUI@; BINDIRBASE outside the tree
+## main/fresh: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d
+changed: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## main/again: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d
+changed: Kconfig.dep autoconf.h out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## main/edit: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:/THREAD_NAMES<CR><SP>Qy]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: Configuration saved to '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d out.config.old
+changed: Kconfig.dep autoconf.h out.config out.config.d out.config.old
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file out.config.old:
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## main/edit-kept: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d out.config.old
+changed: Kconfig.dep autoconf.h out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file out.config.old:
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## main/riot-config: menuconfig [examples/advanced/bindist BOARD=nrf52840dk env:RIOT_CONFIG_THREAD_NAMES=n keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d out.config.old
+changed: Kconfig.dep autoconf.h env.config out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |CONFIG_THREAD_NAMES=n
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file out.config.old:
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## main/riot-config-removed: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d out.config.old
+changed: Kconfig.dep autoconf.h env.config out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file out.config.old:
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## dry-run/dry-run: menuconfig [examples/advanced/bindist BOARD=nrf52840dk -n]
+## exit: 0
+out: KCONFIG_CONFIG=@BINDIRBASE@/nrf52840dk/generated/out.config @RIOTBASE@/dist/tools/kconfiglib/riot_menuconfig.py @RIOTBASE@/Kconfig
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+out: @RIOTBASE@/dist/tools/kconfiglib/genconfig.py \
+out:   --header-path @BINDIRBASE@/nrf52840dk/generated/autoconf.h \
+out:   --sync-deps @BINDIRBASE@/nrf52840dk/generated/deps \
+out:   --kconfig-filename @RIOTBASE@/Kconfig  \
+out:     \
+out:   --config-sources @BINDIRBASE@/nrf52840dk/generated/out.config && \
+out:   touch @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs env.config out.config out.config.d
+changed: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs env.config out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+## dry-run/after-dry-run: menuconfig [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+out: Loaded configuration '@BINDIRBASE@/nrf52840dk/generated/out.config'
+out: @TUI@
+out: No changes to save (for '@BINDIRBASE@/nrf52840dk/generated/out.config')
+out: make @BINDIRBASE@/nrf52840dk/generated/autoconf.h
+files: Kconfig.dep Kconfig.external_modules Kconfig.external_pkgs autoconf.h deps/ env.config out.config out.config.d
+changed: Kconfig.dep autoconf.h deps/ out.config out.config.d
+file Kconfig.dep:
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_AUTO_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD
+  |	bool
+  |	default y
+  |config USEMODULE_BOARD_COMMON_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_BOARDS_COMMON_NRF52XXXDK
+  |	bool
+  |	default y
+  |config USEMODULE_CORE
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_LIB
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_MSG
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_PANIC
+  |	bool
+  |	default y
+  |config USEMODULE_CORE_THREAD
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_CORTEXM_FPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_CHECK_ADDRESS
+  |	bool
+  |	default y
+  |config USEMODULE_CPU_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_DIV
+  |	bool
+  |	default y
+  |config USEMODULE_LIBC
+  |	bool
+  |	default y
+  |config USEMODULE_MALLOC_THREAD_SAFE
+  |	bool
+  |	default y
+  |config USEMODULE_MPU_STACK_GUARD
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_NANO
+  |	bool
+  |	default y
+  |config USEMODULE_NEWLIB_SYSCALLS_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_NRF52_VECTORS
+  |	bool
+  |	default y
+  |config USEMODULE_NRF5X_COMMON_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_COMMON
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_DISCONNECT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_BUTTONS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_GPIO
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED0
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED1
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED2
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED3
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED4
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED5
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED6
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LED7
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_LEDS
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_INIT_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_PM
+  |	bool
+  |	default y
+  |config USEMODULE_PERIPH_UART
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_PREPROCESSOR_SUCCESSOR
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_DEFAULT
+  |	bool
+  |	default y
+  |config USEMODULE_STDIO_UART
+  |	bool
+  |	default y
+  |config USEMODULE_SYS
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG0
+  |	bool
+  |	default y
+  |config USEMODULE_VDD_LC_FILTER_REG1
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEMODULE_ABC
+  |	bool
+  |	default y
+  |config USEPKG_CMSIS
+  |	bool
+  |	default y
+  |config USEPKG_MPALAND_PRINTF
+  |	bool
+  |	default y
+  |
+file env.config:
+  |
+  |
+file Kconfig.external_modules:
+  |# no external modules
+file Kconfig.external_pkgs:
+  |# no external packages
+file out.config:
+  |CONFIG_USEMODULE_ABC=y
+  |CONFIG_USEMODULE_AUTO_INIT=y
+  |CONFIG_USEMODULE_BOARD=y
+  |CONFIG_USEMODULE_BOARD_COMMON_INIT=y
+  |CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_USEMODULE_CORE=y
+  |CONFIG_USEMODULE_CORE_INIT=y
+  |CONFIG_USEMODULE_CORE_LIB=y
+  |CONFIG_USEMODULE_CORE_MSG=y
+  |CONFIG_USEMODULE_CORE_PANIC=y
+  |CONFIG_USEMODULE_CORE_THREAD=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON=y
+  |CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_CORTEXM_FPU=y
+  |CONFIG_USEMODULE_CPU=y
+  |CONFIG_USEMODULE_CPU_CHECK_ADDRESS=y
+  |CONFIG_USEMODULE_CPU_COMMON=y
+  |CONFIG_USEMODULE_DIV=y
+  |CONFIG_USEMODULE_LIBC=y
+  |CONFIG_USEMODULE_MALLOC_THREAD_SAFE=y
+  |CONFIG_USEMODULE_MPU_STACK_GUARD=y
+  |CONFIG_USEMODULE_NEWLIB=y
+  |CONFIG_USEMODULE_NEWLIB_NANO=y
+  |CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT=y
+  |CONFIG_USEMODULE_NRF52_VECTORS=y
+  |CONFIG_USEMODULE_NRF5X_COMMON_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH=y
+  |CONFIG_USEMODULE_PERIPH_COMMON=y
+  |CONFIG_USEMODULE_PERIPH_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE=y
+  |CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN=y
+  |CONFIG_USEMODULE_PERIPH_INIT=y
+  |CONFIG_USEMODULE_PERIPH_INIT_BUTTONS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_GPIO=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED0=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED1=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED2=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED3=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED4=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED5=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED6=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LED7=y
+  |CONFIG_USEMODULE_PERIPH_INIT_LEDS=y
+  |CONFIG_USEMODULE_PERIPH_INIT_PM=y
+  |CONFIG_USEMODULE_PERIPH_INIT_UART=y
+  |CONFIG_USEMODULE_PERIPH_PM=y
+  |CONFIG_USEMODULE_PERIPH_UART=y
+  |CONFIG_USEMODULE_PREPROCESSOR=y
+  |CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR=y
+  |CONFIG_USEMODULE_STDIO=y
+  |CONFIG_USEMODULE_STDIO_DEFAULT=y
+  |CONFIG_USEMODULE_STDIO_UART=y
+  |CONFIG_USEMODULE_SYS=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG0=y
+  |CONFIG_USEMODULE_VDD_LC_FILTER_REG1=y
+  |CONFIG_USEPKG_CMSIS=y
+  |CONFIG_USEPKG_MPALAND_PRINTF=y
+  |CONFIG_BOARD="nrf52840dk"
+  |CONFIG_BOARD_NRF52840DK=y
+  |CONFIG_BOARDS_COMMON_NRF52XXXDK=y
+  |CONFIG_BOARD_COMMON_NRF52=y
+  |CONFIG_CPU_FAM_NRF52=y
+  |CONFIG_CPU_MODEL_NRF52840XXAA=y
+  |CONFIG_CPU_FAM="nrf52"
+  |CONFIG_CPU_MODEL="nrf52840xxaa"
+  |CONFIG_CPU="nrf52"
+  |CONFIG_CPU_COMMON_NRF5X=y
+  |CONFIG_CPU_ARCH_ARMV7M=y
+  |CONFIG_CPU_ARCH="armv7m"
+  |CONFIG_CPU_CORE_CORTEX_M=y
+  |CONFIG_CPU_CORE="cortex-m4f"
+  |CONFIG_CPU_CORE_CORTEX_M4F=y
+  |
+  |#
+  |# RIOT Core
+  |#
+  |# CONFIG_THREAD_NAMES is not set
+  |# end of RIOT Core
+  |
+  |#
+  |# Drivers
+  |#
+  |
+  |#
+  |# Actuator Device Drivers
+  |#
+  |# end of Actuator Device Drivers
+  |
+  |#
+  |# Display Device Drivers
+  |#
+  |# end of Display Device Drivers
+  |
+  |#
+  |# Miscellaneous Device Drivers
+  |#
+  |# end of Miscellaneous Device Drivers
+  |
+  |#
+  |# Network Device Drivers
+  |#
+  |# end of Network Device Drivers
+  |
+  |#
+  |# Peripherals drivers
+  |#
+  |
+  |#
+  |# Ethernet peripheral driver
+  |#
+  |# end of Peripherals drivers
+  |
+  |#
+  |# Sensor Device Drivers
+  |#
+  |# end of Sensor Device Drivers
+  |
+  |#
+  |# Storage Device Drivers
+  |#
+  |# end of Storage Device Drivers
+  |# end of Drivers
+  |
+  |#
+  |# System
+  |#
+  |# CONFIG_AUTO_INIT_ENABLE_DEBUG is not set
+  |
+  |#
+  |# Networking
+  |#
+  |
+  |#
+  |# CoAP
+  |#
+  |# end of CoAP
+  |
+  |#
+  |# MQTT-SN
+  |#
+  |# end of MQTT-SN
+  |
+  |#
+  |# Telnet
+  |#
+  |# end of Telnet
+  |# end of Networking
+  |# end of System
+  |
+  |#
+  |# Packages
+  |#
+  |# end of Packages
+  |
+  |#
+  |# External Modules
+  |#
+  |
+  |#
+  |# External Packages
+  |#
+  |
+  |#
+  |# Some configuration options may not be here. Use CFLAGS instead.
+  |#
+  |
+  |#
+  |# Ideally, make a PR to add them to the Kconfig.
+  |#
+  |
+file autoconf.h:
+  |/* RIOT Configuration File */
+  |#define CONFIG_USEMODULE_ABC 1
+  |#define CONFIG_USEMODULE_AUTO_INIT 1
+  |#define CONFIG_USEMODULE_BOARD 1
+  |#define CONFIG_USEMODULE_BOARD_COMMON_INIT 1
+  |#define CONFIG_USEMODULE_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_USEMODULE_CORE 1
+  |#define CONFIG_USEMODULE_CORE_INIT 1
+  |#define CONFIG_USEMODULE_CORE_LIB 1
+  |#define CONFIG_USEMODULE_CORE_MSG 1
+  |#define CONFIG_USEMODULE_CORE_PANIC 1
+  |#define CONFIG_USEMODULE_CORE_THREAD 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON 1
+  |#define CONFIG_USEMODULE_CORTEXM_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_CORTEXM_FPU 1
+  |#define CONFIG_USEMODULE_CPU 1
+  |#define CONFIG_USEMODULE_CPU_CHECK_ADDRESS 1
+  |#define CONFIG_USEMODULE_CPU_COMMON 1
+  |#define CONFIG_USEMODULE_DIV 1
+  |#define CONFIG_USEMODULE_LIBC 1
+  |#define CONFIG_USEMODULE_MALLOC_THREAD_SAFE 1
+  |#define CONFIG_USEMODULE_MPU_STACK_GUARD 1
+  |#define CONFIG_USEMODULE_NEWLIB 1
+  |#define CONFIG_USEMODULE_NEWLIB_NANO 1
+  |#define CONFIG_USEMODULE_NEWLIB_SYSCALLS_DEFAULT 1
+  |#define CONFIG_USEMODULE_NRF52_VECTORS 1
+  |#define CONFIG_USEMODULE_NRF5X_COMMON_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH 1
+  |#define CONFIG_USEMODULE_PERIPH_COMMON 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_DISCONNECT 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_INPUT_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_EDGE_TRIGGERED_BOTH 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_IRQ_UNMASK 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_DRAIN_PULL_UP 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE 1
+  |#define CONFIG_USEMODULE_PERIPH_GPIO_LL_OPEN_SOURCE_PULL_DOWN 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_BUTTONS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_GPIO 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED0 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED1 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED2 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED3 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED4 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED5 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED6 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LED7 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_LEDS 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_INIT_UART 1
+  |#define CONFIG_USEMODULE_PERIPH_PM 1
+  |#define CONFIG_USEMODULE_PERIPH_UART 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR 1
+  |#define CONFIG_USEMODULE_PREPROCESSOR_SUCCESSOR 1
+  |#define CONFIG_USEMODULE_STDIO 1
+  |#define CONFIG_USEMODULE_STDIO_DEFAULT 1
+  |#define CONFIG_USEMODULE_STDIO_UART 1
+  |#define CONFIG_USEMODULE_SYS 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG0 1
+  |#define CONFIG_USEMODULE_VDD_LC_FILTER_REG1 1
+  |#define CONFIG_USEPKG_CMSIS 1
+  |#define CONFIG_USEPKG_MPALAND_PRINTF 1
+  |#define CONFIG_BOARD "nrf52840dk"
+  |#define CONFIG_BOARD_NRF52840DK 1
+  |#define CONFIG_BOARDS_COMMON_NRF52XXXDK 1
+  |#define CONFIG_BOARD_COMMON_NRF52 1
+  |#define CONFIG_CPU_FAM_NRF52 1
+  |#define CONFIG_CPU_MODEL_NRF52840XXAA 1
+  |#define CONFIG_CPU_FAM "nrf52"
+  |#define CONFIG_CPU_MODEL "nrf52840xxaa"
+  |#define CONFIG_CPU "nrf52"
+  |#define CONFIG_CPU_COMMON_NRF5X 1
+  |#define CONFIG_CPU_ARCH_ARMV7M 1
+  |#define CONFIG_CPU_ARCH "armv7m"
+  |#define CONFIG_CPU_CORE_CORTEX_M 1
+  |#define CONFIG_CPU_CORE "cortex-m4f"
+  |#define CONFIG_CPU_CORE_CORTEX_M4F 1
+  |
+sha256 out.config.d: 99b179068823d6b245a66920729301f78df4acedd660a11bce805f0079542345
+deps: 80 files, sha256 5ae8b605d8f0294eb9b5dcf9a4c925ead5ec74a2c4660fa343d31e380c168e21
+## env/fresh: environment [examples/advanced/bindist BOARD=nrf52840dk keys:Q]
+## exit: 0
+program genconfig.py [--config-out=@BINDIRBASE@/nrf52840dk/generated/out.config] [--file-list] [@BINDIRBASE@/nrf52840dk/generated/out.config.d] [--kconfig-filename] [@RIOTBASE@/Kconfig] [--config-sources] [@BINDIRBASE@/nrf52840dk/generated/env.config]
+APPDIR="@RIOTBASE@/examples/advanced/bindist"
+APPLICATION="bindist"
+APPLICATION_MODULE="application_bindist"
+ARCHIVES=""
+AS="arm-none-eabi-as"
+ASFLAGS="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+BAUD="115200"
+BINDIR="@BINDIRBASE@/nrf52840dk"
+BINDIRBASE="@BINDIRBASE@"
+BIN_USEMODULE="abc application_bindist"
+BOARD="nrf52840dk"
+BOARDDIR="@RIOTBASE@/boards/nrf52840dk"
+BUILD_DIR="@TMP@/build"
+CARGO_TARGET_DIR="@BINDIRBASE@/nrf52840dk/target"
+CC="arm-none-eabi-gcc"
+CCACHE_CPP2="yes"
+CCAS="arm-none-eabi-gcc"
+CCASEXFLAGS=""
+CCASUWFLAGS=""
+CFLAGS="-DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h'"
+CFLAGS_CPU="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+CFLAGS_STATIC_ANALYSIS="-fanalyzer"
+CPU="nrf52"
+CPU_ARCH="armv7m"
+CPU_CORE="cortex-m4f"
+CPU_FAM="nrf52"
+CPU_MODEL="nrf52840xxaa"
+CXX="arm-none-eabi-g++"
+CXXEXFLAGS="-Wno-missing-field-initializers"
+CXXINCLUDES=""
+CXXUWFLAGS="-std=% -Wstrict-prototypes -Wold-style-definition"
+DBG_EXTRA_FLAGS="--eval-command='directory @RIOTBASE@'"
+DEVELHELP="1"
+DISABLE_MODULE=""
+DLCACHE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+DOCKER_BUILD_ROOT="/data/riotbuild"
+DOCKER_ENV_VARS="APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR "
+DOCKER_ENV_VARS_ALWAYS="DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG "
+DOCKER_IMAGE="docker.io/riot/riotbuild@sha256:64b8e341a0ad96309c46169f6425e84e00bfc21291044db1c88c723e523a0a90"
+DOCKER_MAKECMDGOALS=""
+DOCKER_MAKECMDGOALS_POSSIBLE="all scan-build scan-build-analyze tests-% "
+DOWNLOAD_TO_FILE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+ELFFILE="@BINDIRBASE@/nrf52840dk/bindist.elf"
+EXTERNAL_BOARD_DIRS=""
+FEATURES_OPTIONAL="vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread"
+FEATURES_PROVIDED="periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif"
+FEATURES_REQUIRED="arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart"
+FEATURES_USED="arch_32bit arch_arm bug_newlib_broken_stdio cortexm_fpu cortexm_mpu cpu_check_address cpu_core_cortexm cpu_nrf52 newlib no_idle_thread periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_pm periph_uart vdd_lc_filter_reg0 vdd_lc_filter_reg1"
+FLAGS_FOR_AFL=""
+FLASH_ADDR="0x0"
+G2A_ENV_LOG="@TMP@/env.log"
+GCC_CXX_INCLUDES=""
+GCC_C_INCLUDES=""
+GCC_VERSION=""
+GDB="gdb-multiarch"
+GDBPREFIX="arm-none-eabi-"
+GENSRC=""
+GIT_ALLOW_PROTOCOL="file"
+HEXFILE="@BINDIRBASE@/nrf52840dk/bindist.hex"
+HOME="@HOME@"
+IMAGE_HDR_SIZE="512"
+INCLUDES="-I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor"
+INSIDE_DOCKER="0"
+KCONFIG_AUTOHEADER_HEADER="/* RIOT Configuration File */\n"
+KCONFIG_EXTERNAL_MODULE_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_modules"
+KCONFIG_EXTERNAL_PKG_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_pkgs"
+KCONFIG_GENERATED_AUTOCONF_HEADER_C="@BINDIRBASE@/nrf52840dk/generated/autoconf.h"
+KCONFIG_GENERATED_DEPENDENCIES="@BINDIRBASE@/nrf52840dk/generated/Kconfig.dep"
+KCONFIG_SYNC_DIR="@BINDIRBASE@/nrf52840dk/generated/deps"
+LAZYSPONGE="@RIOTBASE@/dist/tools/lazysponge/lazysponge.py"
+LAZYSPONGE_FLAGS=""
+LC_ALL="C"
+LINK="arm-none-eabi-gcc"
+LTOFLAGS=""
+MAKEFLAGS="r --no-print-directory -- BINDIRBASE=@BINDIRBASE@ BOARD=nrf52840dk RIOTBASE=@RIOTBASE@ RIOTCPU=@RIOTBASE@/cpu RIOTMAKE=@RIOTBASE@/makefiles RIOTPKG=@RIOTBASE@/pkg RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist APPDIR=@RIOTBASE@/examples/advanced/bindist BUILD_DIR=@TMP@/build BINDIRBASE=@BINDIRBASE@ BINDIR=@BINDIRBASE@/nrf52840dk PKGDIRBASE=@TMP@/build/pkg DLCACHE_DIR=@RIOTBASE@/.dlcache"
+MAKELEVEL="1"
+MAKE_TERMERR="/dev/pts/2"
+MAKE_TERMOUT="/dev/pts/2"
+MCUBOOT_IMAGE_ALIGN="8"
+MCUBOOT_SLOT0_SIZE="0x8000"
+MCUBOOT_SLOT1_SIZE="0x3C000"
+MCUBOOT_SLOT2_SIZE="0x3C000"
+MFLAGS="-r --no-print-directory"
+NATIVEINCLUDES=""
+NM="arm-none-eabi-nm"
+OBJCOPY="/usr/bin/objcopy"
+OBJDUMP="objdump"
+OBJDUMPFLAGS="-S -D -h"
+OFLAGS=""
+OPENOCD_ADAPTER_INIT="-c 'source [find interface/jlink.cfg]' -c 'transport select swd'"
+OPENOCD_CONFIG="@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg"
+OPENOCD_POST_INIT_CMDS="-c 'nrf52_recover'"
+OPENOCD_PRE_VERIFY_CMDS="-c 'flash fillw 0x10001200 0x00000012 2'"
+OS="Linux"
+OS_ARCH="x86_64"
+PATH="/usr/local/bin:/usr/bin:/bin"
+PKGDIRBASE="@TMP@/build/pkg"
+PKG_PATHS="@RIOTBASE@/pkg/cmsis/ @RIOTBASE@/pkg/mpaland-printf/"
+PREFIX="arm-none-eabi-"
+PWD="@RIOTBASE@/examples/advanced/bindist"
+PYTHONPATH="@RIOTBASE@/dist/pythonlibs/:"
+Q="@"
+QQ=""
+QUIET="1"
+QUIETER="0"
+RANLIB="arm-none-eabi-ranlib"
+RCFLAGS_WRITE_SARIF="-fdiagnostics-add-output=sarif:file='$@.sarif'"
+RIOTBASE="@RIOTBASE@"
+RIOTBOARD="@RIOTBASE@/boards"
+RIOTBUILD_CONFIG_HEADER_C="@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h"
+RIOTCPU="@RIOTBASE@/cpu"
+RIOTKCONFIG="@RIOTBASE@/kconfigs"
+RIOTMAKE="@RIOTBASE@/makefiles"
+RIOTPKG="@RIOTBASE@/pkg"
+RIOTPROJECT="@RIOTBASE@/examples/advanced/bindist"
+RIOTTOOLS="@RIOTBASE@/dist/tools"
+RIOT_TEST_HASH_DIR="@BINDIRBASE@/nrf52840dk"
+RUSTFLAGS="-Cpanic=abort"
+RUST_TARGET="thumbv7em-none-eabihf"
+SHOULD_RUN_KCONFIG="1"
+SIZE="arm-none-eabi-size"
+SIZEFLAGS=""
+TARGET_ARCH="arm-none-eabi"
+TARGET_ARCH_LLVM=""
+TERM="xterm"
+TMPDIR="@TMP@"
+TOOLCHAIN="gnu"
+UNDEF=""
+UNZIP_HERE="/usr/bin/unzip -q"
+USEMODULE="auto_init board board_common_init boards_common_nrf52xxxdk core core_init core_lib core_msg core_panic core_thread cortexm_common cortexm_common_periph cortexm_fpu cpu cpu_check_address cpu_common div libc malloc_thread_safe mpu_stack_guard newlib newlib_nano newlib_syscalls_default nrf52_vectors nrf5x_common_periph periph periph_common periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_init periph_init_buttons periph_init_gpio periph_init_led0 periph_init_led1 periph_init_led2 periph_init_led3 periph_init_led4 periph_init_led5 periph_init_led6 periph_init_led7 periph_init_leds periph_init_pm periph_init_uart periph_pm periph_uart preprocessor preprocessor_successor stdio stdio_default stdio_uart sys vdd_lc_filter_reg0 vdd_lc_filter_reg1 abc"
+USEPKG="cmsis mpaland-printf"
+WERROR="1"
+WPEDANTIC="0"
+__RIOTBUILD_FLAG="RIOT"
+program riot_menuconfig.py [@RIOTBASE@/Kconfig]
+APPDIR="@RIOTBASE@/examples/advanced/bindist"
+APPLICATION="bindist"
+APPLICATION_MODULE="application_bindist"
+ARCHIVES=""
+AS="arm-none-eabi-as"
+ASFLAGS="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+BAUD="115200"
+BINDIR="@BINDIRBASE@/nrf52840dk"
+BINDIRBASE="@BINDIRBASE@"
+BIN_USEMODULE="abc application_bindist"
+BOARD="nrf52840dk"
+BOARDDIR="@RIOTBASE@/boards/nrf52840dk"
+BUILD_DIR="@TMP@/build"
+CARGO_TARGET_DIR="@BINDIRBASE@/nrf52840dk/target"
+CC="arm-none-eabi-gcc"
+CCACHE_CPP2="yes"
+CCAS="arm-none-eabi-gcc"
+CCASEXFLAGS=""
+CCASUWFLAGS=""
+CFLAGS="-DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h'"
+CFLAGS_CPU="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+CFLAGS_STATIC_ANALYSIS="-fanalyzer"
+CPU="nrf52"
+CPU_ARCH="armv7m"
+CPU_CORE="cortex-m4f"
+CPU_FAM="nrf52"
+CPU_MODEL="nrf52840xxaa"
+CXX="arm-none-eabi-g++"
+CXXEXFLAGS="-Wno-missing-field-initializers"
+CXXINCLUDES=""
+CXXUWFLAGS="-std=% -Wstrict-prototypes -Wold-style-definition"
+DBG_EXTRA_FLAGS="--eval-command='directory @RIOTBASE@'"
+DEVELHELP="1"
+DISABLE_MODULE=""
+DLCACHE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+DOCKER_BUILD_ROOT="/data/riotbuild"
+DOCKER_ENV_VARS="APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR "
+DOCKER_ENV_VARS_ALWAYS="DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG "
+DOCKER_IMAGE="docker.io/riot/riotbuild@sha256:64b8e341a0ad96309c46169f6425e84e00bfc21291044db1c88c723e523a0a90"
+DOCKER_MAKECMDGOALS=""
+DOCKER_MAKECMDGOALS_POSSIBLE="all scan-build scan-build-analyze tests-% "
+DOWNLOAD_TO_FILE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+ELFFILE="@BINDIRBASE@/nrf52840dk/bindist.elf"
+EXTERNAL_BOARD_DIRS=""
+FEATURES_OPTIONAL="vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread"
+FEATURES_PROVIDED="periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif"
+FEATURES_REQUIRED="arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart"
+FEATURES_USED="arch_32bit arch_arm bug_newlib_broken_stdio cortexm_fpu cortexm_mpu cpu_check_address cpu_core_cortexm cpu_nrf52 newlib no_idle_thread periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_pm periph_uart vdd_lc_filter_reg0 vdd_lc_filter_reg1"
+FLAGS_FOR_AFL=""
+FLASH_ADDR="0x0"
+G2A_ENV_LOG="@TMP@/env.log"
+GCC_CXX_INCLUDES=""
+GCC_C_INCLUDES=""
+GCC_VERSION=""
+GDB="gdb-multiarch"
+GDBPREFIX="arm-none-eabi-"
+GENSRC=""
+GIT_ALLOW_PROTOCOL="file"
+HEXFILE="@BINDIRBASE@/nrf52840dk/bindist.hex"
+HOME="@HOME@"
+IMAGE_HDR_SIZE="512"
+INCLUDES="-I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor"
+INSIDE_DOCKER="0"
+KCONFIG_AUTOHEADER_HEADER="/* RIOT Configuration File */\n"
+KCONFIG_CONFIG="@BINDIRBASE@/nrf52840dk/generated/out.config"
+KCONFIG_EXTERNAL_MODULE_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_modules"
+KCONFIG_EXTERNAL_PKG_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_pkgs"
+KCONFIG_GENERATED_AUTOCONF_HEADER_C="@BINDIRBASE@/nrf52840dk/generated/autoconf.h"
+KCONFIG_GENERATED_DEPENDENCIES="@BINDIRBASE@/nrf52840dk/generated/Kconfig.dep"
+KCONFIG_SYNC_DIR="@BINDIRBASE@/nrf52840dk/generated/deps"
+LAZYSPONGE="@RIOTBASE@/dist/tools/lazysponge/lazysponge.py"
+LAZYSPONGE_FLAGS=""
+LC_ALL="C"
+LINK="arm-none-eabi-gcc"
+LTOFLAGS=""
+MAKEFLAGS="r --no-print-directory -- BINDIRBASE=@BINDIRBASE@ BOARD=nrf52840dk RIOTBASE=@RIOTBASE@ RIOTCPU=@RIOTBASE@/cpu RIOTMAKE=@RIOTBASE@/makefiles RIOTPKG=@RIOTBASE@/pkg RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist APPDIR=@RIOTBASE@/examples/advanced/bindist BUILD_DIR=@TMP@/build BINDIRBASE=@BINDIRBASE@ BINDIR=@BINDIRBASE@/nrf52840dk PKGDIRBASE=@TMP@/build/pkg DLCACHE_DIR=@RIOTBASE@/.dlcache"
+MAKELEVEL="1"
+MAKE_TERMERR="/dev/pts/2"
+MAKE_TERMOUT="/dev/pts/2"
+MCUBOOT_IMAGE_ALIGN="8"
+MCUBOOT_SLOT0_SIZE="0x8000"
+MCUBOOT_SLOT1_SIZE="0x3C000"
+MCUBOOT_SLOT2_SIZE="0x3C000"
+MFLAGS="-r --no-print-directory"
+NATIVEINCLUDES=""
+NM="arm-none-eabi-nm"
+OBJCOPY="/usr/bin/objcopy"
+OBJDUMP="objdump"
+OBJDUMPFLAGS="-S -D -h"
+OFLAGS=""
+OPENOCD_ADAPTER_INIT="-c 'source [find interface/jlink.cfg]' -c 'transport select swd'"
+OPENOCD_CONFIG="@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg"
+OPENOCD_POST_INIT_CMDS="-c 'nrf52_recover'"
+OPENOCD_PRE_VERIFY_CMDS="-c 'flash fillw 0x10001200 0x00000012 2'"
+OS="Linux"
+OS_ARCH="x86_64"
+PATH="/usr/local/bin:/usr/bin:/bin"
+PKGDIRBASE="@TMP@/build/pkg"
+PKG_PATHS="@RIOTBASE@/pkg/cmsis/ @RIOTBASE@/pkg/mpaland-printf/"
+PREFIX="arm-none-eabi-"
+PWD="@RIOTBASE@/examples/advanced/bindist"
+PYTHONPATH="@RIOTBASE@/dist/pythonlibs/:"
+Q="@"
+QQ=""
+QUIET="1"
+QUIETER="0"
+RANLIB="arm-none-eabi-ranlib"
+RCFLAGS_WRITE_SARIF="-fdiagnostics-add-output=sarif:file='$@.sarif'"
+RIOTBASE="@RIOTBASE@"
+RIOTBOARD="@RIOTBASE@/boards"
+RIOTBUILD_CONFIG_HEADER_C="@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h"
+RIOTCPU="@RIOTBASE@/cpu"
+RIOTKCONFIG="@RIOTBASE@/kconfigs"
+RIOTMAKE="@RIOTBASE@/makefiles"
+RIOTPKG="@RIOTBASE@/pkg"
+RIOTPROJECT="@RIOTBASE@/examples/advanced/bindist"
+RIOTTOOLS="@RIOTBASE@/dist/tools"
+RIOT_TEST_HASH_DIR="@BINDIRBASE@/nrf52840dk"
+RUSTFLAGS="-Cpanic=abort"
+RUST_TARGET="thumbv7em-none-eabihf"
+SHOULD_RUN_KCONFIG="1"
+SIZE="arm-none-eabi-size"
+SIZEFLAGS=""
+TARGET_ARCH="arm-none-eabi"
+TARGET_ARCH_LLVM=""
+TERM="xterm"
+TMPDIR="@TMP@"
+TOOLCHAIN="gnu"
+UNDEF=""
+UNZIP_HERE="/usr/bin/unzip -q"
+USEMODULE="auto_init board board_common_init boards_common_nrf52xxxdk core core_init core_lib core_msg core_panic core_thread cortexm_common cortexm_common_periph cortexm_fpu cpu cpu_check_address cpu_common div libc malloc_thread_safe mpu_stack_guard newlib newlib_nano newlib_syscalls_default nrf52_vectors nrf5x_common_periph periph periph_common periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_init periph_init_buttons periph_init_gpio periph_init_led0 periph_init_led1 periph_init_led2 periph_init_led3 periph_init_led4 periph_init_led5 periph_init_led6 periph_init_led7 periph_init_leds periph_init_pm periph_init_uart periph_pm periph_uart preprocessor preprocessor_successor stdio stdio_default stdio_uart sys vdd_lc_filter_reg0 vdd_lc_filter_reg1 abc"
+USEPKG="cmsis mpaland-printf"
+WERROR="1"
+WPEDANTIC="0"
+__RIOTBUILD_FLAG="RIOT"
+program genconfig.py [--config-out=@BINDIRBASE@/nrf52840dk/generated/out.config] [--file-list] [@BINDIRBASE@/nrf52840dk/generated/out.config.d] [--kconfig-filename] [@RIOTBASE@/Kconfig] [--config-sources] [@BINDIRBASE@/nrf52840dk/generated/env.config]
+APPDIR="@RIOTBASE@/examples/advanced/bindist"
+APPLICATION="bindist"
+APPLICATION_MODULE="application_bindist"
+ARCHIVES=""
+AS="arm-none-eabi-as"
+ASFLAGS="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+BAUD="115200"
+BINDIR="@BINDIRBASE@/nrf52840dk"
+BINDIRBASE="@BINDIRBASE@"
+BIN_USEMODULE="abc application_bindist abc application_bindist"
+BOARD="nrf52840dk"
+BOARDDIR="@RIOTBASE@/boards/nrf52840dk"
+BUILD_DIR="@TMP@/build"
+CARGO_TARGET_DIR="@BINDIRBASE@/nrf52840dk/target"
+CC="arm-none-eabi-gcc"
+CCACHE_CPP2="yes"
+CCAS="arm-none-eabi-gcc"
+CCASEXFLAGS=""
+CCASUWFLAGS=""
+CFLAGS="-DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h' -DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h'"
+CFLAGS_CPU="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+CFLAGS_STATIC_ANALYSIS="-fanalyzer"
+CPU="nrf52"
+CPU_ARCH="armv7m"
+CPU_CORE="cortex-m4f"
+CPU_FAM="nrf52"
+CPU_MODEL="nrf52840xxaa"
+CXX="arm-none-eabi-g++"
+CXXEXFLAGS="-Wno-missing-field-initializers -Wno-missing-field-initializers"
+CXXINCLUDES=""
+CXXUWFLAGS="-std=% -Wstrict-prototypes -Wold-style-definition -std=% -Wstrict-prototypes -Wold-style-definition"
+DBG_EXTRA_FLAGS="--eval-command='directory @RIOTBASE@' --eval-command='directory @RIOTBASE@'"
+DEVELHELP="1"
+DISABLE_MODULE=""
+DLCACHE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+DOCKER_BUILD_ROOT="/data/riotbuild"
+DOCKER_ENV_VARS="APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR  APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR "
+DOCKER_ENV_VARS_ALWAYS="DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG  DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG "
+DOCKER_IMAGE="docker.io/riot/riotbuild@sha256:64b8e341a0ad96309c46169f6425e84e00bfc21291044db1c88c723e523a0a90"
+DOCKER_MAKECMDGOALS=""
+DOCKER_MAKECMDGOALS_POSSIBLE="all scan-build scan-build-analyze tests-% "
+DOWNLOAD_TO_FILE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+ELFFILE="@BINDIRBASE@/nrf52840dk/bindist.elf"
+EXTERNAL_BOARD_DIRS=""
+FEATURES_OPTIONAL="vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread"
+FEATURES_PROVIDED="periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif"
+FEATURES_REQUIRED="arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  newlib cpu_core_cortexm cortexm_mpu arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart newlib cpu_core_cortexm cortexm_mpu arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart"
+FEATURES_USED="arch_32bit arch_arm bug_newlib_broken_stdio cortexm_fpu cortexm_mpu cpu_check_address cpu_core_cortexm cpu_nrf52 newlib no_idle_thread periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_pm periph_uart vdd_lc_filter_reg0 vdd_lc_filter_reg1"
+FLAGS_FOR_AFL=""
+FLASH_ADDR="0x0"
+G2A_ENV_LOG="@TMP@/env.log"
+GCC_CXX_INCLUDES=""
+GCC_C_INCLUDES=""
+GCC_VERSION=""
+GDB="gdb-multiarch"
+GDBPREFIX="arm-none-eabi-"
+GENSRC=""
+GIT_ALLOW_PROTOCOL="file"
+HEXFILE="@BINDIRBASE@/nrf52840dk/bindist.hex"
+HOME="@HOME@"
+IMAGE_HDR_SIZE="512"
+INCLUDES="-I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor -I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor"
+INSIDE_DOCKER="0"
+KCONFIG_AUTOHEADER_HEADER="/* RIOT Configuration File */\n"
+KCONFIG_EXTERNAL_MODULE_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_modules"
+KCONFIG_EXTERNAL_PKG_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_pkgs"
+KCONFIG_GENERATED_AUTOCONF_HEADER_C="@BINDIRBASE@/nrf52840dk/generated/autoconf.h"
+KCONFIG_GENERATED_DEPENDENCIES="@BINDIRBASE@/nrf52840dk/generated/Kconfig.dep"
+KCONFIG_SYNC_DIR="@BINDIRBASE@/nrf52840dk/generated/deps"
+LAZYSPONGE="@RIOTBASE@/dist/tools/lazysponge/lazysponge.py"
+LAZYSPONGE_FLAGS=""
+LC_ALL="C"
+LINK="arm-none-eabi-gcc"
+LTOFLAGS=""
+MAKEFLAGS="r --no-print-directory -- DLCACHE_DIR=@RIOTBASE@/.dlcache PKGDIRBASE=@TMP@/build/pkg BINDIR=@BINDIRBASE@/nrf52840dk BUILD_DIR=@TMP@/build APPDIR=@RIOTBASE@/examples/advanced/bindist RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPKG=@RIOTBASE@/pkg RIOTMAKE=@RIOTBASE@/makefiles RIOTCPU=@RIOTBASE@/cpu RIOTBASE=@RIOTBASE@ BOARD=nrf52840dk BINDIRBASE=@BINDIRBASE@ RIOTBASE=@RIOTBASE@ RIOTCPU=@RIOTBASE@/cpu RIOTMAKE=@RIOTBASE@/makefiles RIOTPKG=@RIOTBASE@/pkg RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist APPDIR=@RIOTBASE@/examples/advanced/bindist BUILD_DIR=@TMP@/build BINDIRBASE=@BINDIRBASE@ BINDIR=@BINDIRBASE@/nrf52840dk PKGDIRBASE=@TMP@/build/pkg DLCACHE_DIR=@RIOTBASE@/.dlcache"
+MAKELEVEL="2"
+MAKE_TERMERR="/dev/pts/2"
+MAKE_TERMOUT="/dev/pts/2"
+MCUBOOT_IMAGE_ALIGN="8"
+MCUBOOT_SLOT0_SIZE="0x8000"
+MCUBOOT_SLOT1_SIZE="0x3C000"
+MCUBOOT_SLOT2_SIZE="0x3C000"
+MFLAGS="-r --no-print-directory"
+NATIVEINCLUDES=""
+NM="arm-none-eabi-nm"
+OBJCOPY="/usr/bin/objcopy"
+OBJDUMP="objdump"
+OBJDUMPFLAGS="-S -D -h"
+OFLAGS=""
+OPENOCD_ADAPTER_INIT="-c 'source [find interface/jlink.cfg]' -c 'transport select swd' -c 'transport select swd'"
+OPENOCD_CONFIG="@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg"
+OPENOCD_POST_INIT_CMDS="-c 'nrf52_recover'"
+OPENOCD_PRE_VERIFY_CMDS="-c 'flash fillw 0x10001200 0x00000012 2'"
+OS="Linux"
+OS_ARCH="x86_64"
+PATH="/usr/local/bin:/usr/bin:/bin"
+PKGDIRBASE="@TMP@/build/pkg"
+PKG_PATHS="@RIOTBASE@/pkg/cmsis/ @RIOTBASE@/pkg/mpaland-printf/"
+PREFIX="arm-none-eabi-"
+PWD="@RIOTBASE@/examples/advanced/bindist"
+PYTHONPATH="@RIOTBASE@/dist/pythonlibs/:@RIOTBASE@/dist/pythonlibs/:"
+Q="@"
+QQ=""
+QUIET="1"
+QUIETER="0"
+RANLIB="arm-none-eabi-ranlib"
+RCFLAGS_WRITE_SARIF="-fdiagnostics-add-output=sarif:file='$@.sarif'"
+RIOTBASE="@RIOTBASE@"
+RIOTBOARD="@RIOTBASE@/boards"
+RIOTBUILD_CONFIG_HEADER_C="@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h"
+RIOTCPU="@RIOTBASE@/cpu"
+RIOTKCONFIG="@RIOTBASE@/kconfigs"
+RIOTMAKE="@RIOTBASE@/makefiles"
+RIOTPKG="@RIOTBASE@/pkg"
+RIOTPROJECT="@RIOTBASE@/examples/advanced/bindist"
+RIOTTOOLS="@RIOTBASE@/dist/tools"
+RIOT_TEST_HASH_DIR="@BINDIRBASE@/nrf52840dk"
+RUSTFLAGS="-Cpanic=abort -Cpanic=abort"
+RUST_TARGET="thumbv7em-none-eabihf"
+SHOULD_RUN_KCONFIG="1"
+SIZE="arm-none-eabi-size"
+SIZEFLAGS=""
+TARGET_ARCH="arm-none-eabi"
+TARGET_ARCH_LLVM=""
+TERM="xterm"
+TMPDIR="@TMP@"
+TOOLCHAIN="gnu"
+UNDEF=""
+UNZIP_HERE="/usr/bin/unzip -q"
+USEMODULE="abc auto_init board board_common_init boards_common_nrf52xxxdk core core_init core_lib core_msg core_panic core_thread cortexm_common cortexm_common_periph cortexm_fpu cpu cpu_check_address cpu_common div libc malloc_thread_safe mpu_stack_guard newlib newlib_nano newlib_syscalls_default nrf52_vectors nrf5x_common_periph periph periph_common periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_init periph_init_buttons periph_init_gpio periph_init_led0 periph_init_led1 periph_init_led2 periph_init_led3 periph_init_led4 periph_init_led5 periph_init_led6 periph_init_led7 periph_init_leds periph_init_pm periph_init_uart periph_pm periph_uart preprocessor preprocessor_successor stdio stdio_default stdio_uart sys vdd_lc_filter_reg0 vdd_lc_filter_reg1 abc abc"
+USEPKG="cmsis mpaland-printf"
+WERROR="1"
+WPEDANTIC="0"
+__RIOTBUILD_FLAG="RIOT"
+program genconfig.py [--header-path] [@BINDIRBASE@/nrf52840dk/generated/autoconf.h] [--sync-deps] [@BINDIRBASE@/nrf52840dk/generated/deps] [--kconfig-filename] [@RIOTBASE@/Kconfig] [--config-sources] [@BINDIRBASE@/nrf52840dk/generated/out.config]
+APPDIR="@RIOTBASE@/examples/advanced/bindist"
+APPLICATION="bindist"
+APPLICATION_MODULE="application_bindist"
+ARCHIVES=""
+AS="arm-none-eabi-as"
+ASFLAGS="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+BAUD="115200"
+BINDIR="@BINDIRBASE@/nrf52840dk"
+BINDIRBASE="@BINDIRBASE@"
+BIN_USEMODULE="abc application_bindist abc application_bindist"
+BOARD="nrf52840dk"
+BOARDDIR="@RIOTBASE@/boards/nrf52840dk"
+BUILD_DIR="@TMP@/build"
+CARGO_TARGET_DIR="@BINDIRBASE@/nrf52840dk/target"
+CC="arm-none-eabi-gcc"
+CCACHE_CPP2="yes"
+CCAS="arm-none-eabi-gcc"
+CCASEXFLAGS=""
+CCASUWFLAGS=""
+CFLAGS="-DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h' -DDEVELHELP -Werror -imacros '@BINDIRBASE@/nrf52840dk/generated/autoconf.h' -DCPU_FAM_NRF52 -mno-thumb-interwork -mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -ffunction-sections -fdata-sections -fshort-enums -ggdb -g3 -Os -DCPU_MODEL_NRF52840XXAA -DCPU_CORE_CORTEX_M4F -DRIOT_APPLICATION=\\\"bindist\\\" -DBOARD_NRF52840DK=\\\"nrf52840dk\\\" -DRIOT_BOARD=BOARD_NRF52840DK -DCPU_NRF52=\\\"nrf52\\\" -DRIOT_CPU=CPU_NRF52 -fwrapv -Wstrict-overflow -fno-common -ffunction-sections -fdata-sections -Wall -Wextra -Wmissing-include-dirs -fno-delete-null-pointer-checks -fdiagnostics-color -Wstrict-prototypes -Wold-style-definition -gz -Wformat=2 -Wformat-overflow -Wformat-truncation -Wcast-align -DCPU_RAM_BASE=0x20000000 -DCPU_RAM_SIZE=0x40000 -D__int64_t_defined=1 -include '@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h'"
+CFLAGS_CPU="-mcpu=cortex-m4 -mlittle-endian -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+CFLAGS_STATIC_ANALYSIS="-fanalyzer"
+CPU="nrf52"
+CPU_ARCH="armv7m"
+CPU_CORE="cortex-m4f"
+CPU_FAM="nrf52"
+CPU_MODEL="nrf52840xxaa"
+CXX="arm-none-eabi-g++"
+CXXEXFLAGS="-Wno-missing-field-initializers -Wno-missing-field-initializers"
+CXXINCLUDES=""
+CXXUWFLAGS="-std=% -Wstrict-prototypes -Wold-style-definition -std=% -Wstrict-prototypes -Wold-style-definition"
+DBG_EXTRA_FLAGS="--eval-command='directory @RIOTBASE@' --eval-command='directory @RIOTBASE@'"
+DEVELHELP="1"
+DISABLE_MODULE=""
+DLCACHE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+DOCKER_BUILD_ROOT="/data/riotbuild"
+DOCKER_ENV_VARS="APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR  APPDIR AR AS ASFLAGS BINDIRBASE BOARD BOARDS BUILDRELPATH BUILDTEST_MCU_GROUP BUILDTEST_VERBOSE CC CC_NOCOLOR CFLAGS CONTINUE_ON_EXPECTED_ERRORS CPPMIX CXX CXXEXFLAGS CXXUWFLAGS DEVELHELP  ELFFILE FLASHFILE HEXFILE IOTLAB_NODE LINK LINKFLAGPREFIX LINKFLAGS LTO OBJCOPY OFLAGS PARTICLE_MONOFIRMWARE PICOLIBC PREFIX PROGRAMMER QUIET QUIETER RIOT_CI_BUILD RIOT_VERSION RIOT_VERSION_CODE RUSTFLAGS SCANBUILD_ARGS SCANBUILD_OUTPUTDIR SIZE TOOLCHAIN UNDEF WERROR "
+DOCKER_ENV_VARS_ALWAYS="DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG  DISABLE_MODULE DEFAULT_MODULE FEATURES_REQUIRED FEATURES_BLACKLIST FEATURES_OPTIONAL USEMODULE USEPKG "
+DOCKER_IMAGE="docker.io/riot/riotbuild@sha256:64b8e341a0ad96309c46169f6425e84e00bfc21291044db1c88c723e523a0a90"
+DOCKER_MAKECMDGOALS=""
+DOCKER_MAKECMDGOALS_POSSIBLE="all scan-build scan-build-analyze tests-% "
+DOWNLOAD_TO_FILE="@RIOTBASE@/dist/tools/dlcache/dlcache.sh"
+ELFFILE="@BINDIRBASE@/nrf52840dk/bindist.elf"
+EXTERNAL_BOARD_DIRS=""
+FEATURES_OPTIONAL="vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread vdd_lc_filter_reg1 vdd_lc_filter_reg0 cortexm_fpu cortexm_mpu periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_keep periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_level_triggered_high periph_gpio_ll_irq_level_triggered_low periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_gpio_ll_switch_dir periph_gpio periph_pm no_idle_thread"
+FEATURES_PROVIDED="periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif periph_i2c periph_pwm periph_spi periph_uart vdd_lc_filter_reg1 periph_rtt periph_timer netif riotboot arduino_analog arduino_i2c arduino_pins arduino_shield_isp arduino_shield_mega arduino_shield_uno arduino_spi arduino_uart periph_pwm periph_usbdev tinyusb_device vdd_lc_filter_reg0 radio_nrf802154 netif_openwsn periph_hash_sha_1 periph_hash_sha_224 periph_hash_sha_256 periph_hash_sha_512 periph_hmac_sha_256 periph_cipher_aes_128_cbc periph_cipher_chacha20 periph_aead_aes_128_ccm periph_ecc_p192r1 periph_ecc_p256r1 periph_ecc_ed25519 periph_uart_nonblocking periph_adc ble_nimble_netif cortexm_mpu periph_i2c_reconfigure periph_spi_gpio_mode ble_phy_2mbit ble_phy_coded periph_cryptocell_310 ble_adv_ext periph_cpuid periph_flashpage periph_flashpage_in_address_space periph_flashpage_pagewise periph_gpio periph_gpio_irq periph_timer_periodic periph_timer_poll periph_timer_query_freqs periph_uart_modecfg periph_wdt periph_wdt_cb periph_gpio_ll periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_hwrng periph_rtt_overflow periph_temperature ble_nimble radio_nrfble radio_nrfmin netif arch_32bit arch_arm bug_newlib_broken_stdio cortexm_svc cpp cpu_check_address cpu_core_cortexm dbgpin libstdcpp newlib periph_flashpage_aux periph_pm picolibc puf_sram ssp cortexm_fpu rust_target no_idle_thread cpu_nrf52 netif"
+FEATURES_REQUIRED="arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart cpu_core_cortexm cortexm_mpu arch_32bit arch_arm  bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  newlib cpu_core_cortexm cortexm_mpu arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart newlib cpu_core_cortexm cortexm_mpu arch_32bit arch_arm arch_32bit arch_arm  bug_newlib_broken_stdio bug_newlib_broken_stdio  cpu_check_address cpu_core_cortexm cpu_nrf52 cpu_check_address cpu_core_cortexm cpu_nrf52  periph_gpio periph_pm periph_uart"
+FEATURES_USED="arch_32bit arch_arm bug_newlib_broken_stdio cortexm_fpu cortexm_mpu cpu_check_address cpu_core_cortexm cpu_nrf52 newlib no_idle_thread periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_pm periph_uart vdd_lc_filter_reg0 vdd_lc_filter_reg1"
+FLAGS_FOR_AFL=""
+FLASH_ADDR="0x0"
+G2A_ENV_LOG="@TMP@/env.log"
+GCC_CXX_INCLUDES=""
+GCC_C_INCLUDES=""
+GCC_VERSION=""
+GDB="gdb-multiarch"
+GDBPREFIX="arm-none-eabi-"
+GENSRC=""
+GIT_ALLOW_PROTOCOL="file"
+HEXFILE="@BINDIRBASE@/nrf52840dk/bindist.hex"
+HOME="@HOME@"
+IMAGE_HDR_SIZE="512"
+INCLUDES="-I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor -I@RIOTBASE@/examples/advanced/bindist  -I@RIOTBASE@/core/lib/include -I@RIOTBASE@/core/include -I@RIOTBASE@/drivers/include -I@RIOTBASE@/sys/include -I@RIOTBASE@/boards/nrf52840dk/include -I@RIOTBASE@/cpu/nrf52/include -I@RIOTBASE@/boards/common/nrf52xxxdk/include -I@RIOTBASE@/boards/common/nrf52/include -I@RIOTBASE@/cpu/nrf5x_common/include -I@TMP@/build/nrf5x_nrfx_mdk/nrf52 -I@RIOTBASE@/cpu/cortexm_common/include -I@RIOTBASE@/sys/libc/include -isystem@TMP@/build/pkg/cmsis/CMSIS/Core/Include -I@RIOTBASE@/sys/auto_init/include -I@BINDIRBASE@/nrf52840dk/preprocessor"
+INSIDE_DOCKER="0"
+KCONFIG_AUTOHEADER_HEADER="/* RIOT Configuration File */\n"
+KCONFIG_EXTERNAL_MODULE_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_modules"
+KCONFIG_EXTERNAL_PKG_CONFIGS="@BINDIRBASE@/nrf52840dk/generated/Kconfig.external_pkgs"
+KCONFIG_GENERATED_AUTOCONF_HEADER_C="@BINDIRBASE@/nrf52840dk/generated/autoconf.h"
+KCONFIG_GENERATED_DEPENDENCIES="@BINDIRBASE@/nrf52840dk/generated/Kconfig.dep"
+KCONFIG_SYNC_DIR="@BINDIRBASE@/nrf52840dk/generated/deps"
+LAZYSPONGE="@RIOTBASE@/dist/tools/lazysponge/lazysponge.py"
+LAZYSPONGE_FLAGS=""
+LC_ALL="C"
+LINK="arm-none-eabi-gcc"
+LTOFLAGS=""
+MAKEFLAGS="r --no-print-directory -- DLCACHE_DIR=@RIOTBASE@/.dlcache PKGDIRBASE=@TMP@/build/pkg BINDIR=@BINDIRBASE@/nrf52840dk BUILD_DIR=@TMP@/build APPDIR=@RIOTBASE@/examples/advanced/bindist RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPKG=@RIOTBASE@/pkg RIOTMAKE=@RIOTBASE@/makefiles RIOTCPU=@RIOTBASE@/cpu RIOTBASE=@RIOTBASE@ BOARD=nrf52840dk BINDIRBASE=@BINDIRBASE@ RIOTBASE=@RIOTBASE@ RIOTCPU=@RIOTBASE@/cpu RIOTMAKE=@RIOTBASE@/makefiles RIOTPKG=@RIOTBASE@/pkg RIOTTOOLS=@RIOTBASE@/dist/tools RIOTPROJECT=@RIOTBASE@/examples/advanced/bindist APPDIR=@RIOTBASE@/examples/advanced/bindist BUILD_DIR=@TMP@/build BINDIRBASE=@BINDIRBASE@ BINDIR=@BINDIRBASE@/nrf52840dk PKGDIRBASE=@TMP@/build/pkg DLCACHE_DIR=@RIOTBASE@/.dlcache"
+MAKELEVEL="2"
+MAKE_TERMERR="/dev/pts/2"
+MAKE_TERMOUT="/dev/pts/2"
+MCUBOOT_IMAGE_ALIGN="8"
+MCUBOOT_SLOT0_SIZE="0x8000"
+MCUBOOT_SLOT1_SIZE="0x3C000"
+MCUBOOT_SLOT2_SIZE="0x3C000"
+MFLAGS="-r --no-print-directory"
+NATIVEINCLUDES=""
+NM="arm-none-eabi-nm"
+OBJCOPY="/usr/bin/objcopy"
+OBJDUMP="objdump"
+OBJDUMPFLAGS="-S -D -h"
+OFLAGS=""
+OPENOCD_ADAPTER_INIT="-c 'source [find interface/jlink.cfg]' -c 'transport select swd' -c 'transport select swd'"
+OPENOCD_CONFIG="@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg"
+OPENOCD_POST_INIT_CMDS="-c 'nrf52_recover'"
+OPENOCD_PRE_VERIFY_CMDS="-c 'flash fillw 0x10001200 0x00000012 2'"
+OS="Linux"
+OS_ARCH="x86_64"
+PATH="/usr/local/bin:/usr/bin:/bin"
+PKGDIRBASE="@TMP@/build/pkg"
+PKG_PATHS="@RIOTBASE@/pkg/cmsis/ @RIOTBASE@/pkg/mpaland-printf/"
+PREFIX="arm-none-eabi-"
+PWD="@RIOTBASE@/examples/advanced/bindist"
+PYTHONPATH="@RIOTBASE@/dist/pythonlibs/:@RIOTBASE@/dist/pythonlibs/:"
+Q="@"
+QQ=""
+QUIET="1"
+QUIETER="0"
+RANLIB="arm-none-eabi-ranlib"
+RCFLAGS_WRITE_SARIF="-fdiagnostics-add-output=sarif:file='$@.sarif'"
+RIOTBASE="@RIOTBASE@"
+RIOTBOARD="@RIOTBASE@/boards"
+RIOTBUILD_CONFIG_HEADER_C="@BINDIRBASE@/nrf52840dk/riotbuild/riotbuild.h"
+RIOTCPU="@RIOTBASE@/cpu"
+RIOTKCONFIG="@RIOTBASE@/kconfigs"
+RIOTMAKE="@RIOTBASE@/makefiles"
+RIOTPKG="@RIOTBASE@/pkg"
+RIOTPROJECT="@RIOTBASE@/examples/advanced/bindist"
+RIOTTOOLS="@RIOTBASE@/dist/tools"
+RIOT_TEST_HASH_DIR="@BINDIRBASE@/nrf52840dk"
+RUSTFLAGS="-Cpanic=abort -Cpanic=abort"
+RUST_TARGET="thumbv7em-none-eabihf"
+SHOULD_RUN_KCONFIG="1"
+SIZE="arm-none-eabi-size"
+SIZEFLAGS=""
+TARGET_ARCH="arm-none-eabi"
+TARGET_ARCH_LLVM=""
+TERM="xterm"
+TMPDIR="@TMP@"
+TOOLCHAIN="gnu"
+UNDEF=""
+UNZIP_HERE="/usr/bin/unzip -q"
+USEMODULE="abc auto_init board board_common_init boards_common_nrf52xxxdk core core_init core_lib core_msg core_panic core_thread cortexm_common cortexm_common_periph cortexm_fpu cpu cpu_check_address cpu_common div libc malloc_thread_safe mpu_stack_guard newlib newlib_nano newlib_syscalls_default nrf52_vectors nrf5x_common_periph periph periph_common periph_gpio periph_gpio_ll_disconnect periph_gpio_ll_input_pull_down periph_gpio_ll_input_pull_up periph_gpio_ll_irq_edge_triggered_both periph_gpio_ll_irq_unmask periph_gpio_ll_open_drain periph_gpio_ll_open_drain_pull_up periph_gpio_ll_open_source periph_gpio_ll_open_source_pull_down periph_init periph_init_buttons periph_init_gpio periph_init_led0 periph_init_led1 periph_init_led2 periph_init_led3 periph_init_led4 periph_init_led5 periph_init_led6 periph_init_led7 periph_init_leds periph_init_pm periph_init_uart periph_pm periph_uart preprocessor preprocessor_successor stdio stdio_default stdio_uart sys vdd_lc_filter_reg0 vdd_lc_filter_reg1 abc abc"
+USEPKG="cmsis mpaland-printf"
+WERROR="1"
+WPEDANTIC="0"
+__RIOTBUILD_FLAG="RIOT"
+## end

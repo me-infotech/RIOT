@@ -351,3 +351,26 @@ steps:
       pip: [pyyaml]
       tools: [just@1.59.0]
     docs: dist/tools/reset/README.md
+  - id: g2a-03-menuconfig
+    title: Configure an application with Kconfig (menuconfig) from the configuration data, without Make
+    group: "2A"
+    targets:
+      - name: menuconfig
+        now: just menuconfig <application> <board> [RIOT_CONFIG_<X>=…] [QUIET=0] [KCONFIG_IGNORE_CONFIG_ERRORS=1] [VAR=VALUE…] (a terminal; Kconfiglib in dist/tools/kconfiglib, else exit 3, then make)
+        hardware: false
+    tests:
+      - dist/tools/menuconfig/tests
+    requires:
+      pip: [pyyaml]
+      tools: [just@1.59.0]
+      git:
+        - url: https://github.com/RIOT-OS/Kconfiglib
+          commit: 110688d78edba9fa7eb09cbe001c62fbbee86abf
+          files:
+            - from: kconfiglib.py
+              to: dist/tools/kconfiglib/kconfiglib.py
+              sha256: d81c16ca77a451e52e93c99d39ad9451d645506450766c9a6b7193d55c439103
+            - from: menuconfig.py
+              to: dist/tools/kconfiglib/menuconfig.py
+              sha256: fbb3d5fa16d2523750add69358f20b9143c83b80900f79983925c273a98819f4
+    docs: dist/tools/menuconfig/README.md

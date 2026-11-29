@@ -1,7 +1,7 @@
-# Define tools to use
-MENUCONFIG ?= $(RIOTTOOLS)/kconfiglib/riot_menuconfig.py
-BASE_MENUCONFIG ?= $(RIOTTOOLS)/kconfiglib/menuconfig.py
-GENCONFIG := $(RIOTTOOLS)/kconfiglib/genconfig.py
+# The Kconfig programs are build data: makefiles/tools/kconfiglib.build.yaml.
+# The file included here is generated from it (`just generate-config-data`);
+# edit the YAML, not it.
+include $(RIOTMAKE)/tools/kconfiglib.build.mk
 
 ifeq ($(RIOT_CI_BUILD),1)
   QUIETMESSAGES=\#
