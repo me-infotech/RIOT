@@ -319,3 +319,28 @@ from the copy; every defect detected; counts include subtests):
 | S | relative directory accepted | 6 |
 | S | unknown mode accepted | 4 |
 | – | step removed from `steps.yaml` | 1 error (+2 failures, 2 errors in `../migration/tests`) |
+
+### Callers of the Make targets (step R4, decisions E-R4-1 to E-R4-4)
+
+Executing callers stay on Make because they serve all boards and
+applications, while the just commands cover only the data (nrf52840dk with
+`hello-world`, `gnrc_networking`, `bindist`): `.murdock`,
+`dist/tools/compile_and_test_for_board/compile_and_test_for_board.py`,
+`dist/tools/compile_test/compile_like_murdock.py`,
+`dist/pythonlibs/testrunner/spawn.py` and the `tests/*/01-run.py` scripts.
+Recursive `$(MAKE)` calls in Make and comments or messages that name a make
+command are unchanged. Switched: `boards/nrf52840dk/doc.md` (`just term`, Make
+as the alternative) and the section "Commands without Make (`just`)" in
+`doc/guides/build-system/build_system.mdx`.
+
+| Rule | Test (`tests/test_callers.py`) | How |
+|---|---|---|
+| C1 | `ExecutingCallersKeepMakeTest` | allow-list: the four files still call make, none of them and no `01-run.py` calls just; detector with samples |
+| C2 | `DocumentationTest` | the nrf52840dk doc has `just term`, then the make command |
+| C3 | `TermRecipeTest` | `just --dry-run term` prints the term.py command; samr21-xpro exits 3 with the hint |
+| C4 | `GuideTest` | the guide section names scope, exit status 3, the Make fallback and every public recipe of `just --list` |
+
+Deliberate defects, each detected: the doc line back to make, `just` in
+`spawn.py`, `just` in `.murdock`, a recipe missing in the guide, `just` in a
+`01-run.py`. The tests run in step `p3-task-layer-group1` (directory
+`tests/`); no new step, as no target is migrated.

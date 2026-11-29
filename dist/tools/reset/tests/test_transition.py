@@ -120,7 +120,9 @@ class CallersTest(unittest.TestCase):
                              capture_output=True, text=True, check=False)
         files = sorted(f for f in res.stdout.split("\n") if f)
         self.assertTrue(all(f == "justfile" or f.startswith("dist/tools/reset/")
-                            or f == "dist/tools/migration/steps.yaml" for f in files), files)
+                            or f == "dist/tools/migration/steps.yaml"
+                            or f == "doc/guides/build-system/build_system.mdx"  # step R4
+                            for f in files), files)
 
 
 class RegisterTest(unittest.TestCase):

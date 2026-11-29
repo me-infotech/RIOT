@@ -59,6 +59,45 @@ the build system. As such, `info-modules` list all (recursively) included module
 in the build, and `info-build` shows more details about the build: among others,
 include paths, a list of included Makefiles, and the `CFLAGS` used for the build.
 
+## Commands without Make (`just`)
+
+For a small set of applications and one board, the targets below can be run
+with [just](https://just.systems) instead of Make, without loading the
+Makefiles:
+
+```shell
+just <target> <application> <board> [VAR=value ...]
+```
+
+For example, `just term examples/basic/hello-world nrf52840dk` opens the
+terminal of the board, `PORT=/dev/ttyUSB0` or `RIOT_TERMINAL=picocom` are
+passed as `VAR=value` like to `make`. Run `just --list` for all recipes.
+
+| Target | Command |
+|---|---|
+| build | `just build <application> <board>` |
+| flash | `just flash <application> <board>` |
+| bindist | `just bindist <application> <board>` |
+| clean, distclean | `just clean <application> <board>`, `just distclean <application> <board>` |
+| term, cleanterm | `just term <application> <board>`, `just cleanterm <application> <board>` |
+| debug, debug-server, debug-client | `just debug <application> <board>`, `just debug-server <application> <board>`, `just debug-client <application> <board>` |
+| reset | `just reset <application> <board>` |
+| test, test-available | `just test <application> <board>`, `just test-available <application> <board>` |
+| menuconfig | `just menuconfig <application> <board>` |
+| info-boards-supported | `just info-boards-supported <application> BOARD=<board>` |
+
+Three more commands need neither application nor board: `just print-versions`,
+`just generate-features` and `just doc`; `just list-ttys`,
+`just generate-config-data` and `just pkg-clean` are available as well.
+
+The commands work from data files, not from the Makefiles, so they cover only
+the board `nrf52840dk` with the applications `examples/basic/hello-world`,
+`examples/networking/gnrc/networking` and `examples/advanced/bindist`. Outside
+this data, the commands print an error and end with exit status 3 (`just build`
+fails with the error of CMake); use `make` then. Make keeps every target for
+every board and application, so `make BOARD=<board> -C <application> <target>`
+works as before.
+
 ## Build System Internals
 
 ### Basic

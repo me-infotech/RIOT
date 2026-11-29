@@ -158,7 +158,9 @@ class CallersTest(unittest.TestCase):
                               "just menuconfig"], capture_output=True, text=True, check=False)
         files = sorted(f for f in res.stdout.split("\n") if f)
         self.assertTrue(all(f == "justfile" or f.startswith("dist/tools/menuconfig/")
-                            or f == "dist/tools/migration/steps.yaml" for f in files), files)
+                            or f == "dist/tools/migration/steps.yaml"
+                            or f == "doc/guides/build-system/build_system.mdx"  # step R4
+                            for f in files), files)
 
 
 def make_value(path: str, name: str) -> str:

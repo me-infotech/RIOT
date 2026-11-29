@@ -43,5 +43,12 @@ generally mapped to `/dev/ttyACM0`.
 Use the `term` target to connect to the board serial port<br/>
 
 ```shell
+just term examples/basic/hello-world nrf52840dk
+```
+
+For other applications and boards (see the build system guide, section
+"Commands without Make"), use Make:
+
+```shell
 make BOARD=nrf52840dk -C examples/basic/hello-world term
 ```
