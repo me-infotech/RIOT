@@ -326,6 +326,29 @@ def build_plan(app_dir: str, variables: dict, prepare=None, environ: dict = None
     and the environment `environ` (None: none). `prepare(spec)` is called
     for each package before its modules are evaluated (the package step:
     sources must exist, as for Make)."""
+    v, cmdline, read, modules, packages = _application(app_dir, variables, environ)
+    for spec, build in packages:
+        if prepare is not None:
+            prepare(spec)
+        if build:
+            walk_module(build["env"], cmdline, build["dir"], build["data"], {}, modules, read,
+                        v.words("BUILD_EXPORTED"))
+    return assemble(v, modules, [s for s, _ in packages], read)
+
+
+def check_scope(app_dir: str, variables: dict, environ: dict = None) -> None:
+    """Rule R3 before anything is created: raise OutOfScope (or
+    ResolveError) for a request that build_plan would refuse, without
+    preparing a package, writing a file or creating a directory. The
+    modules of the package sources are checked by build_plan, after the
+    package step."""
+    v, _, _, _, _ = _application(app_dir, variables, environ)
+    check_files(v)
+
+
+def _application(app_dir: str, variables: dict, environ: dict = None) -> tuple:
+    """The part of build_plan before the package step: the evaluation, the
+    package specs and the modules of the application and of RIOT."""
     ev = evaluate_application(app_dir, variables, environ)
     v = ev.v
     names = v.words("BUILD_EXPORTED")
@@ -347,13 +370,17 @@ def build_plan(app_dir: str, variables: dict, prepare=None, environ: dict = None
     walk_module(env, cmdline, v.get("APPDIR"), os.path.join(RIOTBASE, "makefiles",
                                                             "application.inc.yaml"),
                 extra, modules, read, names)
-    for spec, build in packages:
-        if prepare is not None:
-            prepare(spec)
-        if build:
-            walk_module(build["env"], cmdline, build["dir"], build["data"], {}, modules, read,
-                        names)
-    return assemble(v, modules, [s for s, _ in packages], read)
+    return v, cmdline, read, modules, packages
+
+
+def check_files(v) -> None:
+    """The archives and build files outside the build of step G3-1."""
+    if v.words("ARCHIVES"):
+        raise OutOfScope("ARCHIVES are outside the build of step G3-1")
+    elf, binfile = v.get("ELFFILE").strip(), v.get("BINFILE").strip()
+    for path in v.words("BUILD_FILES"):
+        if path not in (elf, binfile):
+            raise OutOfScope(f"build file {path} is outside the build of step G3-1")
 
 
 def assemble(v, modules: list, packages: list, read: list) -> Plan:
@@ -367,8 +394,7 @@ def assemble(v, modules: list, packages: list, read: list) -> Plan:
     unknown = [m for m in realmodules(v) if m not in names]
     if unknown:   # Makefile.include:679-681 (..module-check)
         raise ResolveError(f"Error - using unknown modules: {' '.join(unknown)}")
-    if v.words("ARCHIVES"):
-        raise OutOfScope("ARCHIVES are outside the build of step G3-1")
+    check_files(v)
     linked = sorted(o["object"] for m in modules if m["name"] in baselibs
                     for o in m["objects"])
     link_tool = get("LINKXX") if get("CPPMIX") else get("LINK")
@@ -406,8 +432,6 @@ def assemble(v, modules: list, packages: list, read: list) -> Plan:
         if path == binfile:
             files.append({"output": path, "command": " ".join(
                 w for w in [get("OBJCOPY"), get("OFLAGS"), "-Obinary", elf, path] if w)})
-        else:
-            raise OutOfScope(f"build file {path} is outside the build of step G3-1")
     plan = Plan({
         "schema": PLAN_SCHEMA,
         "application": get("APPLICATION"), "board": get("BOARD"), "cpu": get("CPU"),

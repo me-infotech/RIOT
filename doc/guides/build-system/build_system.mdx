@@ -93,8 +93,8 @@ Three more commands need neither application nor board: `just print-versions`,
 The commands work from data files, not from the Makefiles, so they cover only
 the board `nrf52840dk` with the applications `examples/basic/hello-world`,
 `examples/networking/gnrc/networking` and `examples/advanced/bindist`. Outside
-this data, the commands print an error and end with exit status 3 (`just build`
-fails with the error of CMake); use `make` then. Make keeps every target for
+this data, the commands print an error and end with exit status 3; use `make`
+then. Make keeps every target for
 every board and application, so `make BOARD=<board> -C <application> <target>`
 works as before.
 

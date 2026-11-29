@@ -240,8 +240,9 @@ def cmd_bindist(args, variables: dict) -> int:
         build = [sys.executable, CMAKE_GEN, "build", "-C", args.app, "-B", result["bindir"],
                  "-j", str(args.jobs)] + [f"{k}={v}" for k, v in variables.items()
                                           if k != "BINDIR"]
-        if subprocess.run(build, check=False).returncode != 0:
-            return 1
+        status = subprocess.run(build, check=False).returncode
+        if status != 0:
+            return 3 if status == 3 else 1   # 3: the request is outside the data
     env = E.child_environment(os.environ, result["env"], result["unset"])
     for line in result["recipe"]:
         if not line.lstrip().startswith("@"):

@@ -106,7 +106,9 @@ point is `just flash` (registered as target `flash` of step `g3-02-flash`,
 hardware). A request outside the data stops with exit 3 (IOTLAB_NODE,
 BUILD_IN_DOCKER, MOST_RECENT_PORT=1, riotboot, suit, FLASHDEPS, a programmer
 without flash data, a board without data such as native64) instead of
-falling back to make. `flash` leaves Make when the data covers every
+falling back to make. The build runs first and checks its scope before it
+creates anything (step g3-05, cmake_gen README); `just flash` passes its
+exit status 3 on. `flash` leaves Make when the data covers every
 board and programmer.
 
 Parity (2026-11-21, base 5f5b94ff9c, golden files `tests/golden/`)
@@ -156,6 +158,7 @@ dist/tools/migration/run_tests.py --step g3-02-flash
 | P1-P5 parity | `test_parity.*` | table above; stub tools for the hardware |
 | N1-N4 no Make | `test_no_make.*` | audit-hook trace for 3 applications x 3 programmers; `just flash` with stub make (never called), stub cmake/ninja, stub flasher tools; a failed build flashes nothing; static check; just recipe without make (detector samples) |
 | R1, R3, O1 | `test_transition.*` | `just --dry-run flash`, parameters as `build`, Make keeps `flash`, register entry |
+| R3b exit 3 before anything (g3-05) | `cmake_gen/tests/test_scope_exit.*` | outside the data: exit 3, nothing created, no cmake/ninja/make; mutation M4 in the cmake_gen README |
 
 Also changed: `dist/tools/config_data/tests/test_parity.py` (the live
 MAKEFILE_LIST comparison of G0-1 ignores the new `*flash.inc.mk` adapters),

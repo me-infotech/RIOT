@@ -113,7 +113,9 @@ the entry point is `just bindist` (registered as target `bindist` of step
 `g3-03-bindist`, no hardware). A request outside the data stops with exit 3
 (BUILD_IN_DOCKER=1, a board or application without data such as native64,
 building from a distribution: `Makefile.distcheck` in the application)
-instead of falling back to make. `bindist` leaves Make when the data covers
+instead of falling back to make. The build checks its scope before it
+creates anything (step g3-05, cmake_gen README, e.g. ARCHIVES); `just
+bindist` passes its exit status 3 on. `bindist` leaves Make when the data covers
 every application and board.
 
 Parity (2026-11-21, base 8324f6c5e9, golden file `tests/golden/`)
@@ -169,6 +171,7 @@ arm-none-eabi-gcc).
 | P1-P6 parity | `test_parity.*` | table above |
 | N1-N4 no Make | `test_no_make.*` | audit-hook trace (5 cases x `--no-build`/`-n`); `just bindist` with stub make (never called) and stub cmake/ninja; a failed build makes no distribution; static check; just recipes without make (detector samples) |
 | R1, R3, O1 | `test_transition.*` | `just --dry-run bindist`, parameters as `build`, Make keeps `bindist` with the recipe of the base commit, register entry |
+| R3b exit 3 before anything (g3-05) | `cmake_gen/tests/test_scope_exit.*` | outside the data: exit 3, nothing created (no `bindist/`), no cmake/ninja/make; mutation M5 in the cmake_gen README |
 
 Also changed: `dist/tools/config_data/tests/test_parity.py` (the live
 MAKEFILE_LIST comparison of G0-1 ignores the new `*.dist.inc.mk` adapter),

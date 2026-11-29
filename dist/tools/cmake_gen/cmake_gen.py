@@ -4,9 +4,11 @@
 """Build a RIOT application with CMake and Ninja, from data only (step G3-1).
 
   cmake_gen.py build -C <app> BOARD=<board> [-B <dir>] [-j N] [VAR=VALUE…]
-      generate the CMake project, configure it with the Ninja generator in
-      the build directory <dir> (default <app>/bin/cmake-<board>) and build
-      (the target `all` of Make: ELF, binary, size)
+      check the scope of the request (plan.check_scope: exit 3 outside
+      the data, before anything is created), generate the CMake project,
+      configure it with the Ninja generator in the build directory <dir>
+      (default <app>/bin/cmake-<board>) and build (the target `all` of
+      Make: ELF, binary, size)
   cmake_gen.py generate -C <app> BOARD=<board> [-B <dir>] [VAR=VALUE…]
       only write <dir>/project/CMakeLists.txt
   cmake_gen.py plan -C <app> BOARD=<board> BINDIR=<dir> [VAR=VALUE…]
@@ -116,6 +118,11 @@ def cmd_build(args, variables: dict) -> int:
         if shutil.which(tool) is None:
             print(f"error: {tool} is required", file=sys.stderr)
             return 1
+    # rule R3: a request outside the data stops before the build directory,
+    # the packages or CMake (the plan of the configure step would only fail
+    # CMake there)
+    directory = builddir(args, variables)
+    P.check_scope(args.app, dict(variables, BINDIR=directory), dict(os.environ))
     directory = cmd_generate(args, variables)
     configure = ["cmake", "-G", "Ninja", "-S", os.path.join(directory, "project"),
                  "-B", directory]

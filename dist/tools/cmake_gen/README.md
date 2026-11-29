@@ -129,6 +129,16 @@ application and board outside the scope still builds with it, and Make's
 * `all` leaves Make when the data covers every application and board (or the
   remaining ones are dropped); until then a request outside the data stops
   the build without Make with exit status 3 instead of falling back to Make.
+* The scope is checked before anything is created (step g3-05):
+  `cmake_gen.py build` runs `plan.check_scope` (the plan up to the package
+  step: evaluation, package specs, modules of the application and of RIOT,
+  ARCHIVES and build files) before the build directory, BUILD_DIR, a
+  package download or CMake. Outside the data it prints the plan's message
+  and ends with exit 3; `just flash` and `just bindist` build first and pass
+  this exit status 3 on. Without the check the plan stopped only inside
+  CMake's configure step, which ended with exit 1 and left
+  `<app>/bin/cmake-<board>` behind. The modules of a package's sources
+  (known only after the package step) are still checked in the plan.
 
 Parity (2026-11-21, base commit 984ebddbbe, golden files `tests/golden/`)
 --------------------------------------------------------------------------
@@ -223,6 +233,7 @@ dist/tools/migration/run_tests.py --step g3-01-all
 | P1-P5 parity | `test_parity.*` | table above; P5 opt-in with toolchain |
 | N1-N5 no Make | `test_no_make.*` | audit-hook trace of the generator (3 apps) and of the Python processes CMake/Ninja start; stub `make`/`gmake` on PATH never called; CMake's make program is ninja; generated files without make call (detector with positive and negative samples); only toolchain/pkg_prepare/cmake_gen start processes, no module names make |
 | R1, R3 | `test_transition.*` | `just --dry-run build`, recipe parameters, Make keeps `all`, register entry, outside the data → exit 3 |
+| R3b exit 3 before anything (g3-05) | `test_scope_exit.*` | build, flash, bindist with a board without data (samr21-xpro), an application without data (blinky) and ARCHIVES: exit 3, the plan's message, no build directory, BUILD_DIR, `bindist/` or HOME entry, stub cmake/ninja/make on PATH never called; `-B`; inside the data the build still runs (negative sample); `check_scope`, `check_files` |
 | O1 register | `dist/tools/migration/tests` | step `g3-01-all` (group 3, target `all`, hardware false) |
 
 Also changed for the step: `dist/tools/config_data` (schema 3, module data,
@@ -261,6 +272,20 @@ Mutation probe (each file copied before the change, restored from the copy)
 | O1 | register: `all` marked as hardware | cmake_gen 2, migration 2 |
 
 23/23 defects detected (2026-11-21; each file restored from its copy, compared byte by byte afterwards; the regenerated sys/ztimer/Makefile regenerated again from the restored YAML).
+
+Mutation probe of step g3-05 (2026-11-29; each file copied before the
+change, restored from the copy, SHA-256 compared: all identical; HOME and
+BUILD_DIR temporary, GIT_ALLOW_PROTOCOL=file; suite `test_scope_exit`):
+
+| | File | Deliberate defect | Failing tests |
+|---|---|---|---|
+| M1 | cmake_gen.py | build without `check_scope` | cmake_gen failures=8 |
+| M2 | cmake_gen.py | `check_scope` after the build directory is created | cmake_gen failures=8 |
+| M3 | plan.py | `check_scope` without `check_files` (ARCHIVES) | cmake_gen failures=3 |
+| M4 | flash/flash.py | exit 1 instead of the build's exit 3 | cmake_gen failures=3 |
+| M5 | bindist/bindist.py | exit 1 instead of the build's exit 3 | cmake_gen failures=1 |
+
+5/5 defects detected.
 
 Variables of the environment (step g3-04)
 ------------------------------------------

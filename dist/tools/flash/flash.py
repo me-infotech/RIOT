@@ -347,8 +347,9 @@ def cmd_flash(args, variables: dict) -> int:
     if not args.no_build and not args.dry_run and not args.print_env:
         build = [sys.executable, CMAKE_GEN, "build", "-C", args.app, "-B", directory,
                  "-j", str(args.jobs)] + [f"{k}={v}" for k, v in variables.items()]
-        if subprocess.run(build, check=False).returncode != 0:
-            return 1
+        status = subprocess.run(build, check=False).returncode
+        if status != 0:
+            return 3 if status == 3 else 1   # 3: the request is outside the data
     result = plan_flash(args.app, dict(variables, BINDIR=directory),
                         lambda message: print(message, file=sys.stderr), dict(os.environ))
     if args.print_env:
