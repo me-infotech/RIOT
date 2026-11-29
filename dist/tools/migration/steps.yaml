@@ -327,3 +327,27 @@ steps:
       pip: [pyyaml]
       tools: [just@1.59.0]
     docs: dist/tools/info_boards/README.md
+  - id: g2a-02-reset
+    title: Reset the board of an application (reset) from the debugger and programmer data, without Make
+    group: "2A"
+    targets:
+      - name: reset
+        now: just reset <application> <board> [PROGRAMMER=…] [USE_PROGRAMMER_WRAPPER_SCRIPT=1] [VAR=VALUE…]
+        hardware: true
+        board_test: >-
+          nRF52840 DK on USB: `just flash examples/basic/hello-world
+          nrf52840dk`, then `just term examples/basic/hello-world nrf52840dk`
+          in a first terminal (keep it open), and in a second `just reset
+          examples/basic/hello-world nrf52840dk PROGRAMMER=jlink` (J-Link
+          software installed): "Hello World!" appears again in the terminal,
+          exit 0; repeat with PROGRAMMER=openocd and with
+          USE_PROGRAMMER_WRAPPER_SCRIPT=1; compare each with `make reset` of
+          the same application and programmer (same commands, same output,
+          same exit status); PROGRAMMER=bmp is not applicable without a Black
+          Magic Probe
+    tests:
+      - dist/tools/reset/tests
+    requires:
+      pip: [pyyaml]
+      tools: [just@1.59.0]
+    docs: dist/tools/reset/README.md

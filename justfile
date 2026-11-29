@@ -18,9 +18,10 @@
 # `just distclean` (dist/tools/clean); their terminal is opened with `just
 # term` and `just cleanterm` (dist/tools/term) and their debugger with `just
 # debug`, `just debug-server` and `just debug-client` (dist/tools/debug);
-# their test scripts run with `just test` and `just test-available`
-# (dist/tools/test); all others are still built, flashed, distributed,
-# cleaned, opened, debugged and tested with make in their directory. `just
+# their board is reset with `just reset` (dist/tools/reset); their test
+# scripts run with `just test` and `just test-available` (dist/tools/test);
+# all others are still built, flashed, distributed, cleaned, opened,
+# debugged, reset and tested with make in their directory. `just
 # info-boards-supported` lists the boards of an application from the data
 # (dist/tools/info_boards).
 # Tested with just 1.59.0.
@@ -155,7 +156,7 @@ generate-config-data:
 # Build an application without Make: CMake + Ninja from the data (step G3-1).
 # Example: just build examples/basic/hello-world nrf52840dk; VAR=VALUE as for make.
 # VAR=VALUE and the variables of the environment as for make (this applies to
-# build, flash, bindist, clean, distclean, term, debug, test; step g3-04).
+# build, flash, bindist, clean, distclean, term, debug, test, reset; step g3-04).
 build app board *vars:
     @./dist/tools/cmake_gen/cmake_gen.py build -C {{ quote(app) }} BOARD={{ quote(board) }} {{ vars }}
 
@@ -239,6 +240,14 @@ debug-server app board *vars:
 # (step G2B-2). Example: just debug-client examples/basic/hello-world nrf52840dk
 debug-client app board *vars:
     @./dist/tools/debug/debug.py debug-client -C {{ quote(app) }} BOARD={{ quote(board) }} {{ vars }}
+
+# Reset the board of an application without Make, as `make reset` (step
+# G2A-2): the reset command of the programmer (PROGRAMMER, default as for
+# make; USE_PROGRAMMER_WRAPPER_SCRIPT=1, PROGRAMMER_QUIET as for make);
+# nothing is built or flashed (dist/tools/reset).
+# Example: just reset examples/basic/hello-world nrf52840dk PROGRAMMER=openocd
+reset app board *vars:
+    @./dist/tools/reset/reset.py -C {{ quote(app) }} BOARD={{ quote(board) }} {{ vars }}
 
 # Run the test scripts of an application on the board without Make, as `make
 # test` (step G2B-3): TESTS (default: the executable files of <app>/tests),

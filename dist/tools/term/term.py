@@ -292,10 +292,12 @@ def evaluate(app_dir: str, variables: dict, environ: dict, goals=("term",),
         check_scope(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
         P.late_sections(ev)
-        # Makefile.include:454 (DEBUG_ELFFILE), :629 (programmer.inc.mk)
+        # Makefile.include:454 (DEBUG_ELFFILE), :621 (programmer.inc.mk: its
+        # flash data, then its reset data, step G2A-2)
         ev.run_file(T.data_name(os.path.join(RIOTBASE, "Makefile.include"), "debug"))
-        ev.run_file(F.data_name(os.path.join(RIOTBASE, "makefiles", "tools",
-                                             "programmer.inc.mk")))
+        for data in ev.data_files(os.path.join(RIOTBASE, "makefiles", "tools",
+                                               "programmer.inc.mk")):
+            ev.run_file(data)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access
     check_scope(v)
     deps = v.words("TERMDEPS") if termdeps else []

@@ -1,0 +1,1050 @@
+# golden output of GNU Make for the parity tests of step G2A-2 (reset without Make)
+# generator: dist/tools/reset/tests/record_golden.py
+# commit: c9ba998c71 (git archive; reset scripts replaced only for the environment)
+# date: 2026-11-29
+# make: GNU Make 4.3
+# stubs: JLinkExe (DLL version V7.94e), openocd, pipx (reset_sample.STUB); ttys.py -> '/dev/ttyACM7 000683654321'; USER=riot
+# environment: env -i PATH HOME LC_ALL=C USER TMPDIR GIT_ALLOW_PROTOCOL=file BUILD_DIR G2A_* (PATH: stub directories first);
+#   stdout and stderr merged, `make: ***` lines left out; BINDIRBASE outside the tree
+# reset environment: BMP_OPTIONS DEBUG_ADAPTER_ID FLASH_ADDR JLINK JLINK_DEVICE JLINK_IF JLINK_RESET_FILE JLINK_SERIAL JLINK_SERVER JLINK_SKIP_VERSION JLINK_SPEED OPENOCD OPENOCD_ADAPTER_INIT OPENOCD_CMD_RESET_RUN OPENOCD_CONFIG OPENOCD_EXTRA_INIT OPENOCD_EXTRA_RESET_INIT OPENOCD_RESET_USE_CONNECT_ASSERT_SRST PROGRAMMER PROGRAMMER_QUIET QUIET RIOTTOOLS USE_PROGRAMMER_WRAPPER_SCRIPT
+## jlink: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## jlink: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 0
+reset program dist/tools/jlink/jlink.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## jlink: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 0
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## openocd: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## openocd: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## openocd: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## bmp: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/bmp/bmp.py >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/bmp/bmp.py is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/bmp/bmp.py  reset
+## bmp: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 0
+reset program dist/tools/bmp/bmp.py [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[bmp]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## bmp: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 0
+out: @RIOTBASE@/dist/tools/bmp/bmp.py  reset
+out: pipx: stub reset
+pipx [run] [@RIOTBASE@/dist/tools/bmp/bmp.py] [reset]
+  FLASH_ADDR=[0x0]
+  PROGRAMMER=[bmp]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## default-jlink: make -n reset [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## default-jlink: reset environment [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+reset program dist/tools/jlink/jlink.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER unset
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## default-jlink: run [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## default-openocd: make -n reset [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## default-openocd: reset environment [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER unset
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## default-openocd: run [examples/basic/hello-world BOARD=nrf52840dk]
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## jlink-wrapper: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/jlink/jlink.sh reset" --programmer "jlink" 
+## jlink-wrapper: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/jlink/jlink.sh reset] [--programmer] [jlink]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## jlink-wrapper: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+out: For full programmer output add PROGRAMMER_QUIET=0 or QUIET=0 to the make command line.
+out: @SPIN@\r \e[2K\e[32;1m✓\e[0m Resetting done! (programmer: 'jlink' - duration: @DURATION@)
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## openocd-wrapper: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/openocd/openocd.sh reset" --programmer "openocd" 
+## openocd-wrapper: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/openocd/openocd.sh reset] [--programmer] [openocd]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## openocd-wrapper: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+out: For full programmer output add PROGRAMMER_QUIET=0 or QUIET=0 to the make command line.
+out: @SPIN@\r \e[2K\e[32;1m✓\e[0m Resetting done! (programmer: 'openocd' - duration: @DURATION@)
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## jlink-serial: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## jlink-serial: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+reset program dist/tools/jlink/jlink.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID=[000683123456]
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[000683123456]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## jlink-serial: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+JLinkExe [-selectemubysn '000683123456'] [-nogui] [1]
+  DEBUG_ADAPTER_ID=[000683123456]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[-selectemubysn '000683123456']
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+JLinkExe [-selectemubysn] [000683123456] [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  DEBUG_ADAPTER_ID=[000683123456]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[-selectemubysn '000683123456']
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## openocd-serial: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## openocd-serial: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID=[000683123456]
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd' -c 'adapter serial 000683123456']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## openocd-serial: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd DEBUG_ADAPTER_ID=000683123456]
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-c] [adapter serial 000683123456] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  DEBUG_ADAPTER_ID=[000683123456]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd' -c 'adapter serial 000683123456']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## wrapper-verbose: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1 PROGRAMMER_QUIET=0]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/openocd/openocd.sh reset" --programmer "openocd" --verbose
+## wrapper-verbose: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1 PROGRAMMER_QUIET=0]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/openocd/openocd.sh reset] [--programmer] [openocd] [--verbose]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET=[0]
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## wrapper-verbose: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1 PROGRAMMER_QUIET=0]
+## exit: 0
+out: ### Resetting Target ###
+out: openocd: stub reset
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  PROGRAMMER_QUIET=[0]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## wrapper-quiet-0: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1 QUIET=0]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/jlink/jlink.sh reset" --programmer "jlink" --verbose
+## wrapper-quiet-0: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1 QUIET=0]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/jlink/jlink.sh reset] [--programmer] [jlink] [--verbose]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[0]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## wrapper-quiet-0: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink USE_PROGRAMMER_WRAPPER_SCRIPT=1 QUIET=0]
+## exit: 0
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[0]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[0]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## openocd-reset-run: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'OPENOCD_CMD_RESET_RUN=-c '"'"'reset halt'"'"'']
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## openocd-reset-run: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'OPENOCD_CMD_RESET_RUN=-c '"'"'reset halt'"'"'']
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN=[-c 'reset halt']
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## openocd-reset-run: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'OPENOCD_CMD_RESET_RUN=-c '"'"'reset halt'"'"'']
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset halt] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CMD_RESET_RUN=[-c 'reset halt']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## bmp-options: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp 'BMP_OPTIONS=--port /dev/ttyACM0']
+## exit: 0
+command -v @RIOTBASE@/dist/tools/bmp/bmp.py >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/bmp/bmp.py is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/bmp/bmp.py --port /dev/ttyACM0 reset
+## bmp-options: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp 'BMP_OPTIONS=--port /dev/ttyACM0']
+## exit: 0
+reset program dist/tools/bmp/bmp.py [--port] [/dev/ttyACM0] [reset]
+BMP_OPTIONS=[--port /dev/ttyACM0]
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[bmp]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## bmp-options: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp 'BMP_OPTIONS=--port /dev/ttyACM0']
+## exit: 0
+out: @RIOTBASE@/dist/tools/bmp/bmp.py --port /dev/ttyACM0 reset
+out: pipx: stub reset
+pipx [run] [@RIOTBASE@/dist/tools/bmp/bmp.py] [--port] [/dev/ttyACM0] [reset]
+  BMP_OPTIONS=[--port /dev/ttyACM0]
+  FLASH_ADDR=[0x0]
+  PROGRAMMER=[bmp]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## most-recent-jlink: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink MOST_RECENT_PORT=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## most-recent-jlink: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink MOST_RECENT_PORT=1]
+## exit: 0
+reset program dist/tools/jlink/jlink.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[000683654321]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## most-recent-jlink: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink MOST_RECENT_PORT=1]
+## exit: 0
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+JLinkExe [-selectemubysn '000683654321'] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[-selectemubysn '000683654321']
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+JLinkExe [-selectemubysn] [000683654321] [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[-selectemubysn '000683654321']
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+ttys.py [--most-recent] [--format] [path] [serial] [--model] [J-Link]
+## env-programmer: make -n reset [examples/basic/hello-world BOARD=nrf52840dk env:PROGRAMMER=openocd]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## env-programmer: reset environment [examples/basic/hello-world BOARD=nrf52840dk env:PROGRAMMER=openocd]
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## env-programmer: run [examples/basic/hello-world BOARD=nrf52840dk env:PROGRAMMER=openocd]
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-reset-run: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'env:OPENOCD_CMD_RESET_RUN=-c '"'"'reset init'"'"'']
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## env-reset-run: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'env:OPENOCD_CMD_RESET_RUN=-c '"'"'reset init'"'"'']
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN=[-c 'reset init']
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## env-reset-run: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd 'env:OPENOCD_CMD_RESET_RUN=-c '"'"'reset init'"'"'']
+## exit: 0
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset init] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CMD_RESET_RUN=[-c 'reset init']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## env-wrapper: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink env:USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/jlink/jlink.sh reset" --programmer "jlink" 
+## env-wrapper: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink env:USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/jlink/jlink.sh reset] [--programmer] [jlink]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## env-wrapper: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink env:USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+out: For full programmer output add PROGRAMMER_QUIET=0 or QUIET=0 to the make command line.
+out: @SPIN@\r \e[2K\e[32;1m✓\e[0m Resetting done! (programmer: 'jlink' - duration: @DURATION@)
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## openocd-fails: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/openocd/openocd.sh reset
+## openocd-fails: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 0
+reset program dist/tools/openocd/openocd.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## openocd-fails: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd]
+## exit: 2
+out: @RIOTBASE@/dist/tools/openocd/openocd.sh reset
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+## jlink-fails: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## jlink-fails: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 0
+reset program dist/tools/jlink/jlink.sh [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK=[JLinkExe]
+JLINK_DEVICE=[nrf52840_xxaa]
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL=[]
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[jlink]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## jlink-fails: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=jlink]
+## exit: 2
+out: @RIOTBASE@/dist/tools/jlink/jlink.sh reset
+out: ### Resetting Target ###
+out: JLinkExe: stub reset
+JLinkExe [] [-nogui] [1]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+JLinkExe [-nogui] [1] [-exitonerror] [1] [-device] [nrf52840_xxaa] [-speed] [2000] [-if] [SWD] [-jtagconf] [-1,-1] [-commandfile] [@RIOTBASE@/dist/tools/jlink/reset.seg]
+  FLASH_ADDR=[0x0]
+  JLINK=[JLinkExe]
+  JLINK_DEVICE=[nrf52840_xxaa]
+  JLINK_SERIAL=[]
+  PROGRAMMER=[jlink]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  commandfile: r
+  commandfile: g
+  commandfile: exit
+## wrapper-fails: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/openocd/openocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/openocd/openocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/programmer/programmer.py --action Resetting --cmd "@RIOTBASE@/dist/tools/openocd/openocd.sh reset" --programmer "openocd" 
+## wrapper-fails: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 0
+reset program dist/tools/programmer/programmer.py [--action] [Resetting] [--cmd] [@RIOTBASE@/dist/tools/openocd/openocd.sh reset] [--programmer] [openocd]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+OPENOCD_EXTRA_INIT=[]
+OPENOCD_EXTRA_RESET_INIT=[]
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+PROGRAMMER=[openocd]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## wrapper-fails: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd USE_PROGRAMMER_WRAPPER_SCRIPT=1]
+## exit: 2
+out: For full programmer output add PROGRAMMER_QUIET=0 or QUIET=0 to the make command line.
+out: @SPIN@\r \e[2K\e[31;1m×\e[0m Resetting failed! (programmer: 'openocd' - duration: @DURATION@)
+out: ### Resetting Target ###
+out: openocd: stub reset
+openocd [-c] [source [find interface/jlink.cfg]] [-c] [transport select swd] [-f] [@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg] [-c] [tcl_port 0] [-c] [telnet_port 0] [-c] [gdb_port 0] [-c] [init] [-c] [reset run] [-c] [shutdown]
+  FLASH_ADDR=[0x0]
+  OPENOCD_ADAPTER_INIT=[-c 'source [find interface/jlink.cfg]' -c 'transport select swd']
+  OPENOCD_CONFIG=[@RIOTBASE@/boards/common/nrf52/dist/openocd.cfg]
+  OPENOCD_EXTRA_INIT=[]
+  OPENOCD_EXTRA_RESET_INIT=[]
+  OPENOCD_RESET_USE_CONNECT_ASSERT_SRST=[]
+  PROGRAMMER=[openocd]
+  QUIET=[1]
+  RIOTTOOLS=[@RIOTBASE@/dist/tools]
+  USE_PROGRAMMER_WRAPPER_SCRIPT=[1]
+## reset-missing: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd RESET=no-such-reset]
+## exit: 0
+command -v no-such-reset >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program no-such-reset is required but not found in PATH.  Aborting.'; exit 1;}
+no-such-reset reset
+## reset-missing: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd RESET=no-such-reset]
+## exit: 2
+## reset-missing: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=openocd RESET=no-such-reset]
+## exit: 2
+out: Reset program no-such-reset is required but not found in PATH.  Aborting.
+## pipx-missing: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/bmp/bmp.py >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/bmp/bmp.py is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/bmp/bmp.py  reset
+## pipx-missing: reset environment [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 0
+reset program dist/tools/bmp/bmp.py [reset]
+BMP_OPTIONS unset
+DEBUG_ADAPTER_ID unset
+FLASH_ADDR=[0x0]
+JLINK unset
+JLINK_DEVICE unset
+JLINK_IF unset
+JLINK_RESET_FILE unset
+JLINK_SERIAL unset
+JLINK_SERVER unset
+JLINK_SKIP_VERSION unset
+JLINK_SPEED unset
+OPENOCD unset
+OPENOCD_ADAPTER_INIT unset
+OPENOCD_CMD_RESET_RUN unset
+OPENOCD_CONFIG unset
+OPENOCD_EXTRA_INIT unset
+OPENOCD_EXTRA_RESET_INIT unset
+OPENOCD_RESET_USE_CONNECT_ASSERT_SRST unset
+PROGRAMMER=[bmp]
+PROGRAMMER_QUIET unset
+QUIET=[1]
+RIOTTOOLS=[@RIOTBASE@/dist/tools]
+USE_PROGRAMMER_WRAPPER_SCRIPT unset
+## pipx-missing: run [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=bmp]
+## exit: 2
+out: @RIOTBASE@/dist/tools/bmp/bmp.py  reset
+out: /usr/bin/env: 'pipx': No such file or directory
+## unknown-programmer: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=nosuch]
+## exit: 2
+@RIOTBASE@/examples/basic/hello-world/../../../Makefile.include:336: 'nosuch' programmer is not supported by this board. Supported programmers: 'openocd bmp jlink'
+@RIOTBASE@/examples/basic/hello-world/../../../Makefile.include:471: *** FLASHFILE is not defined for this board: nrf52840dk.  Stop.
+## features-missing: make -n reset [examples/basic/hello-world BOARD=nrf52840dk FEATURES_REQUIRED=periph_eth]
+## exit: 2
+There are unsatisfied feature requirements: periph_eth
+@RIOTBASE@/examples/basic/hello-world/../../../Makefile.include:835: *** You can let the build continue on expected errors by setting CONTINUE_ON_EXPECTED_ERRORS=1 to the command line..  Stop.
+## pyocd: make -n reset [examples/basic/hello-world BOARD=nrf52840dk PROGRAMMER=pyocd]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/pyocd/pyocd.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/pyocd/pyocd.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/pyocd/pyocd.sh reset
+@RIOTBASE@/examples/basic/hello-world/../../../Makefile.include:336: 'pyocd' programmer is not supported by this board. Supported programmers: 'openocd bmp jlink'
+## iotlab: make -n reset [examples/basic/hello-world BOARD=nrf52840dk IOTLAB_NODE=m3-1.grenoble.iot-lab.info]
+## exit: 2
+'iotlab-experiment' command is not available please consider installing it from https://pypi.python.org/pypi/iotlabcli
+@RIOTBASE@/dist/testbed-support/makefile.iotlab.single.inc.mk:58: *** .  Stop.
+## emulate: make -n reset [examples/basic/hello-world BOARD=nrf52840dk EMULATE=1]
+## exit: 0
+command -v @RIOTBASE@/dist/tools/jlink/jlink.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/dist/tools/jlink/jlink.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/dist/tools/jlink/jlink.sh reset
+## native64: make -n reset [examples/basic/hello-world BOARD=native64]
+## exit: 0
+command -v @RIOTBASE@/boards/common/native/dist/reset.sh >/dev/null 2>&1 || { /usr/bin/env echo 'Reset program @RIOTBASE@/boards/common/native/dist/reset.sh is required but not found in PATH.  Aborting.'; exit 1;}
+@RIOTBASE@/boards/common/native/dist/reset.sh 
+## end

@@ -51,6 +51,8 @@ DATA = sorted([
     "makefiles/tools/gdb.debug.yaml", "makefiles/tools/jlink.debug.yaml",
     "makefiles/tools/openocd.debug.yaml", "makefiles/tools/bmp.debug.yaml",
     "makefiles/toolchain/gnu.debug.yaml",
+    # reset data (step G2A-2, dist/tools/reset)
+    "makefiles/tools/programmer.debug.yaml",
     # test data (step G2B-3, dist/tools/test)
     "makefiles/tests/tests.test.yaml", "test.yaml", "makefiles/setup_dirs.test.yaml"])
 # statements an owner keeps before its adapter: the flash adapter (G3-2), the

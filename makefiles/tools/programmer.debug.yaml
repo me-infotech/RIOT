@@ -1,0 +1,13 @@
+# Reset data of makefiles/tools/programmer.inc.mk (step G2A-2): the reset
+# command of every programmer (RESET and RESET_FLAGS of the programmer's
+# debugger data, <x>.debug.yaml), directly or through the wrapper
+# dist/tools/programmer/programmer.py. Source of programmer.debug.inc.mk
+# (`just generate-term-data`), which programmer.inc.mk includes after its
+# flash adapter. Format: dist/tools/term/README.md.
+schema: 4
+rules:
+  - if: {equals: {USE_PROGRAMMER_WRAPPER_SCRIPT: '1'}}
+    then:
+      - set: {var: PROGRAMMER_RESET, value: '@${RIOTTOOLS}/programmer/programmer.py --action Resetting --cmd "${RESET} ${RESET_FLAGS}" --programmer "${PROGRAMMER}" ${PROGRAMMER_VERBOSE_OPT}', flavor: conditional}
+    else:
+      - set: {var: PROGRAMMER_RESET, value: '${RESET} ${RESET_FLAGS}', flavor: conditional}
