@@ -207,8 +207,8 @@ def prelude(ev, board: bool = True):
     v.set("OS", sysname, "simple")
     v.set("OS_ARCH", machine, "simple")
     toolchain = v.get("TOOLCHAIN").strip()
-    v.set_words("TOOLCHAIN", [{"clang": "llvm", "gcc": "gnu", "": "gnu"}.get(toolchain,
-                                                                           toolchain)])
+    mapped = {"clang": "llvm", "gcc": "gnu", "": "gnu"}.get(toolchain, toolchain)
+    v.set_words("TOOLCHAIN", [mapped])
     if not board:
         return
     name = v.get("BOARD").strip()
