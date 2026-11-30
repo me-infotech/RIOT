@@ -70,7 +70,7 @@ def cc_std(flag: str):
 def link_test(*extra: str):
     def probe(v) -> str:
         argv = v.get("LINK").split() + [_minimal(v), "-o", "/dev/null", "-lc", "-Wall",
-                                         "-Wextra", "-pedantic", *extra]
+                                        "-Wextra", "-pedantic", *extra]
         return "1" if _run(argv)[0] == 0 else "0"
     return probe
 
@@ -81,8 +81,8 @@ def nano_specs(v) -> str:
 
 def nano_wchar_warning(v) -> str:
     status, out = _run(v.get("LINK").split() + [_minimal(v), "-o", "/dev/null", "-lc",
-                                               "-specs=nano.specs", "-Wall", "-Wextra",
-                                               "-pedantic"], merge=True)
+                                                "-specs=nano.specs", "-Wall", "-Wextra",
+                                                "-pedantic"], merge=True)
     if status == 127:
         return "1"
     return "0" if "use of wchar_t values across objects may fail" in out else "1"

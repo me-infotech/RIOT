@@ -67,17 +67,17 @@ class MakeKeepsDebugTest(unittest.TestCase):
         with open(os.path.join(S.RIOTBASE, "Makefile.include"), encoding="utf-8") as file:
             text = file.read()
         for goal, (var, flags, what) in (("debug", ("DEBUGGER", "DEBUGGER_FLAGS",
-                                                   "Debug program")),
+                                                    "Debug program")),
                                          ("debug-client", ("DEBUGCLIENT", "DEBUGCLIENT_FLAGS",
-                                                          "Debug client program")),
+                                                           "Debug client program")),
                                          ("debug-server", ("DEBUGSERVER", "DEBUGSERVER_FLAGS",
-                                                          "Debug server program"))):
+                                                           "Debug server program"))):
             with self.subTest(goal=goal):
                 self.assertIn(f"ifeq (, $({var}))\n{goal}:\n", text)
                 self.assertIn(f"{goal}: $(DEBUGDEPS)\n\t$(call check_cmd,$({var}),{what})\n"
                               f"\t$({var}) $({flags})\n", text)
         # D11: debug-client is not .PHONY at the base and stays so
-        phony = [l for l in text.split("\n") if l.startswith(".PHONY:") and " debug " in l][0]
+        phony = [ln for ln in text.split("\n") if ln.startswith(".PHONY:") and " debug " in ln][0]
         self.assertNotIn("debug-client", phony)
 
 
@@ -98,12 +98,12 @@ class LiveMakeTest(unittest.TestCase):
                 with tempfile.TemporaryDirectory(prefix="g2b-debug-") as tmp:
                     run = S.Run(S.RIOTBASE, S.APPS[app], c, tmp)
                     status, out, err = run.capture(make(run, "-n"))
-                    lines = [l for l in run.norm(out + err).split("\n") if l]
+                    lines = [ln for ln in run.norm(out + err).split("\n") if ln]
                 with self.subTest(app=app, case=name):
                     self.assertEqual(status, g_status)
                     if c["error"]:   # Makefile.include has one comment line more
-                        lines = [l.split(": ", 1)[1] for l in lines]
-                        g_lines = [l.split(": ", 1)[1] for l in g_lines]
+                        lines = [ln.split(": ", 1)[1] for ln in lines]
+                        g_lines = [ln.split(": ", 1)[1] for ln in g_lines]
                     self.assertEqual(lines, g_lines)
                 continue
             TP.check_case(self, app, name, c, make)

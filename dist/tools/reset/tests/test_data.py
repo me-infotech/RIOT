@@ -82,7 +82,7 @@ class ResetSourceTest(unittest.TestCase):
                 for line in expected:
                     self.assertIn(line, adapter)
                 owner = statements(os.path.join(TOOLS_MK, f"{programmer}.inc.mk"))
-                self.assertFalse([l for l in owner if l.split()[0] in ("RESET", "RESET_FLAGS")])
+                self.assertFalse([ln for ln in owner if ln.split()[0] in ("RESET", "RESET_FLAGS")])
                 self.assertEqual(TM.cmd_generate(True, [data]), 0)
 
     def test_no_other_make_file_assigns_reset_for_the_scope(self):
@@ -93,8 +93,8 @@ class ResetSourceTest(unittest.TestCase):
              os.path.join(ROOT, "boards", "common", "nrf52", "Makefile.include")]
         for path in files:
             with self.subTest(path=os.path.relpath(path, ROOT)):
-                found = [l for l in statements(path)
-                         if l.split()[0] in ("RESET", "RESET_FLAGS", "PROGRAMMER_RESET")]
+                found = [ln for ln in statements(path)
+                         if ln.split()[0] in ("RESET", "RESET_FLAGS", "PROGRAMMER_RESET")]
                 self.assertEqual(found, [])
 
 
@@ -150,7 +150,7 @@ class BaseTextTest(unittest.TestCase):
                              capture_output=True, text=True, check=False)
         if res.returncode != 0:
             self.skipTest("base commit not in the repository")
-        base = "\n".join(l for l in res.stdout.split("\n") if not l.startswith("include "))
+        base = "\n".join(ln for ln in res.stdout.split("\n") if not ln.startswith("include "))
         with open(ADAPTER, encoding="utf-8") as file:
             generated = file.read()
         for wrapper in ("0", "1"):

@@ -101,7 +101,7 @@ class ChainTest(unittest.TestCase):
                              t.run_.value("TESTS=@REC@ @REC@")])
                 with self.subTest(recipe=recipe):
                     self.assertEqual(res.returncode, 0, res.stderr[-2000:])
-                    calls = [l for l in t.recorded() if l.startswith("script ")]
+                    calls = [ln for ln in t.recorded() if ln.startswith("script ")]
                     self.assertEqual(len(calls), 2 if recipe == "test" else 0)
                     self.assertEqual(TN.make_events(t.events()), ([], []))
                     self.assertEqual(t.lines(t.make_log), [])

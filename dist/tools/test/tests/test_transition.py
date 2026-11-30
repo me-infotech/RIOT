@@ -70,8 +70,8 @@ class JustTest(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             with open(run.log, encoding="utf-8") as file:
                 lines = file.read().split("\n")
-        self.assertEqual(len([l for l in lines if l.startswith("script ")]), 2)
-        flags = [l for l in lines if l.startswith("  MAKEFLAGS=")][0]
+        self.assertEqual(len([ln for ln in lines if ln.startswith("script ")]), 2)
+        flags = [ln for ln in lines if ln.startswith("  MAKEFLAGS=")][0]
         self.assertIn(" -- X=a\\ b TESTS=", flags)
 
 

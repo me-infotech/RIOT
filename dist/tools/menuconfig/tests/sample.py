@@ -272,7 +272,7 @@ class Run:
                 with open(path, "rb") as file:
                     content = self.norm(file.read().decode("utf-8", "replace"))
                 files[os.path.relpath(path, self.generated)] = (os.stat(path).st_mtime_ns,
-                                                                 content)
+                                                                content)
         return files
 
     def file_lines(self) -> list:

@@ -138,7 +138,8 @@ class PtyTest(unittest.TestCase):
             master, slave = pty.openpty()
             try:
                 env = dict(s.env, G2B_TTYFILE=s.path("tty"))
-                proc = subprocess.Popen(s.argv(tool), stdin=slave, stdout=slave, stderr=slave,   # pylint: disable=consider-using-with
+                # pylint: disable-next=consider-using-with
+                proc = subprocess.Popen(s.argv(tool), stdin=slave, stdout=slave, stderr=slave,
                                         env=env, cwd=sample.RIOTBASE)
                 os.close(slave)
                 end = time.monotonic() + 60
@@ -163,7 +164,8 @@ class SignalTest(unittest.TestCase):
     def run_and_signal(self, tool: str, group: bool, sig: int) -> tuple:
         s = Scenario()
         try:
-            proc = subprocess.Popen(s.argv(tool), env=s.env, cwd=sample.RIOTBASE,   # pylint: disable=consider-using-with
+            # pylint: disable-next=consider-using-with
+            proc = subprocess.Popen(s.argv(tool), env=s.env, cwd=sample.RIOTBASE,
                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                     stderr=subprocess.DEVNULL, start_new_session=True)
             pid = s.terminal_pid()

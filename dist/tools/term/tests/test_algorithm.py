@@ -34,7 +34,6 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 # pylint: disable=wrong-import-position
 import term  # noqa: E402
-import termdata as T  # noqa: E402
 import sample  # noqa: E402
 
 HELLO = os.path.join(sample.RIOTBASE, sample.APPS["hello-world"])

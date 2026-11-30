@@ -55,13 +55,13 @@ def check_case(test, app: str, name: str, c: dict, argv_of, environment=None):
             with test.subTest(app=app, case=name, what="error"):
                 test.assertEqual((status, g_status), (2, 2), err)
                 for text in c["error"]:
-                    test.assertTrue(any(text in l for l in g_lines))
+                    test.assertTrue(any(text in ln for ln in g_lines))
                     test.assertIn(text, err)
                 test.assertNotIn("make: ***", err)
             return None
         with test.subTest(app=app, case=name, what="-n"):            # P1
             test.assertEqual(status, g_status, err)
-            test.assertEqual([l for l in run.norm(out).split("\n") if l], g_lines)
+            test.assertEqual([ln for ln in run.norm(out).split("\n") if ln], g_lines)
         g_status, g_lines = golden(app, name, "reset environment")
         if environment is not None and g_lines:                        # P2
             with test.subTest(app=app, case=name, what="environment"):
@@ -71,7 +71,7 @@ def check_case(test, app: str, name: str, c: dict, argv_of, environment=None):
         with test.subTest(app=app, case=name, what="run"):              # P3
             test.assertEqual(status, g_status)
             test.assertEqual(lines + stubs, g_lines)
-            test.assertFalse(any("make: ***" in l or "make[" in l for l in lines))
+            test.assertFalse(any("make: ***" in ln or "make[" in ln for ln in lines))
     return None
 
 
@@ -123,8 +123,8 @@ class GoldenFilesTest(unittest.TestCase):
                 status, lines = golden(app, name, "run")
                 with self.subTest(app=app, case=name):
                     if status == 0:
-                        self.assertTrue(any(l.split(" ", 1)[0] in S.STUB_TOOLS
-                                            for l in lines))
+                        self.assertTrue(any(ln.split(" ", 1)[0] in S.STUB_TOOLS
+                                            for ln in lines))
 
 
 if __name__ == "__main__":

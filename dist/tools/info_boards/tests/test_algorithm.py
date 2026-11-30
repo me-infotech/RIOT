@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 
 # pylint: disable=wrong-import-position
-import info_boards as I  # noqa: E402
+import info_boards as ib  # noqa: E402
 import pipeline  # noqa: E402
 import sample  # noqa: E402
 from evaluate import Evaluator, OutOfScope  # noqa: E402
@@ -66,12 +66,12 @@ class AllBoardsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tree(tmp, ["a/zeta/", "a/alpha/", "a/common/", "a/.hidden/", "a/file",
                        "b/alpha/", "b/beta/"])
-            self.assertEqual(I.all_boards([os.path.join(tmp, "a"), os.path.join(tmp, "b"),
+            self.assertEqual(ib.all_boards([os.path.join(tmp, "a"), os.path.join(tmp, "b"),
                                            os.path.join(tmp, "missing")]),
                              ["alpha", "beta", "zeta"])
 
     def test_repository(self):
-        boards = I.all_boards([BOARDS_DIR])
+        boards = ib.all_boards([BOARDS_DIR])
         self.assertIn("nrf52840dk", boards)
         self.assertNotIn("common", boards)
         self.assertGreater(len(boards), 250)
@@ -84,7 +84,7 @@ class BoardDataTest(unittest.TestCase):
                "dk": "nrf52840dk"}
 
     def check(self, board, dirs=(BOARDS_DIR,)):
-        I.check_board(list(dirs), board, self.ALIASES)
+        ib.check_board(list(dirs), board, self.ALIASES)
 
     def test_in_the_data(self):
         self.check("nrf52840dk")
@@ -111,8 +111,8 @@ class BoardDataTest(unittest.TestCase):
 
     def test_only_nrf52840dk_has_data(self):
         """I2: the boards of the repository with build data."""
-        self.assertEqual([b for b in I.all_boards([BOARDS_DIR])
-                          if os.path.isfile(os.path.join(BOARDS_DIR, b, I.BOARD_DATA))],
+        self.assertEqual([b for b in ib.all_boards([BOARDS_DIR])
+                          if os.path.isfile(os.path.join(BOARDS_DIR, b, ib.BOARD_DATA))],
                          ["nrf52840dk"])
 
 
@@ -120,8 +120,8 @@ class TopTest(unittest.TestCase):
     """A3, A4, A5."""
 
     def top(self, environ=None, **variables):
-        return I.evaluate_top(HELLO, {"BOARD": "nrf52840dk", **variables},
-                              {"PATH": "/usr/bin:/bin", **(environ or {})})
+        return ib.evaluate_top(HELLO, {"BOARD": "nrf52840dk", **variables},
+                               {"PATH": "/usr/bin:/bin", **(environ or {})})
 
     def test_checks(self):
         for environ, variables, text in (
@@ -136,8 +136,8 @@ class TopTest(unittest.TestCase):
 
     def test_default_board_of_the_application_is_an_alias(self):
         """D1: BOARD ?= native is native64, with Make's message."""
-        top = I.evaluate_top(HELLO, {}, {"BOARDS": "nrf52840dk native64",
-                                         "BOARDS_UNSUPPORTED": "native"})
+        top = ib.evaluate_top(HELLO, {}, {"BOARDS": "nrf52840dk native64",
+                                          "BOARDS_UNSUPPORTED": "native"})
         self.assertEqual(top["candidates"], ["nrf52840dk"])
         self.assertEqual(top["messages"], [["raw", 'using BOARD="native64" as "native" on a '
                                                    f"{8 * struct.calcsize('l')}-bit system\n"]])
@@ -275,8 +275,8 @@ class SortTest(unittest.TestCase):
 
     @unittest.skipIf(SORT is None, "sort is not installed")
     def test_c(self):
-        self.assertEqual(I.sort_lines(self.LINES, "C"), self.gnu_sort(self.LINES, "C"))
-        self.assertEqual(I.sort_lines(self.LINES, "C"), sorted(self.LINES))
+        self.assertEqual(ib.sort_lines(self.LINES, "C"), self.gnu_sort(self.LINES, "C"))
+        self.assertEqual(ib.sort_lines(self.LINES, "C"), sorted(self.LINES))
 
     @unittest.skipIf(SORT is None, "sort is not installed")
     def test_utf8(self):
@@ -291,7 +291,7 @@ class SortTest(unittest.TestCase):
                 continue
             tested += 1
             with self.subTest(locale=name):
-                self.assertEqual(I.sort_lines(self.LINES, name),
+                self.assertEqual(ib.sort_lines(self.LINES, name),
                                  self.gnu_sort(self.LINES, name))
         if not tested:
             self.skipTest("no UTF-8 locale installed")
@@ -300,7 +300,7 @@ class SortTest(unittest.TestCase):
         """The probe: in en_US.UTF-8 `sort` ignores case and punctuation
         first, so the order is not the byte order."""
         try:
-            order = I.sort_lines(["b ", "A ", "a "], "en_US.UTF-8")
+            order = ib.sort_lines(["b ", "A ", "a "], "en_US.UTF-8")
         except Exception:  # pylint: disable=broad-except
             self.skipTest("en_US.UTF-8")
         if order == sorted(["b ", "A ", "a "]):
@@ -308,7 +308,7 @@ class SortTest(unittest.TestCase):
         self.assertEqual(order, ["a ", "A ", "b "])
 
     def test_unknown_locale_is_c(self):
-        self.assertEqual(I.sort_lines(self.LINES, "xx_YY.nothing"), sorted(self.LINES))
+        self.assertEqual(ib.sort_lines(self.LINES, "xx_YY.nothing"), sorted(self.LINES))
 
     def test_collation_variable(self):
         for environ, name in (({}, "C"), ({"LANG": "l"}, "l"),
@@ -316,24 +316,24 @@ class SortTest(unittest.TestCase):
                               ({"LANG": "l", "LC_COLLATE": "c", "LC_ALL": "a"}, "a"),
                               ({"LC_ALL": "", "LANG": "l"}, "l")):
             with self.subTest(environ=environ):
-                self.assertEqual(I.collation(environ), name)
+                self.assertEqual(ib.collation(environ), name)
 
 
 class OutputTest(unittest.TestCase):
     """A7."""
 
     def test_xargs_echo(self):
-        self.assertEqual(I.output([], {}), "")
-        self.assertEqual(I.output(["b ", "a  c ", "   "], {}), "a c b")
+        self.assertEqual(ib.output([], {}), "")
+        self.assertEqual(ib.output(["b ", "a  c ", "   "], {}), "a c b")
 
 
-class FileTest(unittest.TestCase):
+class FileOpsTest(unittest.TestCase):
     """A8."""
 
     def test_reset_and_append(self):
         with tempfile.TemporaryDirectory() as tmp:
             for setup in ("none", "file", "directory", "link"):
-                path = os.path.join(tmp, setup, "bin", I.MARKER)
+                path = os.path.join(tmp, setup, "bin", ib.MARKER)
                 os.makedirs(os.path.dirname(path))
                 target = os.path.join(tmp, setup, "target")
                 os.makedirs(target)
@@ -344,14 +344,14 @@ class FileTest(unittest.TestCase):
                     os.makedirs(os.path.join(path, "sub"))
                 elif setup == "link":
                     os.symlink(target, path)
-                I.reset(path)
-                I.append(path, "nrf52840dk")
+                ib.reset(path)
+                ib.append(path, "nrf52840dk")
                 with self.subTest(setup=setup):
                     with open(path, encoding="utf-8") as file:
                         self.assertEqual(file.read(), "nrf52840dk \n")
                     self.assertTrue(os.path.isdir(target))   # rm -rf removes the link only
-            path = os.path.join(tmp, "new", "deep", I.MARKER)
-            I.reset(path)                                    # mkdir -p
+            path = os.path.join(tmp, "new", "deep", ib.MARKER)
+            ib.reset(path)                                    # mkdir -p
             self.assertEqual(os.path.getsize(path), 0)
 
 
@@ -361,9 +361,9 @@ class NothingWrittenTest(unittest.TestCase):
     def test_out_of_scope_in_the_resolution_of_a_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(OutOfScope, "pkg/lwip"):
-                I.info_boards_supported(HELLO, {"BOARD": "nrf52840dk", "USEPKG": "lwip",
-                                                "BINDIRBASE": tmp},
-                                        {"BOARDS": "nrf52840dk"})
+                ib.info_boards_supported(HELLO, {"BOARD": "nrf52840dk", "USEPKG": "lwip",
+                                                 "BINDIRBASE": tmp},
+                                         {"BOARDS": "nrf52840dk"})
             self.assertEqual(os.listdir(tmp), [])
 
 

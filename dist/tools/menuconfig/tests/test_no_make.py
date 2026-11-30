@@ -65,6 +65,8 @@ sys.addaudithook(hook_dep)
 def dep_reads(events) -> list:
     """The openings of out.config.d for reading."""
     return [e[1] for e in events if e[0] == "open-dep" and not set(e[2]) & set("wax+")]
+
+
 STUB_MENU = "#!/bin/sh\necho \"menu $*\" >> \"$G2A_MENU_LOG\"\n"
 
 

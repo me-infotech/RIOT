@@ -60,7 +60,7 @@ class ParityTest(unittest.TestCase):
                         self.assertEqual(lines, t_lines)                        # P2-P4
                     else:                                                       # P4
                         self.assertIn(make_message(g_lines), dry[2])
-                        self.assertIn(make_message([l[5:] for l in t_lines]), "\n".join(lines))
+                        self.assertIn(make_message([ln[5:] for ln in t_lines]), "\n".join(lines))
                         self.assertNotIn("make: ***", dry[2])
             finally:
                 case.cleanup()

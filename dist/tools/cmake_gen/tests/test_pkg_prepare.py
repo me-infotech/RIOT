@@ -36,7 +36,7 @@ GIT_IN_PKG = re.compile(r"git (?:init(?: --quiet)? \S+|-C (\S+) --git-dir=\.git 
 def specs(app_dir: str) -> list:
     plan = P.build_plan(os.path.join(P.RIOTBASE, app_dir), {"BOARD": sample.BOARD,
                                                             "BUILD_DIR": PLACEHOLDER,
-                                  "BINDIR": "/nonexistent-g3-bindir"})
+                                                            "BINDIR": "/nonexistent-g3-bindir"})
     return plan["packages"]
 
 
@@ -215,7 +215,7 @@ class SameTreeAsMakeTest(unittest.TestCase):
                            capture_output=True)
             plan = P.build_plan(os.path.join(P.RIOTBASE, app_dir),
                                 {"BOARD": sample.BOARD, "BUILD_DIR": ours,
-                                          "BINDIR": os.path.join(tmp, "bin")},
+                                 "BINDIR": os.path.join(tmp, "bin")},
                                 lambda spec: K.prepare(spec, P.RIOTBASE, K.Runner(log=[], verbose=False)))
             self.assertEqual(len(plan["packages"]), 3)
             left, right = tree(make_dir), tree(ours)

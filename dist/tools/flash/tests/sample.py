@@ -233,7 +233,7 @@ ENV_APP = "hello-world"
 # the flasher environment of the environment cases: the flasher's names and
 # the case's variables (exported with Make's value, unexported, unknown to Make)
 ENV_RECORDED = sorted(set(ENV_NAMES) | {"DEBUG_ADAPTER_ID", "G3_ENV_PLAIN", "JLINK_FLASH_TARGETS",
-                                         "PROGRAMMER", "RCFLAGS"})
+                                        "PROGRAMMER", "RCFLAGS"})
 
 
 def env_golden_path() -> str:

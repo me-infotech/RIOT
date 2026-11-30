@@ -29,6 +29,7 @@ STAND_IN = "stand_in"
 
 STRING_HELPERS = "include $(RIOTMAKE)/utils/strings.mk"
 
+
 def header(yaml_base: str) -> list:
     return [f"# Generated from {yaml_base} by dist/tools/config_data/config_data.py.",
             f"# Do not edit: change {yaml_base} and run `just generate-config-data`.",

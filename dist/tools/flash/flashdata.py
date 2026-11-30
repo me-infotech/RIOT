@@ -161,7 +161,8 @@ def rules_problems(rules, where="rules") -> list:
                     problems += rules_problems(rule[branch], f"{here}.{branch}")
             for j, branch in enumerate(rule.get("elif") or []):
                 bhere = f"{here}.elif[{j}]"
-                problems += S._keys_problems(branch, bhere, ("if", "then"), ("comment",))  # pylint: disable=protected-access
+                problems += S._keys_problems(  # pylint: disable=protected-access
+                    branch, bhere, ("if", "then"), ("comment",))
                 if isinstance(branch, dict) and "if" in branch and "then" in branch:
                     problems += _condition_problems(branch["if"], f"{bhere}.if")
                     problems += rules_problems(branch["then"], f"{bhere}.then")

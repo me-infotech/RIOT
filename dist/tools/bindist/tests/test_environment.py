@@ -35,8 +35,8 @@ def golden() -> tuple:
 
 def keys(case: str) -> list:
     variables, layout, _ = sample.ENV_CASES[case]
-    whats = [sample.DRY] + ([sample.RUN, sample.TREE, sample.DISTCHECK] if layout else [])
-    return [sample.title(sample.label(case), variables, what) for what in whats]
+    steps = [sample.DRY] + ([sample.RUN, sample.TREE, sample.DISTCHECK] if layout else [])
+    return [sample.title(sample.label(case), variables, what) for what in steps]
 
 
 class GoldenFileTest(unittest.TestCase):

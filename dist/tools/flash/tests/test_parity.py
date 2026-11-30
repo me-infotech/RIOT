@@ -92,7 +92,8 @@ class EnvironmentParityTest(unittest.TestCase):
                 try:
                     _, lines = run.dry_run()
                     argv = harness.argv_of(lines[-1])
-                    flasher = f"flasher {os.path.relpath(argv[0].replace('@RIOTBASE@', sample.RIOTBASE), sample.RIOTBASE)}"
+                    script = argv[0].replace('@RIOTBASE@', sample.RIOTBASE)
+                    flasher = f"flasher {os.path.relpath(script, sample.RIOTBASE)}"
                     self.assertEqual(body[0], flasher + "".join(f" [{a}]" for a in argv[1:]))
                     self.assertEqual(run.environment(), body[1:])
                 finally:

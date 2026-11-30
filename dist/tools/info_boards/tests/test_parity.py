@@ -89,7 +89,7 @@ class OutsideTheDataTest(unittest.TestCase):
                 self.assertEqual(golden[name]["exit"], 0)       # Make answers (R3)
                 self.assertEqual(run.exit, 3, run.stderr)
                 self.assertEqual(run.stdout, [])
-                errors = [l for l in run.stderr if l.startswith("error: ")]
+                errors = [ln for ln in run.stderr if ln.startswith("error: ")]
                 self.assertEqual(len(errors), 1, run.stderr)
                 self.assertIn("make info-boards-supported", errors[0])
                 self.assertEqual(run.file, ["absent"])           # nothing written

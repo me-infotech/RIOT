@@ -104,7 +104,7 @@ dist/tools/migration/run_tests.py --step g2a-01-info-boards-supported
 | I2 data of a board | `test_algorithm.BoardDataTest` | build.yaml, alias, other directory, unknown board, only nrf52840dk |
 | I3 command line / environment | `test_algorithm.TopTest`, `test_parity.ParityTest` (`cmd-*`, `env-*`) | filtered or not, once per board, command line over environment |
 | I4 locale | `test_algorithm.SortTest` | against GNU `sort` in C, en_US.UTF-8, de_DE.UTF-8, C.UTF-8 (skipped if not installed); LC_ALL > LC_COLLATE > LANG |
-| I5 file | `test_algorithm.FileTest`, `test_parity` (`stale-file`, `directory-in-the-way`, `appdir`, `known-then-unknown`) | rm -rf of file/directory/link, mkdir -p, touch, append; lines before an error stay |
+| I5 file | `test_algorithm.FileOpsTest`, `test_parity` (`stale-file`, `directory-in-the-way`, `appdir`, `known-then-unknown`) | rm -rf of file/directory/link, mkdir -p, touch, append; lines before an error stay |
 | I6 features targets | `test_transition.JustTest.test_features_targets_stay_in_make`, `MakeKeepsTheTargetTest` | no recipe; Make rules there |
 | G7 environment | `test_algorithm.TopTest`, `test_parity.OutsideTheDataToolOnlyTest`, `../resolver/tests/test_environment.py` | environment of the sub-makes; MAKEFLAGS/MFLAGS/MAKEFILES exit 3; resolver CLI vs. golden `environment.txt` |
 | G8 exit 2 | `test_parity.ParityTest` (`unknown-board`, `known-then-unknown`), `OutsideTheDataToolOnlyTest.test_wrong_argument_exits_2` | `error: …`, no `make: ***` line |
@@ -136,7 +136,7 @@ the alias decision, M20-M27 after it).
 | M3 | I1 | no data check of the candidates | 11 (`OutsideTheDataTest`, `OutsideTheDataToolOnlyTest`, `TraceTest`) |
 | M4 | I2 | `deps.yaml` counts as board data (native64 in the data) | 11 (`BoardDataTest` x2, `OutsideTheDataTest`, `TraceTest`) |
 | M5 | I4 | sorted by bytes, not by locale | 2 (`SortTest.test_utf8`) |
-| M6 | I5 | an existing file is not removed | 2+1 error (`ParityTest` stale-file, `FileTest`) |
+| M6 | I5 | an existing file is not removed | 2+1 error (`ParityTest` stale-file, `FileOpsTest`) |
 | M7 | I1, I5 | the file is reset before the exit 3 checks | 6 (`OutsideTheDataTest`, `OutsideTheDataToolOnlyTest`, `NothingWrittenTest`) |
 | M8 | I5, G8 | exit 2 before the lines of the earlier boards are written | 2 (`ParityTest` known-then-unknown) |
 | M9 | R2 | the tool runs `make --version` | 8 (`TraceTest`, `StaticTest`, `JustChainTest`) |

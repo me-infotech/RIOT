@@ -97,8 +97,8 @@ class LiveMakeTest(unittest.TestCase):
                     if g_status == 0:
                         self.assertEqual(lines, g_lines)
                     else:   # the line of $(error) names the adapter now
-                        self.assertEqual([l.split("*** ", 1)[1] for l in lines],
-                                         [l.split("*** ", 1)[1] for l in g_lines])
+                        self.assertEqual([ln.split("*** ", 1)[1] for ln in lines],
+                                         [ln.split("*** ", 1)[1] for ln in g_lines])
                 if g_status != 0 or not harness.uses_path_or_image(case, g_lines):
                     continue
                 t_status, t_lines = harness.golden(app, name, "terminal call")

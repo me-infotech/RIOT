@@ -82,8 +82,8 @@ class GoldenFilesTest(unittest.TestCase):
         self.assertTrue(any(line.startswith("# make: GNU Make") for line in head))
         expected = []
         for case, (variables, layout) in sample.CASES.items():
-            whats = [sample.DRY] + ([sample.RUN, sample.TREE, sample.DISTCHECK] if layout else [])
-            expected += [sample.title(case, variables, what) for what in whats]
+            steps = [sample.DRY] + ([sample.RUN, sample.TREE, sample.DISTCHECK] if layout else [])
+            expected += [sample.title(case, variables, what) for what in steps]
         self.assertEqual(list(found), expected)
 
     def test_golden_shows_make_behaviour(self):

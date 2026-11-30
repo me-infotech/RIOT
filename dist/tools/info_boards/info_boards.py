@@ -174,7 +174,7 @@ def sort_lines(lines: list, name: str) -> list:
         except locale.Error:
             locale.setlocale(locale.LC_COLLATE, "C")
         return sorted(lines, key=lambda line: (locale.strxfrm(line),
-                                                line.encode("utf-8", "surrogateescape")))
+                                               line.encode("utf-8", "surrogateescape")))
     finally:
         locale.setlocale(locale.LC_COLLATE, old)
 
