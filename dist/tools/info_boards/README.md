@@ -75,7 +75,7 @@ Decisions (user, 2026-11-22 and 2026-11-28) and where they are
 | I1 exit 3 as soon as a candidate has no data; Make keeps the target | `makefiles/info-global.inc.mk:17`, `:137` | `info_boards.py:103-116` (`check_board`), `:207-208` before any write |
 | I2 only nrf52840dk is in the data; native64 stays a resolver test case | – | `info_boards.py:69` (`BOARD_DATA = "build.yaml"`) |
 | I3 BOARDS from the command line: Make's duplicated entries | `info-global.inc.mk:14-15` (`:=` cannot change a command line variable), `:72-74`, `:158-161` (`echo '$(BOARDS) '`) | `info_boards.py:133-140` (`fixed`), `:220` |
-| I4 sorting by locale like `sort` | `info-global.inc.mk:138` (`sort`) | `info_boards.py:154-174` |
+| I4 sorting by locale like `sort` | `info-global.inc.mk:138` (`sort`) | `info_boards.py:159-160`, `:165`; shared with the link order of the build (step g3-06): `../cmake_gen/locale_sort.py:45` `sort_locale`, `:65` `sort_lines` |
 | I5 the file `$(BINDIRBASE)/.INFO_BOARDS_SUPPORTED` | `info-global.inc.mk:123`, `:129-132`, `:159-161`; `Makefile.include:67-68` | `info_boards.py:184-199`, `:142` (`plan.directories`) |
 | I6 info-boards-features-missing/-blacklisted/-conflicting stay in Make | `info-global.inc.mk:140-147` | no recipe (tested) |
 | I7 the callers are not switched | `.murdock:263`, `compile_like_murdock.py:157`, `compile_and_test_for_board.py:315`, `create_makefile.ci.sh:46`, `app_dirs.inc.mk:32` | unchanged (tested) |
@@ -103,7 +103,7 @@ dist/tools/migration/run_tests.py --step g2a-01-info-boards-supported
 | I1 exit 3 | `test_parity.OutsideTheDataTest`, `OutsideTheDataToolOnlyTest`, `test_algorithm.NothingWrittenTest` | 5 cases where Make answers (also `alias-candidate`, `alias-supported-native64`), 6 causes without Make reference, application without data; nothing written |
 | I2 data of a board | `test_algorithm.BoardDataTest` | build.yaml, alias, other directory, unknown board, only nrf52840dk |
 | I3 command line / environment | `test_algorithm.TopTest`, `test_parity.ParityTest` (`cmd-*`, `env-*`) | filtered or not, once per board, command line over environment |
-| I4 locale | `test_algorithm.SortTest` | against GNU `sort` in C, en_US.UTF-8, de_DE.UTF-8, C.UTF-8 (skipped if not installed); LC_ALL > LC_COLLATE > LANG |
+| I4 locale | `test_algorithm.SortTest` | against GNU `sort` in C, en_US.UTF-8, de_DE.UTF-8, C.UTF-8 (skipped if not installed); LC_ALL > LC_COLLATE > LANG; a locale that is not installed in any category → C (`../cmake_gen/tests/test_link_locale.py` L2) |
 | I5 file | `test_algorithm.FileOpsTest`, `test_parity` (`stale-file`, `directory-in-the-way`, `appdir`, `known-then-unknown`) | rm -rf of file/directory/link, mkdir -p, touch, append; lines before an error stay |
 | I6 features targets | `test_transition.JustTest.test_features_targets_stay_in_make`, `MakeKeepsTheTargetTest` | no recipe; Make rules there |
 | G7 environment | `test_algorithm.TopTest`, `test_parity.OutsideTheDataToolOnlyTest`, `../resolver/tests/test_environment.py` | environment of the sub-makes; MAKEFLAGS/MFLAGS/MAKEFILES exit 3; resolver CLI vs. golden `environment.txt` |

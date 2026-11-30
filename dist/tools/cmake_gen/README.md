@@ -156,7 +156,9 @@ Normalisation: paths → `@RIOTBASE@`, `@BUILD_DIR@`, `@BINDIR@`; RIOT_VERSION
 masked (from `git describe`, names the checkout); commands compared as
 argument vectors (Make's `\` continuations and blanks of empty variables);
 the link's `$(find <module dirs> -name "*.o" | sort)` replaced by the
-objects of Make's compile commands in those directories, sorted.
+objects of Make's compile commands in those directories, sorted in the C
+locale (the goldens are recorded with `LC_ALL=C`; other locales: step g3-06
+below).
 
 | nrf52840dk | hello-world | gnrc_networking | bindist |
 |---|---|---|---|
@@ -227,6 +229,7 @@ dist/tools/migration/run_tests.py --step g3-01-all
 | D1 data files | `test_schema3.DataFilesTest` | all 35 build/package files valid, each next to its Make file |
 | E1-E4 evaluation | `test_evaluation.*` | `files`/`subdirs` (sorted, hidden, except, lazy), patsubst/macro/unique, arith, `at_least`/`nonempty`, providers lazy and once, include → build data, LAST_MAKEFILEDIR, unconverted Make file → OutOfScope |
 | A1-A5 algorithm | `test_algorithm.*` | Makefile.base (auto sources, SUBMODULES, NO_AUTO_SRC, SRC_NOLTO, LTO, static analysis, DIRS), DIRS recursion with exported variables only, MODULE_* defines, real modules, version tuple, link order (C locale), module check, headers |
+| L1-L5 link order by locale (g3-06) | `test_link_locale.*` | see "Link order in the locale of the environment" below |
 | T1-T2 probes | `test_toolchain.*` | stub toolchain on PATH: Make's commands and answers; no toolchain: Make's answers |
 | G1-G2 CMake code | `test_emit.*` | quoting, per-object custom command with DEPFILE and working directory, headers, link, reconfigure on data change, project runs the generator |
 | K1-K3 packages | `test_pkg_prepare.*` | clone commands = Make's (goldens); local repository: fetch, patch, copy, states, up to date, re-patch, re-clone, CI apply, failure, removal only inside BUILD_DIR; K3 (opt-in) same trees as Make |
@@ -384,14 +387,84 @@ Decisions and deviations of step g3-04 (for review; file:line in this branch):
 |---|---|---|
 | D1 | the environment is taken as GNU Make 4.3 without `-e` takes it | `environment.py:46` `import_environment`, called before the command line variables (`plan.py`, `flash.py`, `bindist.py`, `clean.py`, `term.py` `evaluate`) |
 | D2 | not imported: SHELL, MAKEFLAGS, MFLAGS, MAKELEVEL, MAKEFILES, MAKEOVERRIDES, CURDIR, MAKECMDGOALS, MAKE_TERMOUT, MAKE_TERMERR, non-Make names | `environment.py:37-39` |
-| D3 | exported with Make's value; `unexport` wins and removes it from the recipe | `environment.py:54`, `:62`, `:69`; `resolver/evaluate.py:39`, `:154`; `plan.py:173` (sub-makes), `plan.py:210` (Makefile.base:14 `unexport DIRS`) |
+| D3 | exported with Make's value; `unexport` wins and removes it from the recipe | `environment.py:54`, `:62`, `:69`; `resolver/evaluate.py:39`, `:154`; `plan.py:176` (sub-makes), `plan.py:213` (Makefile.base:14 `unexport DIRS`) |
 | D4 | MAKEFLAGS/MFLAGS → exit 3 (build, flash, bindist, clean, distclean, term, debug, test) | `environment.py:96`; callers `cmake_gen.py:131`, `flash.py:378`, `bindist.py:261`, `clean.py:435`, `term.py:276` (term, debug, test), `test.py:208` |
 | D5 | MAKEFILES → exit 3 with a hint (same callers) | `environment.py:86` |
-| D6 | build.mk `flags` section before the dependency resolution (decision A) | `plan.py:125-140`, `buildeval.py:76`; callers in `plan.py`, `flash.py`, `bindist.py`, `clean.py`, `term.py` |
+| D6 | build.mk `flags` section before the dependency resolution (decision A) | `plan.py:128-143`, `buildeval.py:76`; callers in `plan.py`, `flash.py`, `bindist.py`, `clean.py`, `term.py` |
 | D7 | clean data read at Makefile.include:211, before `flags` | `clean.py:131` |
 | D8 | deviation: `$(…)` in a value of the environment is not expanded (only `${…}`) | `environment.py:46`; Limits below |
 | D9 | `BINDIR`/`BINDIRBASE` from the environment as on the command line: the build directory of `just build` stays `<app>/bin/cmake-<board>` (unchanged decision of G3-1) | `cmake_gen.py` `builddir`, `flash.py` `builddir` |
 | D10 | not part of this step: the resolver's own CLI (`info-*`) ignores the environment (group 2A) | `dist/tools/resolver/README.md` Limits |
+
+Link order in the locale of the environment (step g3-06)
+--------------------------------------------------------
+
+Make links `$$(find $(BASELIBS:%.module=$(BINDIR)/%/) -name "*.o" 2>
+/dev/null | sort)` (`Makefile.include:504-506`). `sort` (GNU coreutils)
+collates in the locale of the link recipe's environment: with
+`en_US.UTF-8` punctuation counts only at a later level, so `core_lib/…`
+sorts between `core/…` objects and the firmware differs from the C order
+(measured 2026-11-30 on the nrf52840dk host). Decision of 2026-11-30: the
+build sorts as `sort` does, in the locale of the environment.
+
+| Rule | Where |
+|---|---|
+| the objects in the order of `sort` in the link recipe's environment | `plan.py:400` `link_order`, used at `plan.py:420` |
+| the recipe's environment: the environment with Make's values, without unexported variables, plus exported and command line variables (`make LC_ALL=C …` and `just build … LC_ALL=C` win over the environment) | `plan.py:389` `recipe_environment` |
+| the locale of `sort`: LC_ALL > LC_COLLATE > LANG (set and not empty), else C; C when any category of the C library names a locale that is not installed (`setlocale(LC_ALL, "")` fails and `sort` runs in C; checked with the GNU C library's composite locale name, other C libraries check LC_COLLATE only) | `locale_sort.py:31` `category_locale`, `:45` `sort_locale` |
+| strcoll in that locale (`locale.strxfrm`), equal lines by their bytes; the same code as info-boards-supported (decision I4) | `locale_sort.py:65` `sort_lines`; `info_boards.py:159-160`, `:165` |
+
+When the order is decided: Make sorts when it links; the plan sorts when
+CMake configures (`cmake_gen.py plan` at configure time, in CMake's
+environment). `just build` runs `cmake -G Ninja -S … -B …` on every call
+(`cmake_gen.py:127-129`), which configures again, so the locale of the
+`just build` call applies, as for `make all`. A bare `ninja` or `cmake
+--build` in the build directory keeps the order of the last configure
+(unless a data file changed and Ninja re-runs the configure step in its own
+environment).
+
+Deviation for review: GNU `sort` (coreutils 9.4) does not compare lines
+byte by byte when strcoll finds them equal; it keeps their input order
+(measured with U+0378/U+0379 and `LC_ALL=en_US.UTF-8`), and Make's input
+is the order of `find` (directory order). `sort_lines` orders such lines by
+their bytes (decision I4), which is deterministic. Ties need characters such
+as unassigned code points: no two different strings of up to three
+printable ASCII characters are equal in en_US.UTF-8 or de_DE.UTF-8 (checked
+exhaustively), so object paths of RIOT are not affected.
+
+| Test | What |
+|---|---|
+| L1 `SortTest` | `sort_lines` = GNU `sort` on object paths (core/ vs core_lib/, `-`, `_`, `.`, case, digits) in C, en_US.UTF-8, de_DE.UTF-8 (skipped when `locale -a` does not list it); C = byte order; en_US.UTF-8 differs from C |
+| L2 `SortLocaleTest` | 14 environments against GNU `sort` (precedence, empty LC_ALL, a locale not installed in LC_ALL, LANG or another category → C); `collation` names |
+| L3 `TieTest` | strcoll-equal lines by their bytes (U+0378/U+0379 in en_US.UTF-8) |
+| L4 `AssembleTest` | link objects and command in the environment's locale; a command line variable wins, also alone; no environment → C |
+| L5 `HelloWorldTest` | hello-world on nrf52840dk: the plan's link objects = GNU `sort` (C, en_US.UTF-8) of the 44 objects of Make's compile commands in the `find` directories (golden file); en_US.UTF-8 differs from C (plan only, no compiler) |
+
+The golden link order in the C locale is unchanged (`test_algorithm`
+`test_link_is_sorted_like_find_sort_in_c_locale`, L5 for C).
+
+Firmware (2026-11-30, arm-none-eabi-gcc 13.2.1, packages from a local copy,
+BUILD_DIR and BINDIRBASE temporary): with `LC_ALL=en_US.UTF-8`, `make -C
+examples/basic/hello-world BOARD=nrf52840dk all` and `just build
+examples/basic/hello-world nrf52840dk` give byte-identical `.bin` files
+(SHA-256 `8b3f7f92…60970cac`); `LC_ALL=C just build …` afterwards in the same
+build directory relinks and differs from Make's en_US.UTF-8 `.bin`;
+`LC_ALL=en_US.UTF-8 just build …` again is identical.
+
+Mutation probe of step g3-06 (2026-11-30; each file copied before the
+change, restored from the copy, SHA-256 compared: all identical; suites
+cmake_gen `test_link_locale`, `test_algorithm`, `test_environment` and
+info_boards; GIT_ALLOW_PROTOCOL=file):
+
+| | File | Deliberate defect | Failing tests |
+|---|---|---|---|
+| M1 | plan.py | link objects sorted in the C locale again | cmake_gen failures=3 |
+| M2 | locale_sort.py | equal lines by reversed bytes | cmake_gen failures=1 |
+| M3 | locale_sort.py | only LC_COLLATE checked (other categories ignored) | cmake_gen failures=2 |
+| M4 | plan.py | recipe environment without the command line variables | cmake_gen failures=1, errors=1 |
+| M5 | locale_sort.py | sorted by bytes, not by locale | cmake_gen failures=13; info_boards failures=2 |
+
+5/5 defects detected.
 
 Limits
 ------
@@ -407,8 +480,6 @@ Limits
   goldens were recorded without it.
 * Make's `..compiler-check` and `..build-message` are not reproduced (a
   missing compiler fails at the first compile).
-* The link order equals `find | sort` in the C locale (as the goldens);
-  Make in another locale may order differently.
 * **Environment, deviation (decision of 2026-11-28, point 2):** a value
   from the environment is expanded with the data's `${NAME}` syntax only
   (`dist/tools/cmake_gen/environment.py:46` `import_environment`); GNU Make

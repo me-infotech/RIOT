@@ -31,6 +31,8 @@ well:
   packages                         Makefile.include:742-748 (pkg-prepare,
                                    pkg-build), cpu/nrf5x_common/Makefile.include:15
   link, binfile, print-size        Makefile.include:641-700
+  link_order                       Makefile.include:504-506 (`find | sort` in
+                                   the locale of the link recipe)
   riotbuild.h, preprocessor header Makefile.include:1026-1034,
                                    sys/preprocessor/Makefile.include:15-17
   module check                     Makefile.include:679-681, modules.inc.mk:20-22
@@ -43,6 +45,7 @@ import shlex
 
 import buildeval
 import environment as E
+import locale_sort
 import toolchain
 from buildeval import (OutOfScope, ResolveError, BuildEvaluator, BuildVariables,  # noqa: F401
                        rel, RIOTBASE)
@@ -333,7 +336,7 @@ def build_plan(app_dir: str, variables: dict, prepare=None, environ: dict = None
         if build:
             walk_module(build["env"], cmdline, build["dir"], build["data"], {}, modules, read,
                         v.words("BUILD_EXPORTED"))
-    return assemble(v, modules, [s for s, _ in packages], read)
+    return assemble(v, modules, [s for s, _ in packages], read, environ)
 
 
 def check_scope(app_dir: str, variables: dict, environ: dict = None) -> None:
@@ -383,7 +386,26 @@ def check_files(v) -> None:
             raise OutOfScope(f"build file {path} is outside the build of step G3-1")
 
 
-def assemble(v, modules: list, packages: list, read: list) -> Plan:
+def recipe_environment(v, environ: dict) -> dict:
+    """The environment of a recipe of the top-level make (e.g. the link):
+    the environment with Make's values of its variables, without the
+    unexported ones, the exported variables and the command line variables
+    (GNU Make exports them to recipes)."""
+    names = v.words("BUILD_EXPORTED")
+    return E.child_environment(environ or {}, {**passed_on(v, E.exported(v, environ), names),
+                                               **command_line(v)},
+                               E.withheld(v, environ))
+
+
+def link_order(objects: list, v, environ: dict) -> list:
+    """Makefile.include:504-506: `$(find <module dirs> -name "*.o" | sort)`,
+    run by the link recipe: `sort` collates in the locale of the recipe's
+    environment (locale_sort.sort_locale, decision of 2026-11-30)."""
+    return locale_sort.sort_lines(objects,
+                                  locale_sort.sort_locale(recipe_environment(v, environ)))
+
+
+def assemble(v, modules: list, packages: list, read: list, environ: dict = None) -> Plan:
     get = lambda name: v.get(name).strip()  # noqa: E731
     bindir = get("BINDIR")
     names = [m["name"] for m in modules]
@@ -395,8 +417,8 @@ def assemble(v, modules: list, packages: list, read: list) -> Plan:
     if unknown:   # Makefile.include:679-681 (..module-check)
         raise ResolveError(f"Error - using unknown modules: {' '.join(unknown)}")
     check_files(v)
-    linked = sorted(o["object"] for m in modules if m["name"] in baselibs
-                    for o in m["objects"])
+    linked = link_order([o["object"] for m in modules if m["name"] in baselibs
+                         for o in m["objects"]], v, environ)
     link_tool = get("LINKXX") if get("CPPMIX") else get("LINK")
     elf, binfile = get("ELFFILE"), get("BINFILE")
     linkcmd = " ".join(w for w in [link_tool, " ".join(linked), "-lm", v.get("LINKFLAGS"),

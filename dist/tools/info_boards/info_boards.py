@@ -47,7 +47,6 @@ everything outside the data (R3).
 from __future__ import annotations
 
 import argparse
-import locale
 import os
 import shutil
 import sys
@@ -60,6 +59,7 @@ for _sub in ("resolver", "cmake_gen"):
 
 # pylint: disable=wrong-import-position
 import environment as E  # noqa: E402  (dist/tools/cmake_gen)
+import locale_sort  # noqa: E402  (dist/tools/cmake_gen)
 import pipeline  # noqa: E402
 import plan as P  # noqa: E402
 import resolver  # noqa: E402
@@ -71,8 +71,6 @@ MARKER = ".INFO_BOARDS_SUPPORTED"
 HOW = "run `make info-boards-supported`"
 # the data of a board: the build data of step G3-1 (decision I2)
 BOARD_DATA = "build.yaml"
-# the locale `sort` collates with
-LOCALE_VARIABLES = ("LC_ALL", "LC_COLLATE", "LANG")
 
 
 # --- makefiles/boards.inc.mk ---------------------------------------------------------
@@ -156,32 +154,15 @@ def evaluate_top(app_dir: str, variables: dict, environ: dict) -> dict:
 
 
 # --- sort | xargs echo ---------------------------------------------------------------------
-def collation(environ: dict) -> str:
-    """The locale `sort` collates with (POSIX: LC_ALL, LC_COLLATE, LANG)."""
-    for name in LOCALE_VARIABLES:
-        if (environ or {}).get(name):
-            return environ[name]
-    return "C"
-
-
-def sort_lines(lines: list, name: str) -> list:
-    """`sort` of GNU coreutils: strcoll in the locale `name` (C if it is
-    not available), equal lines by their bytes (decision I4)."""
-    old = locale.setlocale(locale.LC_COLLATE)
-    try:
-        try:
-            locale.setlocale(locale.LC_COLLATE, name)
-        except locale.Error:
-            locale.setlocale(locale.LC_COLLATE, "C")
-        return sorted(lines, key=lambda line: (locale.strxfrm(line),
-                                               line.encode("utf-8", "surrogateescape")))
-    finally:
-        locale.setlocale(locale.LC_COLLATE, old)
+# the sort of `sort` (GNU coreutils), shared with the link order of the build
+# (dist/tools/cmake_gen/locale_sort.py)
+collation = locale_sort.collation
+sort_lines = locale_sort.sort_lines
 
 
 def output(lines: list, environ: dict) -> str:
     """`sort | xargs echo`: the words of the sorted lines on one line."""
-    return " ".join(word for line in sort_lines(lines, collation(environ))
+    return " ".join(word for line in sort_lines(lines, locale_sort.sort_locale(environ))
                     for word in line.split())
 
 
