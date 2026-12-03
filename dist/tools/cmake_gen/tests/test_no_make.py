@@ -18,7 +18,6 @@ N5 the Python processes CMake and Ninja start (the generator at configure
 import ast
 import json
 import os
-import re
 import shutil
 import stat
 import subprocess
@@ -33,8 +32,8 @@ sys.path.insert(0, HERE)
 import sample  # noqa: E402
 
 CMAKE, NINJA = shutil.which("cmake"), shutil.which("ninja")
-MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=@])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
-                       re.M)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+from nomake import MAKE_CALL  # noqa: E402,F401  pylint: disable=wrong-import-position
 
 TRACER = textwrap.dedent("""
     import os, sys, json

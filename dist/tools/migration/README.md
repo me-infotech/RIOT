@@ -8,6 +8,7 @@ directory keeps them organised:
 |---|---|
 | `steps.yaml` | Register: step → group → migrated targets → test directories → CI requirements |
 | `run_tests.py` | Runs the tests of all steps, or of one step, group or target |
+| `nomake.py` | The make call detector of the tests (`MAKE_CALL`, `make_calls()`; Make's own message texts that name a make command are left out); tests in `tests/test_nomake.py` |
 | `tests/test_steps.py` | Checks the register and the CI organisation |
 | `../../../.github/workflows/migration-tests.yml` | CI: one job per step, generated from `steps.yaml` |
 

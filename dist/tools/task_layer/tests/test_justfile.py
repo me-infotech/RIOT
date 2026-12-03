@@ -25,6 +25,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -40,7 +41,9 @@ MIGRATED = {
                          "--output-makefile makefiles/features_existing.inc.mk",
 }
 
-MAKE_CALL = re.compile(r"(^|[\s;&|@(`])(\$\(MAKE\)|\$\{MAKE\}|g?make)(\s|$)")
+# the shared detector (it also finds quoted calls such as "make" -C x)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+from nomake import MAKE_CALL, make_calls  # noqa: E402,F401  pylint: disable=wrong-import-position
 
 
 def run(args, **kwargs):
@@ -61,7 +64,7 @@ def recipe_lines(recipe):
 
 def recipes_calling_make(parsed):
     return sorted(name for name, recipe in parsed["recipes"].items()
-                  if any(MAKE_CALL.search(line) for line in recipe_lines(recipe)))
+                  if any(make_calls(line) for line in recipe_lines(recipe)))
 
 
 def write_executable(path, text):

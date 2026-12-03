@@ -19,7 +19,6 @@ N4 the just recipe has no make call (detector with positive and negative
 import ast
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -35,8 +34,8 @@ import harness  # noqa: E402
 import sample  # noqa: E402
 
 JUST = shutil.which("just")
-MAKE_CALL = re.compile(r"(?:^|[\s;&|(\"'=@])(?:\$\(MAKE\)|\$\{MAKE\}|g?make)(?=\s|$|[\"';)])",
-                       re.M)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+from nomake import MAKE_CALL  # noqa: E402,F401  pylint: disable=wrong-import-position
 TRACER = textwrap.dedent("""
     import os, sys, json
     LOG = os.environ["G3_TRACE_LOG"]
