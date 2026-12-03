@@ -38,7 +38,9 @@ import sample  # noqa: E402
 
 HELLO = os.path.join(sample.RIOTBASE, sample.APPS["hello-world"])
 SERIAL = os.path.join(sample.RIOTBASE, "makefiles", "tools", "serial.term.yaml")
-BASE_ENV = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": "/nonexistent",
+# the system without the board tools of the host (miniterm, picocom)
+SYSTEM = sample.hostenv.system_path()
+BASE_ENV = {"PATH": SYSTEM, "HOME": "/nonexistent",
             "USER": sample.USER, "LC_ALL": "C"}
 
 
@@ -84,7 +86,7 @@ class CommandNameTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             sample.write_executable(os.path.join(tmp, "miniterm"), "#!/bin/sh\n")
             ev = term.TermEvaluator(term.TermVariables(), sample.RIOTBASE)
-            with mock.patch.dict(os.environ, {"PATH": tmp + os.pathsep + "/usr/bin:/bin"}):
+            with mock.patch.dict(os.environ, {"PATH": tmp + os.pathsep + SYSTEM}):
                 self.assertTrue(ev.condition({"command": {"name": "miniterm"}}))
                 self.assertFalse(ev.condition({"command": {"name": "miniterm.py"}}))
                 self.assertTrue(ev.condition({"not": {"command": {"name": "miniterm.py"}}}))
@@ -112,7 +114,7 @@ class ProbeTest(unittest.TestCase):
             sample.write_executable(os.path.join(tmp, "probe", "xgdb"), "#!/bin/sh\nexit 0\n")
             v = term.TermVariables()
             v.set("GDBPREFIX", "x")
-            with mock.patch.dict(os.environ, {"PATH": os.path.join(tmp, "probe") + ":/usr/bin:/bin"}):
+            with mock.patch.dict(os.environ, {"PATH": os.path.join(tmp, "probe") + os.pathsep + SYSTEM}):
                 self.assertEqual(term.probe_date_time(v), sample.DATE)
                 self.assertEqual(term.probe_gdb_status(v), "0")
                 v.set("GDBPREFIX", "nonexistent-prefix-")
@@ -121,7 +123,7 @@ class ProbeTest(unittest.TestCase):
     def test_date_format(self):
         with tempfile.TemporaryDirectory() as tmp:
             sample.write_executable(os.path.join(tmp, "date"), '#!/bin/sh\necho "$@"\n')
-            with mock.patch.dict(os.environ, {"PATH": tmp + ":/usr/bin:/bin"}):
+            with mock.patch.dict(os.environ, {"PATH": tmp + os.pathsep + SYSTEM}):
                 self.assertEqual(term.probe_date_time(None), "+%Y-%m-%d_%H.%M.%S")
 
     def test_usbmodem_sorted(self):
@@ -252,10 +254,7 @@ class ScopeTest(unittest.TestCase):
     def test_configuration_error_is_2(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = cli("term", "-n", "-C", HELLO, f"BOARD={sample.BOARD}", "RIOT_TERMINAL=miniterm",
-                      env=dict(BASE_ENV, PATH=tmp + ":/usr/bin:/bin"))
-        if any(os.path.exists(os.path.join(d, n)) for d in ("/usr/bin", "/bin")
-               for n in ("pyserial-miniterm.py", "pyserial-miniterm", "miniterm.py", "miniterm")):
-            self.skipTest("a miniterm is installed")
+                      env=dict(BASE_ENV, PATH=tmp + os.pathsep + SYSTEM))
         self.assertEqual(res.returncode, 2)
         self.assertIn("The pyserial miniterm was not found! Check if pyserial is installed.",
                       res.stderr)
@@ -346,10 +345,7 @@ class SerialDataTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp, self.subTest(found=names[i:]):
                 for other in names[i:]:
                     sample.write_executable(os.path.join(tmp, other), "#!/bin/sh\n")
-                with mock.patch.dict(os.environ, {"PATH": tmp + ":/usr/bin:/bin"}):
-                    if any(os.path.exists(os.path.join(d, n)) for d in ("/usr/bin", "/bin")
-                           for n in names[:i]):
-                        self.skipTest("a miniterm is installed")
+                with mock.patch.dict(os.environ, {"PATH": tmp + os.pathsep + SYSTEM}):
                     ev = run_serial(RIOT_TERMINAL="miniterm", PORT="/dev/p", BAUD="9")
                 self.assertEqual(ev.v.get("TERMPROG"), name)
                 self.assertEqual(ev.v.get("TERMFLAGS"), '--eol LF "/dev/p" "9" ')

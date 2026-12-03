@@ -20,16 +20,20 @@ Nothing is built and no repository file is changed. Run:
 python3 -m unittest discover -s dist/tools/usb-serial/tests -v
 """
 import importlib.util
+import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(RIOTBASE, "dist", "tools", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 JUSTFILE = os.path.join(RIOTBASE, "justfile")
 APP = os.path.join(RIOTBASE, "examples", "basic", "hello-world")
 TTYS = os.path.join(RIOTBASE, "dist", "tools", "usb-serial", "ttys.py")
@@ -50,7 +54,57 @@ TTY_SELECT_CMD_NRF52840DK = TTYS + " --most-recent --format path serial --model 
 OLD_CALL = r"(^|[^A-Za-z0-9_./-])make +list-ttys\b"
 
 
+# Make, just and ttys.py run with the system PATH without board tools and
+# without the host's serial devices (FakeDevices), so the result does not
+# depend on what is installed or connected.
+ENV = {"PATH": hostenv.system_path(), "HOME": os.environ.get("HOME", "/"), "LC_ALL": "C"}
+
+# pyudev in place of the real one (PYTHONPATH): the devices of the JSON
+# file G1_TTYS_DEVICES, each a dict of udev properties
+FAKE_PYUDEV = """\
+import json
+import os
+
+
+class Context:
+    def list_devices(self, **match):
+        with open(os.environ["G1_TTYS_DEVICES"], encoding="utf-8") as file:
+            devices = json.load(file)
+        return [d for d in devices if all(d.get(k) == v for k, v in match.items())]
+"""
+
+
+class FakeDevices:
+    """A fake pyudev with the given USB TTYs; DEVNAME is a file of the
+    temporary directory (ttys.py reads its ctime)."""
+
+    def __init__(self, count: int):
+        self.tmp = tempfile.TemporaryDirectory(prefix="g1-ttys-")  # pylint: disable=consider-using-with
+        root = self.tmp.name
+        os.makedirs(os.path.join(root, "pyudev"))
+        with open(os.path.join(root, "pyudev", "__init__.py"), "w", encoding="utf-8") as file:
+            file.write(FAKE_PYUDEV)
+        self.paths, devices = [], []
+        for i in range(count):
+            path = os.path.join(root, f"ttyACM{i}")
+            with open(path, "w", encoding="utf-8"):
+                pass
+            self.paths.append(path)
+            devices.append({"subsystem": "tty", "ID_BUS": "usb", "DEVNAME": path,
+                            "ID_SERIAL_SHORT": f"00068365432{i}", "ID_USB_DRIVER": "cdc_acm",
+                            "ID_MODEL_ENC": "J-Link", "ID_VENDOR_ENC": "SEGGER",
+                            "ID_USB_INTERFACE_NUM": f"0{i}"})
+        self.list = os.path.join(root, "devices.json")
+        with open(self.list, "w", encoding="utf-8") as file:
+            json.dump(devices, file)
+        self.env = dict(ENV, PYTHONPATH=root, G1_TTYS_DEVICES=self.list)
+
+    def cleanup(self):
+        self.tmp.cleanup()
+
+
 def run(args, **kwargs):
+    kwargs.setdefault("env", ENV)
     return subprocess.run(args, capture_output=True, text=True, check=False, **kwargs)
 
 
@@ -163,14 +217,25 @@ class CallingDirectoryAndArgumentsTest(unittest.TestCase):
 
 @unittest.skipIf(JUST is None, "just is not installed")
 class OutputParityTest(unittest.TestCase):
-    """R1: same stdout, stderr and exit code as ttys.py (no device needed)."""
+    """R1: same stdout, stderr and exit code as ttys.py, with two fake devices
+    and with none (FakeDevices; the host's devices are not used)."""
 
     def test_same_output_as_ttys_py_from_an_application(self):
-        script = run([TTYS], cwd=APP)
-        recipe = run([JUST, TARGET], cwd=APP)
-        self.assertEqual(recipe.returncode, script.returncode)
-        self.assertEqual(recipe.stdout, script.stdout)
-        self.assertEqual(recipe.stderr, script.stderr)
+        for count, status in ((2, 0), (0, 1)):
+            devices = FakeDevices(count)
+            self.addCleanup(devices.cleanup)
+            with self.subTest(devices=count):
+                script = run([TTYS], cwd=APP, env=devices.env)
+                recipe = run([JUST, TARGET], cwd=APP, env=devices.env)
+                self.assertEqual(script.returncode, status, script.stderr)
+                for path in devices.paths:
+                    self.assertIn(path, script.stdout, "the fake devices are listed")
+                self.assertEqual(recipe.returncode, script.returncode)
+                self.assertEqual(recipe.stdout, script.stdout)
+                # on failure just adds its own line, as Make added `make: *** ... Error 1`
+                failed = (rf"error: recipe `{TARGET}` failed on line [0-9]+ with exit code "
+                          f"{status}\n" if status else "")
+                self.assertRegex(recipe.stderr, "^" + re.escape(script.stderr) + failed + "$")
 
 
 @unittest.skipIf(MAKE is None, "make is not installed")
@@ -308,12 +373,16 @@ class ReachabilityTest(unittest.TestCase):
     DIRECTORIES = (".", "examples/basic/hello-world", "boards", "sys")
 
     def test_same_output_from_every_directory(self):
+        devices = FakeDevices(2)
+        self.addCleanup(devices.cleanup)
         outputs = set()
         for directory in self.DIRECTORIES:
             with self.subTest(directory=directory):
-                result = run([JUST, "list-ttys"], cwd=os.path.join(RIOTBASE, directory))
+                result = run([JUST, "list-ttys"], cwd=os.path.join(RIOTBASE, directory),
+                             env=devices.env)
                 outputs.add((result.returncode, result.stdout))
         self.assertEqual(len(outputs), 1, outputs)
+        self.assertEqual(outputs.pop()[0], 0, "the fake devices are listed")
 
 
 if __name__ == "__main__":

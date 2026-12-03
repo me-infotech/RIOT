@@ -42,6 +42,8 @@ sys.path.insert(0, TOOL)
 
 # pylint: disable=wrong-import-position
 import sample as TS  # noqa: E402  (term's sample: stubs, golden format)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 
 RIOTBASE = TS.RIOTBASE
 GOLDEN = os.path.join(HERE, "golden")
@@ -235,11 +237,12 @@ def make_stubs(root: str, tools) -> dict:
 
 
 def system_without_setsid(root: str) -> str:
-    """A directory with the programs of /usr/bin and /bin except setsid (the
-    PATH of the macOS cases without setsid)."""
+    """A directory with the programs of the system PATH (hostenv: without the
+    board tools of the host) except setsid (the PATH of the macOS cases
+    without setsid)."""
     target = os.path.join(root, "nosetsid")
     os.makedirs(target, exist_ok=True)
-    for directory in ("/usr/bin", "/bin"):
+    for directory in hostenv.system_dirs():
         if not os.path.isdir(directory):
             continue
         for name in os.listdir(directory):
@@ -250,11 +253,12 @@ def system_without_setsid(root: str) -> str:
 
 
 def stub_path(dirs: dict, nosetsid_dir=None) -> str:
-    system = [nosetsid_dir] if nosetsid_dir else ["/usr/local/bin", "/usr/bin", "/bin"]
-    if nosetsid_dir and os.path.isdir("/usr/local/bin") and \
-            not os.path.exists("/usr/local/bin/setsid"):
-        system.insert(0, "/usr/local/bin")
-    return os.pathsep.join([dirs["probe"], dirs["tools"]] + system)
+    """The stubs first, then the system without the board tools of the host
+    (hostenv: an installed JLinkGDBServer or gdb-multiarch must not change
+    Make), or the directory of system_without_setsid()."""
+    if nosetsid_dir:
+        return os.pathsep.join([dirs["probe"], dirs["tools"], nosetsid_dir])
+    return hostenv.system_path(dirs["probe"], dirs["tools"])
 
 
 def make_argv(app_dir: str, c: dict, board: str, bindirbase: str, extra: list) -> list:

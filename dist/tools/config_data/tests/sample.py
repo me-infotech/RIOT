@@ -11,6 +11,9 @@ parity tests run Make again and compare.
 import os
 import re
 import subprocess
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -44,8 +47,10 @@ PLACEHOLDER = "@RIOTBASE@"
 
 def environment() -> dict:
     """Nothing but PATH, HOME and the C locale, so the shell environment of
-    the caller cannot change Make's result."""
-    return {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+    the caller cannot change Make's result. PATH is the system without the
+    board tools of the host (hostenv: an installed JLinkExe changes the
+    programmer of nrf52840dk and with it MAKEFILE_LIST)."""
+    return {"PATH": hostenv.system_path(),
             "HOME": os.environ.get("HOME", "/"), "LC_ALL": "C"}
 
 

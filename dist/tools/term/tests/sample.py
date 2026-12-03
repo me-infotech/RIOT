@@ -35,6 +35,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.dirname(HERE)
 RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(RIOTBASE, "dist", "tools", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 GOLDEN = os.path.join(HERE, "golden")
 BOARD = "nrf52840dk"
 APPS = {
@@ -211,7 +213,9 @@ def make_stubs(root: str, path_terminals) -> dict:
 
 
 def stub_path(dirs: dict) -> str:
-    return os.pathsep.join([dirs["probe"], dirs["term"], "/usr/local/bin", "/usr/bin", "/bin"])
+    """The stubs first, then the system without the board tools of the host
+    (hostenv: picocom or pyserial-miniterm installed must not change Make)."""
+    return hostenv.system_path(dirs["probe"], dirs["term"])
 
 
 def environment(path: str, home: str, c: dict, tmp: str, **extra) -> dict:
@@ -235,6 +239,7 @@ def fake_image(bindir: str, app_dir: str) -> str:
 
 
 def normalise(text: str, pairs: list) -> str:
+    text = hostenv.unmirror(text)
     for path, name in sorted(pairs, key=lambda p: -len(p[0])):
         text = text.replace(path, name)
     return text

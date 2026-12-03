@@ -12,13 +12,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.dirname(HERE)
 TOOLS = os.path.dirname(TOOL)
-for _sub in (TOOL, os.path.join(TOOLS, "resolver")):
+for _sub in (TOOL, os.path.join(TOOLS, "resolver"), os.path.join(TOOLS, "migration")):
     if _sub not in sys.path:
         sys.path.insert(0, _sub)
 
 # pylint: disable=wrong-import-position
 import config_data  # noqa: E402
 import generate  # noqa: E402
+import hostenv  # noqa: E402
 import rules as R  # noqa: E402
 
 RIOTBASE = R.RIOTBASE
@@ -127,8 +128,10 @@ def golden_dir(step: str = None) -> str:
 
 
 def environment() -> dict:
-    return {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-            "HOME": os.environ.get("HOME", "/"), "LC_ALL": "C"}
+    """The environment of Make: the system PATH without board tools, so the
+    values do not depend on a toolchain installed on the host."""
+    return {"PATH": hostenv.system_path(),
+            "HOME": os.environ.get("HOME", "/"), "LC_ALL": "C", **hostenv.make_variables()}
 
 
 DUMP_MK = os.path.join(HERE, "dump.mk")
@@ -145,7 +148,7 @@ def make_values(root: str, app_dir: str, names: list, exported: list) -> list:
                          check=False)
     lines = []
     for line in res.stdout.split("\n"):
-        line = line.replace(root, PLACEHOLDER)
+        line = hostenv.unmirror(line).replace(root, PLACEHOLDER)
         line = VERSION_RE.sub('-DRIOT_VERSION=\\"@VERSION@\\"', line)
         if line.startswith("G003 "):
             name = line[5:].split(" ", 1)[0]

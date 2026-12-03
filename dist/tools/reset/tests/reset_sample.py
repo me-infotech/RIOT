@@ -52,6 +52,8 @@ sys.path.insert(0, TOOL)
 
 # pylint: disable=wrong-import-position
 import sample as TS  # noqa: E402  (term's sample: probe stubs, golden format)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 
 RIOTBASE = TS.RIOTBASE
 GOLDEN = os.path.join(HERE, "golden")
@@ -223,7 +225,9 @@ def make_stubs(root: str, tools) -> dict:
 
 
 def stub_path(dirs: dict) -> str:
-    return os.pathsep.join([dirs["probe"], dirs["tools"], "/usr/local/bin", "/usr/bin", "/bin"])
+    """The stubs first, then the system without the board tools of the host
+    (hostenv: an installed JLinkExe must not change the programmer)."""
+    return hostenv.system_path(dirs["probe"], dirs["tools"])
 
 
 def make_argv(app_dir: str, c: dict, bindirbase: str, extra: list) -> list:

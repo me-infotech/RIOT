@@ -17,7 +17,6 @@ P5 the header of each golden file names the base commit and the stubs
 """
 
 import os
-import shutil
 import sys
 import unittest
 
@@ -44,8 +43,6 @@ class ParityTest(unittest.TestCase):
 
     def check(self, app: str):
         for name, c in sample.cases(app).items():
-            if not c["path"] and shutil.which("picocom", path="/usr/local/bin:/usr/bin:/bin"):
-                continue                        # a real picocom would be found
             case = harness.Case(sample.APPS[app], c)
             try:
                 g_status, g_lines = harness.golden(app, name, "dry-run")

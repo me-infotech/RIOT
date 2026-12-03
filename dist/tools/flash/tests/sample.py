@@ -26,10 +26,13 @@ from __future__ import annotations
 import os
 import shlex
 import stat
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.dirname(HERE)
 RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(RIOTBASE, "dist", "tools", "migration"))
+import hostenv  # noqa: E402  pylint: disable=wrong-import-position
 GOLDEN = os.path.join(HERE, "golden")
 BOARD = "nrf52840dk"
 APPS = {
@@ -151,7 +154,9 @@ def make_stubs(root: str) -> dict:
 
 def stub_path(dirs: dict, jlink_found: bool) -> str:
     parts = [dirs["tools"]] + ([dirs["jlink"]] if jlink_found else [])
-    return os.pathsep.join(parts + [os.environ.get("PATH", "/usr/bin:/bin")])
+    # the stubs, then the system without the board tools of the host
+    # (hostenv: an installed JLinkExe or openocd must not change Make)
+    return hostenv.system_path(*parts)
 
 
 def environment(path: str, **extra) -> dict:
