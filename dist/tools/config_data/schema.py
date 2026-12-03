@@ -19,10 +19,10 @@ as the value of a recursive `set`; Make: `define … endef`).
 
 import re
 
-from rules import NAME_RE, REF_RE, SCHEMAS, needed_schema
+from rules import BUILD_SYSTEMS, NAME_RE, REF_RE, SCHEMAS, needed_schema
 
 ACTIONS = ("if", "add", "set", "include", "error", "warning", "info", "export", "unexport",
-           "section")
+           "section", "build_system")
 CONDITIONS = ("has", "selection_equals", "one_of", "equals", "several", "at_least",
               "nonempty", "defined", "count", "not")
 # schema 4: a key of any rule - the rule is read by the build without Make
@@ -383,6 +383,10 @@ def _action_problems(rule, key, where):
         for i, name in enumerate(value):
             problems += _name_problems(name, f"{where}[{i}]")
         return problems
+    if key == "build_system":
+        if not isinstance(value, str) or value not in BUILD_SYSTEMS:
+            return [f"{where}: must be one of {', '.join(sorted(BUILD_SYSTEMS))}"]
+        return []
     if key == "section":
         if not isinstance(value, str) or not re.match(r"^[a-z][a-z0-9_]*$", value):
             return [f"{where}: {value!r} is not a section name (a-z, 0-9, _)"]

@@ -161,6 +161,8 @@ class Evaluator:
                                   if n not in self.v.words(UNEXPORTED)])
             elif "include" in rule:
                 self.include(rule["include"], where)
+            elif "build_system" in rule:    # schema 6: `include $(RIOTBASE)/Makefile.include`
+                self.include({"path": R.BUILD_SYSTEMS[rule["build_system"]]}, where)
             elif "error" in rule:
                 raise ResolveError(f"{where}: {self.v.text(rule['error'])}")
             elif "warning" in rule or "info" in rule:

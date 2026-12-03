@@ -22,7 +22,7 @@ are left out: they stand for what the named Make file still does itself.
 
 import re
 
-from rules import REF_RE, to_make_text, uses_several
+from rules import BUILD_SYSTEMS, REF_RE, to_make_text, uses_several
 
 SECTION_VAR = "RIOT_BUILD_SECTION"
 STAND_IN = "stand_in"
@@ -180,6 +180,8 @@ def _action(rule: dict, pad: str) -> list:
             return [f"{pad}{kind} {name}" for name in rule[kind]]
     if "include" in rule:
         return [pad + _include(rule["include"])]
+    if "build_system" in rule:      # schema 6
+        return [pad + _include({"path": BUILD_SYSTEMS[rule["build_system"]]})]
     for level in ("error", "warning", "info"):
         if level in rule:
             return [f"{pad}$({level} {to_make_text(rule[level])})"]

@@ -28,7 +28,11 @@ RIOTBASE = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 # `section` and `stand_in` rules, `export`, `unexport`, the value `when`, `sort` of
 # `files`, `once` of `arith` and the conditions `defined` and `count`.
 SCHEMA = 4
-SCHEMAS = (1, 2, 3, 4, 5)
+SCHEMAS = (1, 2, 3, 4, 5, 6)
+# schema 6 (step G0-4): `build_system: <name>` - the application enters a
+# build system; the data name it, not a Make file. Each name stands for the
+# include of the file given here (Make: `include $(RIOTBASE)/Makefile.include`).
+BUILD_SYSTEMS = {"riot": "${RIOTBASE}/Makefile.include"}
 
 # `${NAME}` in a text: the value of the variable NAME. It is the only
 # reference the data format knows; Make functions are not allowed.
@@ -257,8 +261,16 @@ def _schema5(rules: list) -> bool:
     return any(isinstance(value, dict) and "lines" in value for value in _values(rules))
 
 
+def _schema6(rules: list) -> bool:
+    """Schema 6 (step G0-4): the rule `build_system` (an application enters
+    RIOT's build system; Make: `include $(RIOTBASE)/Makefile.include`)."""
+    return any("build_system" in rule for rule in walk(rules))
+
+
 def needed_schema(rules: list) -> int:
-    """1 unless the rules use a construct of schema 2, 3, 4 or 5."""
+    """1 unless the rules use a construct of schema 2, 3, 4, 5 or 6."""
+    if _schema6(rules):
+        return 6
     if _schema5(rules):
         return 5
     if _schema4(rules):

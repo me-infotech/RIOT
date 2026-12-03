@@ -1,7 +1,7 @@
 # Configuration of the application examples/basic/hello-world. This file is the source: Makefile
 # next to it is generated from it (`just generate-config-data`).
 # Format: dist/tools/config_data/README.md
-schema: 1
+schema: 6
 rules:
   - comment: name of your application
     set: {var: APPLICATION, value: hello-world}
@@ -16,4 +16,4 @@ rules:
     set: {var: DEVELHELP, value: '1', flavor: conditional}
   - comment: 'Change this to 0 show compiler invocation lines by default:'
     set: {var: QUIET, value: '1', flavor: conditional}
-  - include: {path: '${RIOTBASE}/Makefile.include'}
+  - build_system: riot

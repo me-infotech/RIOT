@@ -1,7 +1,7 @@
 # Configuration of the application examples/advanced/bindist. This file is the source: Makefile
 # next to it is generated from it (`just generate-config-data`).
 # Format: dist/tools/config_data/README.md
-schema: 1
+schema: 6
 rules:
   - comment: name of your application
     set: {var: APPLICATION, value: bindist}
@@ -30,4 +30,4 @@ rules:
     add: {BIN_USEMODULE: ['${APPLICATION_MODULE}']}
   - comment: list of extra files to include in binary distribution
     add: {DIST_FILES: [Makefile]}
-  - include: {path: '${RIOTBASE}/Makefile.include'}
+  - build_system: riot

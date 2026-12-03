@@ -342,6 +342,19 @@ of several lines (the header text of autoconf.h, `makefiles/kconfig.build.yaml`)
 Tests: `build_tests/test_schema5.py` (validator samples, generator text, the
 build without Make and GNU Make give the same value byte for byte).
 
+Schema 6 (step G0-4, decision of 2026-12-03) adds one rule, so that the
+data of an application no longer name a Make file:
+
+| Construct | Meaning | Make (generated) |
+|---|---|---|
+| `build_system: riot` | the application enters RIOT's build system (the tools run their pipeline at this point: resolver, build, flash, …) | `include $(RIOTBASE)/Makefile.include` |
+
+The names and the files they stand for are one table,
+`rules.BUILD_SYSTEMS`; the translator writes the rule for exactly
+`include $(RIOTBASE)/Makefile.include`. Tests: `build_tests/test_schema6.py`
+(validator, generator, translator, evaluator: the same hook as the include,
+the generated Makefiles unchanged).
+
 The schema 3 constructs that were "build data only" are written as Make
 now: `arith` as `$(shell echo $$((…)))` or `printf "0x%x"` with
 `$(V:%K=%*1024)`, `unique` as `$(strip $(call uniq,…))` of `Makefile.include`

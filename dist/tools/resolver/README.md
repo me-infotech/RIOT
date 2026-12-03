@@ -55,7 +55,7 @@ generated. Step G0-2 adds:
 
 | Data (source) | Generated for Make | What it holds |
 |---|---|---|
-| `examples/…/riot-app.yaml` (3 applications) | the application `Makefile` | application configuration: `APPLICATION`, `BOARD ?=`, `RIOTBASE ?= ${CURDIR}/…`, `USEMODULE`, `DEVELHELP`, the `USE_ZEP` condition, `BIN_USEMODULE`, …, and the `include` of `${RIOTBASE}/Makefile.include` |
+| `examples/…/riot-app.yaml` (3 applications) | the application `Makefile` | application configuration: `APPLICATION`, `BOARD ?=`, `RIOTBASE ?= ${CURDIR}/…`, `USEMODULE`, `DEVELHELP`, the `USE_ZEP` condition, `BIN_USEMODULE`, …, and `build_system: riot` (schema 6, step G0-4; Make: `include $(RIOTBASE)/Makefile.include`) |
 | `makefiles/defaultmodules_regular.inc.yaml` | `defaultmodules_regular.inc.mk` | default modules, includes of `Makefile.default` of board and CPU (data name `default.yaml`) |
 | `makefiles/defaultmodules_no_recursive_deps.inc.yaml` | `….inc.mk` | default modules without dependencies |
 | `makefiles/defaultmodules_deps.inc.yaml` | `….inc.mk` | dependencies of default modules |

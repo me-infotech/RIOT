@@ -79,7 +79,7 @@ def _run_application(ev, build_system):
     ev.hooks["Makefile.include"] = hook
     ev.run_file(path)
     if not included:
-        raise ResolveError(f"{rel(path)} does not include ${{RIOTBASE}}/Makefile.include")
+        raise ResolveError(f"{rel(path)} does not enter the build system (`build_system: riot`)")
 
 
 def resolve(app_dir: str, variables: dict = None, info_goal: bool = True,

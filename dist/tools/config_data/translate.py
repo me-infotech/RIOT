@@ -328,6 +328,8 @@ def _lines(text: str):
 
 
 def _include(code: str) -> list:
+    if code.split() == ["include", "$(RIOTBASE)/Makefile.include"]:
+        return [{"build_system": "riot"}]          # schema 6
     keyword, rest = INCLUDE_RE.match(code).groups()
     optional = keyword != "include"
     out = []
