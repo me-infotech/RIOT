@@ -180,10 +180,18 @@ class LocalPackageTest(unittest.TestCase):
         with self.assertRaises(K.PackageError):
             self.run_step()
 
-    def test_removal_only_inside_build_dir(self):
-        self.spec["source_dir"] = self.tmp.name
-        with self.assertRaises(K.PackageError):
-            self.run_step()
+    def test_source_dir_outside_build_dir(self):
+        """PKGDIRBASE outside BUILD_DIR is allowed, as in Make: the package
+        is prepared there, CACHEDIR.TAG still goes to BUILD_DIR."""
+        src = os.path.join(self.tmp.name, "elsewhere", "pkg", "x")
+        self.spec["source_dir"] = src
+        self.spec["copy"]["from"] = os.path.join(src, "mdk")
+        self.spec["copy"]["to"] = os.path.join(src, "vendor")
+        self.run_step()
+        self.assertTrue(os.path.exists(os.path.join(src, ".pkg-state.git-prepared")))
+        self.assertTrue(os.path.exists(os.path.join(src, "vendor", "a.h")))
+        self.assertTrue(os.path.exists(os.path.join(self.build, "CACHEDIR.TAG")))
+        self.assertFalse(os.path.exists(os.path.join(self.build, "x")))
         self.assertTrue(os.path.isdir(self.upstream))
 
 

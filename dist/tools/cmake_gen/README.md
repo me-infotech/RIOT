@@ -232,7 +232,7 @@ dist/tools/migration/run_tests.py --step g3-01-all
 | L1-L5 link order by locale (g3-06) | `test_link_locale.*` | see "Link order in the locale of the environment" below |
 | T1-T2 probes | `test_toolchain.*` | stub toolchain on PATH: Make's commands and answers; no toolchain: Make's answers |
 | G1-G2 CMake code | `test_emit.*` | quoting, per-object custom command with DEPFILE and working directory, headers, link, reconfigure on data change, project runs the generator |
-| K1-K3 packages | `test_pkg_prepare.*` | clone commands = Make's (goldens); local repository: fetch, patch, copy, states, up to date, re-patch, re-clone, CI apply, failure, removal only inside BUILD_DIR; K3 (opt-in) same trees as Make |
+| K1-K3 packages | `test_pkg_prepare.*` | clone commands = Make's (goldens); local repository: fetch, patch, copy, states, up to date, re-patch, re-clone, CI apply, failure, source directory outside BUILD_DIR (PKGDIRBASE anywhere, as Make); K3 (opt-in) same trees as Make |
 | P1-P5 parity | `test_parity.*` | table above; P5 opt-in with toolchain |
 | N1-N5 no Make | `test_no_make.*` | audit-hook trace of the generator (3 apps) and of the Python processes CMake/Ninja start; stub `make`/`gmake` on PATH never called; CMake's make program is ninja; generated files without make call (detector with positive and negative samples); only toolchain/pkg_prepare/cmake_gen start processes, no module names make |
 | R1, R3 | `test_transition.*` | `just --dry-run build`, recipe parameters, Make keeps `all`, register entry, outside the data → exit 3 |

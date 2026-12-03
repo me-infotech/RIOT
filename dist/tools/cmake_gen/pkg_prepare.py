@@ -84,11 +84,8 @@ def prepare(spec: dict, riotbase: str, runner: Runner = None) -> list:
     data = [os.path.join(riotbase, p) for p in spec["data"]]
     version = spec["version"]
     sparse = spec["sparse_paths"]
-    # the step writes and removes only inside BUILD_DIR
-    build_dir = os.path.abspath(spec["build_dir"])
-    if os.path.commonpath([os.path.abspath(src), build_dir]) != build_dir or \
-            os.path.abspath(src) == build_dir:
-        raise PackageError(f"refusing to prepare {src}: not inside {spec['build_dir']}")
+    # the source directory may lie anywhere, as PKGDIRBASE may in Make
+    # (pkg.mk removes and clones $(PKG_SOURCE_DIR) wherever it is)
     # pkg.mk:173-178: the sparse tag file (always checked)
     tag_changed = False
     if sparse:
