@@ -142,7 +142,7 @@ class BaseTextTest(unittest.TestCase):
                                   "RIOTTOOLS=/t", "RESET=/r", "RESET_FLAGS=reset", "PROGRAMMER=p",
                                   "PROGRAMMER_VERBOSE_OPT=--verbose"],
                                  capture_output=True, text=True, check=True, cwd=tmp,
-                                 env={"PATH": os.environ.get("PATH", ""), "LC_ALL": "C"})
+                                 env={"PATH": S.hostenv.system_path(), "LC_ALL": "C"})
             return res.stdout
 
     def test_same_value(self):

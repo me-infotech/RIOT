@@ -71,7 +71,7 @@ class Scenario:
         if stub:
             sample.write_executable(os.path.join(self.bin, "picocom"), STUB)
         self.pidfile = os.path.join(root, "pid")
-        self.env = {"PATH": self.bin + os.pathsep + "/usr/local/bin:/usr/bin:/bin",
+        self.env = {"PATH": sample.hostenv.system_path(self.bin),
                     "HOME": root, "LC_ALL": "C", "USER": sample.USER, "TMPDIR": root,
                     "G2B_PIDFILE": self.pidfile}
 
@@ -216,8 +216,6 @@ class ExitStatusTest(unittest.TestCase):
             s.cleanup()
 
     def test_exit_status(self):
-        if shutil.which("picocom", path="/usr/local/bin:/usr/bin:/bin"):
-            self.skipTest("a real picocom is installed")
         for tool in tools():
             with self.subTest(tool=tool):
                 self.assertEqual(self.status(tool, G2B_EXIT="0"), 0)

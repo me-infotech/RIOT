@@ -335,7 +335,7 @@ class ScopeTest(unittest.TestCase):
             ["make", "--no-print-directory", "-C", sample.APPS["hello-world"],
              f"BOARD={sample.BOARD}", *[f"{k}={v}" for k, v in variables.items()],
              "info-debug-variable-MAKEFILE_LIST"], cwd=sample.RIOTBASE,
-            env={"PATH": os.environ.get("PATH", ""), "HOME": os.environ.get("HOME", "/"),
+            env={"PATH": sample.hostenv.system_path(), "HOME": os.environ.get("HOME", "/"),
                  "LC_ALL": "C"}, capture_output=True, text=True, check=True)
         app = os.path.join(sample.RIOTBASE, sample.APPS["hello-world"])
         return sorted({os.path.relpath(os.path.normpath(os.path.join(app, w)), sample.RIOTBASE)
