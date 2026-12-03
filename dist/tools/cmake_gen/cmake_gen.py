@@ -122,7 +122,10 @@ def cmd_build(args, variables: dict) -> int:
     # the packages or CMake (the plan of the configure step would only fail
     # CMake there)
     directory = builddir(args, variables)
-    P.check_scope(args.app, dict(variables, BINDIR=directory), dict(os.environ))
+    # Make's BINDIR decides whether Kconfig runs (decision M3): the
+    # BINDIR given, else BINDIRBASE/BOARD (plan.check_scope)
+    P.check_scope(args.app, dict(variables, BINDIR=directory), dict(os.environ),
+                  variables.get("BINDIR"))
     directory = cmd_generate(args, variables)
     configure = ["cmake", "-G", "Ninja", "-S", os.path.join(directory, "project"),
                  "-B", directory]

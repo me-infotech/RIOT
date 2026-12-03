@@ -208,7 +208,10 @@ class RegisterTest(unittest.TestCase):
 
 
 class BuildDoesNotReadOutConfigTest(unittest.TestCase):
-    """T6."""
+    """T6: the build without Make does not read out.config or autoconf.h.
+    Since decision M3 (2026-12-03) plan.py checks whether out.config exists
+    (`just build` exits 3 then, test_kconfig_scope); only there the name
+    occurs, and never in an open()."""
 
     def test_cmake_gen(self):
         directory = os.path.join(S.TOOLS, "cmake_gen")
@@ -216,8 +219,12 @@ class BuildDoesNotReadOutConfigTest(unittest.TestCase):
             with open(os.path.join(directory, name), encoding="utf-8") as file:
                 text = file.read()
             with self.subTest(module=name):
-                self.assertNotIn("out.config", text)
                 self.assertNotIn("autoconf.h", text)
+                if name != "plan.py":
+                    self.assertNotIn("out.config", text)
+                for line in text.splitlines():
+                    if "out.config" in line or "kconfig_out_config" in line:
+                        self.assertNotIn("open(", line)
 
 
 if __name__ == "__main__":

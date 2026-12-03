@@ -78,7 +78,7 @@ Run: `python3 -m unittest discover -s dist/tools/menuconfig/tests -v` or
 | shared modules | term.py's evaluation and run_line, flash.py's warning, the export rule; the kconfig.mk hook of the resolver pipeline before the features check | `test_algorithm.SharedModulesTest` (A9) |
 | schema 5 `lines` | validator (positive and negative samples, schema 5 needed), generator (`define … endef`, body not indented, `export`), evaluator = GNU Make byte for byte (with `when`, in a section) | `dist/tools/config_data/build_tests/test_schema5.py` |
 | A1 data | the values come from the two data files (a changed data file changes them), no value in menuconfig.py, both registered as `part` build data; Make reads the same values through the adapters (`generate --check`, owner includes each section once, no second source, Make's values = golden of the base) | `test_algorithm.DataSourceTest`, `test_transition.MakeKeepsMenuconfigTest`, `dist/tools/config_data/build_tests` (`test_adapters`, `test_make_parity` with `golden/g2a-03/`, recorded from `1b0c1c1499`) |
-| M3 limit | the build without Make does not read out.config | `test_transition.BuildDoesNotReadOutConfigTest` (T6) |
+| M3 limit | the build without Make does not read out.config; where `make all` would build with Kconfig (out.config present, SHOULD_RUN_KCONFIG, an application *.config or Kconfig) `just build` exits 3 before CMake | `test_transition.BuildDoesNotReadOutConfigTest` (T6), `cmake_gen/tests/test_kconfig_scope` |
 
 The tests need a pseudo terminal (`pty`, TERM=xterm) for the menu; the keys
 are typed once the menu is on screen (`Q`; `/THREAD_NAMES<Enter><Space>Qy`
@@ -106,6 +106,7 @@ Decisions
 | M1 | menuconfig stays in group 2A | user, 2026-11-22 |
 | M2 | Kconfiglib missing: exit 3, as bootterm; never downloaded | user, 2026-11-22 |
 | M3 | output into `<BINDIR>/generated` as Make; a check in `just build` is a separate step | user, 2026-11-22 |
+| M3 check | `just build` exits 3 where `make all` would build with Kconfig (step g3-08) | user, 2026-12-03 |
 | M4 | out.config's Kconfig files from Kconfiglib's API, lazysponge semantics, genconfig.py keeps writing out.config.d | user, 2026-11-22 |
 | M5 | RIOT_CONFIG_*, QUIET, KCONFIG_IGNORE_CONFIG_ERRORS; app config files, external Kconfig, KCONFIG_{CPU,BOARD,ADD}_CONFIG exit 3 | user, 2026-11-22 |
 | M6 | Make's full export set, as flash.py computes it, tested with a recorder | user, 2026-11-22 |
@@ -159,7 +160,7 @@ Limits
   session of the three applications (checked live, 2026-11-29); the golden
   files were not recorded again.
 * out.config is read by `make all` (kconfig.mk:119), not by `just build`;
-  a check there is a separate step (M3).
+  `just build` exits 3 when it exists (step g3-08, decision M3).
 * The symbols of out.config are Make variables in Make (kconfig.mk:119);
   the data evaluation does not read them. In the scope only CFLAGS could
   differ (makefiles/usb-codes.inc.mk with USB_VID/USB_PID set).

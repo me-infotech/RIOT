@@ -40,6 +40,7 @@ well:
 
 from __future__ import annotations
 
+import glob
 import os
 import shlex
 
@@ -339,14 +340,21 @@ def build_plan(app_dir: str, variables: dict, prepare=None, environ: dict = None
     return assemble(v, modules, [s for s, _ in packages], read, environ)
 
 
-def check_scope(app_dir: str, variables: dict, environ: dict = None) -> None:
+def check_scope(app_dir: str, variables: dict, environ: dict = None,
+                make_bindir: str = None) -> None:
     """Rule R3 before anything is created: raise OutOfScope (or
     ResolveError) for a request that build_plan would refuse, without
     preparing a package, writing a file or creating a directory. The
     modules of the package sources are checked by build_plan, after the
-    package step."""
+    package step. Kconfig is checked here only (decision M3): `make_bindir`
+    is the BINDIR given to `make all` (None: BINDIRBASE/BOARD)."""
     v, _, _, _, _ = _application(app_dir, variables, environ)
     check_files(v)
+    if make_bindir is None:     # Makefile.include: BINDIR ?= $(BINDIRBASE)/$(BOARD)
+        make_bindir = os.path.join(v.get("BINDIRBASE").strip(), v.get("BOARD").strip())
+    make_bindir = os.path.normpath(os.path.join(v.get("CURDIR"), make_bindir))
+    if should_run_kconfig(v, make_bindir):   # decision M3 of 2026-12-03
+        raise OutOfScope(KCONFIG_OUTSIDE)
 
 
 def _application(app_dir: str, variables: dict, environ: dict = None) -> tuple:
@@ -374,6 +382,43 @@ def _application(app_dir: str, variables: dict, environ: dict = None) -> tuple:
                                                             "application.inc.yaml"),
                 extra, modules, read, names)
     return v, cmdline, read, modules, packages
+
+
+KCONFIG_DATA = os.path.join(RIOTBASE, "makefiles", "kconfig.build.yaml")
+
+
+def kconfig_out_config(v, make_bindir: str = None) -> str:
+    """KCONFIG_OUT_CONFIG of Make (`<BINDIR>/generated/out.config`) from the
+    data of kconfig.mk (makefiles/kconfig.build.yaml, section values),
+    evaluated apart so that the plan's variables do not change. `make_bindir`:
+    the BINDIR of `make all` when the plan's BINDIR is the build directory of
+    `cmake_gen.py build` (bin/cmake-<board>)."""
+    kv = BuildVariables(PROVIDERS)
+    for name in ("RIOTBASE", "APPDIR", "BINDIR", "OS"):
+        kv.command_line(name, make_bindir if name == "BINDIR" and make_bindir else v.get(name))
+    kv.set("CURDIR", v.get("CURDIR"), "simple")
+    BuildEvaluator(kv, v.get("CURDIR")).run_file(KCONFIG_DATA, sections=("values",))
+    return kv.get("KCONFIG_OUT_CONFIG").strip()
+
+
+def should_run_kconfig(v, make_bindir: str = None) -> bool:
+    """makefiles/kconfig.mk:50-64 for `make all`: SHOULD_RUN_KCONFIG as set
+    (`?=`: also empty), else a *.config file or Kconfig in APPDIR; then 1 when
+    out.config exists (e.g. after menuconfig), unless SHOULD_RUN_KCONFIG is
+    a command line variable (its value wins over `:=` in the Make file)."""
+    if v.origin("SHOULD_RUN_KCONFIG") == "command line":
+        return bool(v.get("SHOULD_RUN_KCONFIG").strip())
+    appdir = v.get("APPDIR").strip()
+    if v.defined("SHOULD_RUN_KCONFIG"):
+        should = bool(v.get("SHOULD_RUN_KCONFIG").strip())
+    else:
+        should = bool(glob.glob(os.path.join(glob.escape(appdir), "*.config"))) or \
+            os.path.exists(os.path.join(appdir, "Kconfig"))
+    return should or os.path.exists(kconfig_out_config(v, make_bindir))
+
+
+KCONFIG_OUTSIDE = ("Kconfig (SHOULD_RUN_KCONFIG, an application *.config or Kconfig, "
+                   "or out.config of menuconfig) is outside the build of step G3-1")
 
 
 def check_files(v) -> None:
