@@ -201,3 +201,6 @@ implementor
 
 # application/vnd.as207960.vas.config+uper
 uper
+
+# typo in RIOT's own message (makefiles/dependency_resolution.inc.mk), reproduced verbatim
+thouroughly
