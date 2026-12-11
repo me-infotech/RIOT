@@ -17,8 +17,10 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "migration"))
 import sample  # noqa: E402
 import plan as P  # noqa: E402
+import hostenv  # noqa: E402
 
 TOOLS = os.path.join(sample.RIOTBASE, "dist", "tools")
 CMAKE_GEN = os.path.join(TOOLS, "cmake_gen", "cmake_gen.py")
@@ -38,10 +40,15 @@ OUTSIDE = [("examples/basic/hello-world", "samr21-xpro", [], "is not converted t
 
 class Sandbox:
     """Temporary HOME, BUILD_DIR and PATH with stubs of cmake, ninja and make
-    that record their calls."""
+    that record their calls, then the system without the board tools of the
+    host (hostenv: no real flasher). The applications run as copies in a
+    second temporary directory (`apps`, RIOTBASE the real tree), so a check
+    that failed would create the build directory, bin/ or bindist/ there and
+    never in the repository."""
 
     def __init__(self):
         self.root = tempfile.mkdtemp(prefix="scope-exit-")
+        self.apps = tempfile.mkdtemp(prefix="scope-exit-apps-")
         self.bin = os.path.join(self.root, "bin")
         self.home = os.path.join(self.root, "home")
         self.calls = os.path.join(self.root, "calls")
@@ -57,14 +64,23 @@ class Sandbox:
     def env(self) -> dict:
         env = {k: v for k, v in os.environ.items()
                if k not in ("MAKEFLAGS", "MFLAGS", "MAKEFILES", "BUILD_DIR")}
-        env.update(PATH=self.bin + os.pathsep + env.get("PATH", ""), HOME=self.home,
+        env.update(PATH=hostenv.system_path(self.bin), HOME=self.home,
                    GIT_ALLOW_PROTOCOL="file")
         return env
 
+    def app(self, app: str) -> str:
+        """The copy of the application (without bin/ and bindist/)."""
+        copy = os.path.join(self.apps, app)
+        if not os.path.isdir(copy):
+            shutil.copytree(os.path.join(sample.RIOTBASE, app), copy, symlinks=True,
+                            ignore=shutil.ignore_patterns("bin", "bindist"))
+        return copy
+
     def run(self, tool: str, command: str, app: str, board: str, *extra):
-        return subprocess.run([sys.executable, tool, command, "-C", app, f"BOARD={board}",
+        return subprocess.run([sys.executable, tool, command, "-C", self.app(app),
+                               f"BOARD={board}", f"RIOTBASE={sample.RIOTBASE}",
                                f"BUILD_DIR={self.build_dir}", *extra],
-                              cwd=sample.RIOTBASE, env=self.env(), capture_output=True,
+                              cwd=self.apps, env=self.env(), capture_output=True,
                               text=True, check=False)
 
     def stub_calls(self) -> list:
@@ -78,6 +94,18 @@ class Sandbox:
 
     def cleanup(self):
         shutil.rmtree(self.root, ignore_errors=True)
+        shutil.rmtree(self.apps, ignore_errors=True)
+
+
+def repository_state(app: str) -> list:
+    """What the real application directory holds of bin/ and bindist/
+    (unchanged by every case)."""
+    state = []
+    for name in ("bin", "bindist"):
+        top = os.path.join(sample.RIOTBASE, app, name)
+        for dirpath, dirnames, filenames in os.walk(top):
+            state += [os.path.join(dirpath, n) for n in sorted(dirnames + filenames)]
+    return sorted(state)
 
 
 def plan_message(sandbox: Sandbox, app: str, board: str) -> str:
@@ -97,9 +125,7 @@ class BuildFirstScopeTest(unittest.TestCase):
 
     def check(self, tool: str, command: str, case: tuple):
         app, board, extra, text = case
-        bindir = os.path.join(sample.RIOTBASE, app, "bin")
-        existed = os.path.exists(bindir)
-        dist_existed = os.path.exists(os.path.join(sample.RIOTBASE, app, "bindist"))
+        before = repository_state(app)
         expected = text if text.startswith("error:") else plan_message(self.box, app, board)
         res = self.box.run(tool, command, app, board, *extra)
         self.assertEqual(res.returncode, 3, res.stderr)
@@ -109,13 +135,10 @@ class BuildFirstScopeTest(unittest.TestCase):
         self.assertEqual(self.box.stub_calls(), [])
         self.assertEqual(self.box.entries(), ["bin", "home"])   # no BUILD_DIR, no calls
         self.assertEqual(os.listdir(self.box.home), [])
-        if not existed:
-            self.assertFalse(os.path.exists(bindir), bindir)
-        for name in (f"cmake-{board}", board):
-            self.assertFalse(os.path.exists(os.path.join(bindir, name)))
-        dist = os.path.join(sample.RIOTBASE, app, "bindist")
-        if not dist_existed:
-            self.assertFalse(os.path.exists(dist), dist)
+        # the copy had no bin/ and no bindist/: nothing may be created there
+        for name in ("bin", "bindist"):
+            self.assertFalse(os.path.exists(os.path.join(self.box.app(app), name)), name)
+        self.assertEqual(repository_state(app), before)
 
     def test_build(self):
         for case in OUTSIDE:

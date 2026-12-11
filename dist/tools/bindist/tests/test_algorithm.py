@@ -138,7 +138,10 @@ class RunTest(unittest.TestCase):
         self.assertEqual(env["BOARD"], sample.BOARD)          # exported (vars.build.yaml)
         self.assertEqual(env["BIN_USEMODULE"].split(), ["abc", "application_bindist"])
         # the recipe sees it: the shell reads the environment Make gives
-        with mock.patch.object(B, "recipe", lambda v: ['@echo "$BIN_USEMODULE" > env.txt']):
+        # working directory: the temporary one, so a recipe that ran there
+        # instead of the application directory leaves nothing in the repository
+        with mock.patch.object(B, "recipe", lambda v: ['@echo "$BIN_USEMODULE" > env.txt']), \
+                contextlib.chdir(self.tmp.name):
             args, variables = B.parse(["bindist", "--no-build", "-C", self.app,
                                        f"BOARD={sample.BOARD}", f"RIOTBASE={sample.RIOTBASE}"])
             self.assertEqual(B.cmd_bindist(args, variables), 0)

@@ -280,9 +280,14 @@ def sections_of(case: str, variables: dict, dry: tuple, run: tuple = None,
 
 
 def run(argv: list, env: dict = None) -> tuple:
+    """(exit status, output) of argv, run in an empty temporary directory: a
+    recipe that ran in the working directory instead of the application
+    directory writes there, never into the repository."""
     import subprocess  # pylint: disable=import-outside-toplevel
-    res = subprocess.run(argv, cwd=RIOTBASE, env=env or environment(), capture_output=True,
-                         text=True, check=False, preexec_fn=with_umask)
+    import tempfile  # pylint: disable=import-outside-toplevel
+    with tempfile.TemporaryDirectory(prefix="g3-bindist-cwd-") as cwd:
+        res = subprocess.run(argv, cwd=cwd, env=env or environment(), capture_output=True,
+                             text=True, check=False, preexec_fn=with_umask)
     return res.returncode, (res.stdout + res.stderr).rstrip("\n")
 
 

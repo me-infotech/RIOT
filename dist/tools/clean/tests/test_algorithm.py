@@ -300,6 +300,15 @@ class SafetyTest(unittest.TestCase):
     def test_s2_roots(self):
         t = Tree()
         home = os.path.expanduser("~")
+
+        def outside(value) -> list:
+            # a path outside the temporary tree (/, HOME, RIOTBASE, /tmp) is
+            # refused with -n: if S2 failed, nothing real would be removed
+            # (S4: -n refuses as everything else)
+            paths = value.values() if isinstance(value, dict) else [value]
+            return [] if all(p.startswith(t.root + "/") or not os.path.isabs(p)
+                             for p in paths) else ["-n"]
+
         try:
             cases = [{"BINDIRBASE": "/"}, {"BINDIRBASE": home},
                      {"BINDIRBASE": sample.RIOTBASE}, {"BINDIRBASE": os.path.dirname(t.app)},
@@ -309,10 +318,10 @@ class SafetyTest(unittest.TestCase):
                      {"SCANBUILD_OUTPUTDIR": "/tmp"}]
             for values in cases:
                 with self.subTest(values=values):
-                    self.assertIn("(S2", self.refused(t, **values))
+                    self.assertIn("(S2", self.refused(t, *outside(values), **values))
             for builddir in ("/", home, t.app, os.path.join(t.root, "out"), sample.RIOTBASE):
                 with self.subTest(builddir=builddir):
-                    self.assertIn("(S2", self.refused(t, "-B", builddir))
+                    self.assertIn("(S2", self.refused(t, *outside(builddir), "-B", builddir))
             self.assert_nothing_removed(t)
         finally:
             t.cleanup()

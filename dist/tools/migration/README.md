@@ -55,6 +55,24 @@ Rules enforced by `tests/test_steps.py`
 | O2 no migrated target without tests | a public `just` recipe is not registered (as a target or under `provides`), or a registered `just` command does not exist |
 | O3 one place for CI | another workflow runs a registered test directory, or `migration-tests.yml` lists test directories instead of using the register |
 
+Refusal tests without side effects
+----------------------------------
+
+A test that expects a refusal (exit 3, exit 4, nothing removed) must not
+act on the host even when the guard under test is removed, as in a
+mutation probe. Before step tests-04 some tests relied on a temporary
+`HOME` set by hand for the probe; now the tests themselves keep every
+effect inside temporary directories:
+
+| Suite | Was at risk | Now |
+|---|---|---|
+| clean `test_algorithm.py` (S2) | without S2, `-B /`, `-B $HOME`, `-B RIOTBASE`, `BINDIRBASE=/` were real `rm -rf` | values outside the temporary tree are refused with `-n` |
+| clean `test_environment.py` (V3) | without the MAKEFLAGS check, `distclean` removed `build/pkg` of the checkout | `BUILD_DIR`, `PKGDIRBASE` and `HOME` in the temporary directory |
+| debug `test_algorithm.py` (A2, A3) | without DEBUGDEPS or the programmer check, the host's OpenOCD/J-Link server and gdb could start | exit-3 cases with `-n`; every run with the PATH of `hostenv.py`, a temporary `BINDIRBASE` (no ELF) and `GIT_ALLOW_PROTOCOL=file` |
+| cmake_gen `test_scope_exit.py`, `test_kconfig_scope.py` | without the scope check, `<app>/bin/cmake-<board>` and `<app>/bindist` appeared in the tree | the applications run as temporary copies (`RIOTBASE` the real tree), PATH of `hostenv.py`; the tests check that the real application directory is unchanged |
+| bindist (mutation A3a) | a recipe run in the working directory wrote `bindist/` and `env.txt` into RIOTBASE | every run of `sample.run` and the in-process recipe test have an empty temporary working directory; `just bindist` of `test_no_make.py` still runs in the justfile's directory (as just does), so A3a is probed only in a temporary clone |
+| flash, reset, debug, term | stubs in front of the real PATH: a host J-Link or terminal could be reached | `hostenv.py` (step tests-02): the system PATH without board tools |
+
 Hardware targets
 ----------------
 

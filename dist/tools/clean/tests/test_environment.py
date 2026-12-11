@@ -76,10 +76,14 @@ class MakeflagsTest(unittest.TestCase):
                         tempfile.TemporaryDirectory(prefix="g2c-env-") as tmp:
                     app_copy = sample.copy_app(sample.RIOTBASE, tmp, "hello-world")
                     os.makedirs(os.path.join(app_copy, "bin", sample.BOARD))
+                    # BUILD_DIR, PKGDIRBASE and HOME in the temporary directory:
+                    # if the check failed, distclean would remove only there
+                    build = os.path.join(tmp, "build")
                     status, text = sample.run(
                         [sys.executable, sample.CLI, goal, "-C", app_copy,
-                         f"BOARD={sample.BOARD}", f"RIOTBASE={sample.RIOTBASE}"],
-                        sample.environment(**{name: "-n"}))
+                         f"BOARD={sample.BOARD}", f"RIOTBASE={sample.RIOTBASE}",
+                         f"BUILD_DIR={build}", f"PKGDIRBASE={build}/pkg"],
+                        sample.environment(HOME=tmp, **{name: "-n"}))
                     self.assertEqual(status, 3, text)
                     self.assertIn(f"{name} is set in the environment (-n)", text)
                     self.assertTrue(os.path.isdir(os.path.join(app_copy, "bin", sample.BOARD)))

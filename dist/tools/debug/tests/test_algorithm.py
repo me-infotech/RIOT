@@ -44,9 +44,15 @@ class FakeVariables:
 
 
 def cli(goal, *variables, env=None, path=None):
-    with tempfile.TemporaryDirectory(prefix="g2b-debug-") as tmp:
-        environ = {"PATH": path or os.environ["PATH"], "HOME": tmp, "LC_ALL": "C",
-                   "TMPDIR": tmp, **(env or {})}
+    """debug.py in a separate process. PATH is the system without the board
+    tools of the host (hostenv) and BINDIRBASE is temporary (no ELF): a run
+    that a broken check lets through finds no real debugger and no image;
+    GIT_ALLOW_PROTOCOL=file: nothing is downloaded."""
+    with tempfile.TemporaryDirectory(prefix="g2b-debug-") as tmp, \
+            tempfile.TemporaryDirectory(prefix="g2b-debug-bin-") as bindirbase:
+        environ = {"PATH": path or S.hostenv.system_path(), "HOME": tmp, "LC_ALL": "C",
+                   "TMPDIR": tmp, "BINDIRBASE": bindirbase, "GIT_ALLOW_PROTOCOL": "file",
+                   **(env or {})}
         res = subprocess.run([sys.executable, S.CLI, goal, "-C", HELLO, *variables],
                              env=environ, capture_output=True, text=True,
                              stdin=subprocess.DEVNULL, check=False)
@@ -114,7 +120,8 @@ class OutsideTest(unittest.TestCase):
                 board = [] if any(v.startswith("BOARD=") for v in variables) \
                     else [f"BOARD={S.BOARD}"]
                 with self.subTest(variables=variables):
-                    res, left = cli(goal, *board, *variables, path=path_)
+                    # -n: if a check failed, the debugger would not start
+                    res, left = cli(goal, "-n", *board, *variables, path=path_)
                     self.assertEqual(res.returncode, 3, res.stderr)
                     self.assertIn(why, res.stderr)
                     self.assertEqual(left, [])                  # no mktemp directory
