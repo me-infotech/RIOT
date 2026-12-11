@@ -302,7 +302,7 @@ steps:
           TESTS runs nothing (exit 0, as make)
       - name: test/available
         now: just test-available <application> <board> [VAR=VALUE…]
-        hardware: true
+        hardware: false
         board_test: >-
           with the board of the board test of test: `just test-available
           examples/basic/hello-world nrf52840dk` exits 2 (no tests, as `make
