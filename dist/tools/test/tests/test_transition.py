@@ -11,8 +11,9 @@ R3 Make keeps test, test/available (applications outside the data),
    generated adapters (tests.test.inc.mk, test.inc.mk,
    setup_dirs.test.inc.mk) and the probes, gives the golden output of the
    base for every case (`make -n` and the run, with the script environment)
-O1 the register lists step g2b-03-test: group 2B, both targets, hardware,
-   with a board test
+O1 the register lists step g2b-03-test: group 2B, both targets with a
+   board test; `test` is hardware, `test/available` is not (it only
+   compares BOARD with the white/black lists and checks TESTS, fix-01)
 """
 
 import json
@@ -116,9 +117,10 @@ class RegisterTest(unittest.TestCase):
         self.assertEqual(step["docs"], "dist/tools/test/README.md")
         targets = {t["name"]: t for t in step["targets"]}
         self.assertEqual(sorted(targets), ["test", "test/available"])
-        for name, recipe in (("test", "test"), ("test/available", "test-available")):
+        for name, recipe, hardware in (("test", "test", True),
+                                       ("test/available", "test-available", False)):
             with self.subTest(target=name):
-                self.assertTrue(targets[name]["hardware"])
+                self.assertIs(targets[name]["hardware"], hardware)
                 self.assertTrue(targets[name]["now"].startswith(
                     f"just {recipe} <application> <board>"))
                 self.assertIn("make", targets[name]["board_test"])

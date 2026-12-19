@@ -139,6 +139,7 @@ discover -s dist/tools/test/tests`), the number is the failed tests
 | N2 | test.py opens a Make file | failures=14 (no_make) |
 | R1 | just recipe test calls make | failures=3, errors=1 (no_make, transition) |
 | O1 | register: test not hardware | failures=1 (transition) |
+| O1 | register: test/available hardware (fix-01: it needs no board) | failures=1 (transition) |
 
 37/37 defects detected (2026-11-28, base `07f71e61f8`; each file copied before the change, restored from the copy and compared by SHA-256; data mutations regenerate the adapters, which are restored from their copies too; HOME a temporary directory). No defect survived and no test was changed or added. The set includes the revised Docker rule (A4a: not only native boards; A4b: inside a container; A4c: also for `test/available`) and MAKEFLAGS/MFLAGS in the environment (E1, E2). Ids: D data and adapters, G generator and include, A algorithm, E environment of the scripts, X exit status, N no make, R just recipe, O register.
 
