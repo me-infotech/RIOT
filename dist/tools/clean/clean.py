@@ -132,7 +132,6 @@ def evaluate(app_dir: str, variables: dict, environ: dict = None) -> CleanEvalua
             ev.clean_part(owner)
         P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
-        P.directories(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
         P.late_sections(ev)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access

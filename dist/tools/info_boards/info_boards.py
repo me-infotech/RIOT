@@ -142,7 +142,7 @@ def evaluate_top(app_dir: str, variables: dict, environ: dict) -> dict:
         top["candidates"] = unique(boards)       # Make builds a prerequisite once (:17, :137)
         top["dirs"] = dirs
         top["aliases"] = pipeline.board_aliases(v)
-        P.directories(v)                                                      # :67-68
+        # :67-68: BINDIRBASE set by pipeline.prelude (pipeline.directories)
         top["bindirbase"] = v.get("BINDIRBASE").strip()
     resolver._run_application(ev, build_system)  # pylint: disable=protected-access
     # the sub-makes get the variables of the environment with their value

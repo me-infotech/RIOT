@@ -241,10 +241,25 @@ def board_alias(ev, apply: bool = True, isatty=os.isatty):
 
 
 # --- Makefile.include ----------------------------------------------------------------
+def directories(v):
+    """Makefile.include:66-78 and makefiles/setup_dirs.inc.mk:28-38
+    (included at Makefile.include:107): set before the dependency
+    resolution, which reads $(APPDIR)/Makefile.board.dep and
+    $(APPDIR)/Makefile.$(TOOLCHAIN).dep (Makefile.dep:5-6)."""
+    v.set("BUILD_DIR", "${RIOTBASE}/build", "conditional")
+    v.set("APPDIR", "${CURDIR}", "conditional")
+    v.set("BINDIRBASE", "${APPDIR}/bin", "conditional")
+    v.set("PKGDIRBASE", "${BUILD_DIR}/pkg", "conditional")
+    v.set("BINDIR", "${BINDIRBASE}/${BOARD}", "conditional")
+    for name in ("APPDIR", "BUILD_DIR", "BINDIRBASE", "BINDIR", "PKGDIRBASE"):
+        path = os.path.normpath(os.path.join(v.get("CURDIR"), v.get(name).strip()))
+        v.command_line(name, path)   # `override … := $(abspath …)`
+
+
 def prelude(ev, board: bool = True):
     """Makefile.include:27-38 (directories), :53 (Makefile.local), :57-59,
     :76 (board aliases: applied for the global goals, `board` False; refused
-    otherwise), :128-129 (OS), :153-171 (TOOLCHAIN), :173
+    otherwise), :66-78 and :107 (directories, `directories`), :128-129 (OS), :153-171 (TOOLCHAIN), :173
     (cargo-settings.inc.mk:49-59), :193-202 (BOARDDIR)."""
     v = ev.v
     root = os.path.normpath(v.get("RIOTBASE") or RIOTBASE)
@@ -263,6 +278,7 @@ def prelude(ev, board: bool = True):
             raise OutOfScope(f"{rel(os.path.join(ev.curdir, name))} exists; "
                              "not covered by the data")
     alias = board_alias(ev, apply=not board)
+    directories(v)
     sysname, machine = os.uname().sysname, os.uname().machine
     v.set("OS", sysname, "simple")
     v.set("OS_ARCH", machine, "simple")

@@ -17,6 +17,7 @@ well:
 
   algorithm (this file)            replaces (Make file:line, base 984ebddbbe)
   directories                      Makefile.include:67-77, setup_dirs.inc.mk:28-38
+                                   (resolver/pipeline.py, in the prelude)
   build_system (order of the data) Makefile.include:209-1047 (the order of its
                                    includes is in build.yaml)
   extdefines, realmodules          makefiles/modules.inc.mk:1-22
@@ -110,16 +111,9 @@ PROVIDERS["BUILD_EXTDEFINES"] = extdefines
 
 
 # --- the top level ------------------------------------------------------------------
-def directories(v):
-    """Makefile.include:67-77 and makefiles/setup_dirs.inc.mk:28-38."""
-    v.set("BUILD_DIR", "${RIOTBASE}/build", "conditional")
-    v.set("APPDIR", "${CURDIR}", "conditional")
-    v.set("BINDIRBASE", "${APPDIR}/bin", "conditional")
-    v.set("PKGDIRBASE", "${BUILD_DIR}/pkg", "conditional")
-    v.set("BINDIR", "${BINDIRBASE}/${BOARD}", "conditional")
-    for name in ("APPDIR", "BUILD_DIR", "BINDIRBASE", "BINDIR", "PKGDIRBASE"):
-        path = os.path.normpath(os.path.join(v.get("CURDIR"), v.get(name).strip()))
-        v.command_line(name, path)   # `override … := $(abspath …)`
+# directories (Makefile.include:67-77, setup_dirs.inc.mk:28-38) are set by
+# the resolver's prelude (pipeline.directories), before the dependency
+# resolution as in Make: Makefile.dep:5-6 reads $(APPDIR)/Makefile.board.dep
 
 
 BUILD_DATA = os.path.join(RIOTBASE, "build.yaml")
@@ -160,7 +154,6 @@ def evaluate_application(app_dir: str, variables: dict, environ: dict = None):
         pipeline.prelude(ev)                       # resolver, G0-2
         early_sections(ev)                         # Makefile.include:266
         pipeline.application(ev, info_goal=False)  # resolver, G0-2
-        directories(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
         late_sections(ev)
     resolver._run_application(ev, build_system)   # pylint: disable=protected-access

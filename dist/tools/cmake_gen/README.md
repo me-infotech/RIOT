@@ -99,7 +99,8 @@ says the same with `pattern`. Their generated Make files give Make the same
 commands (P4).
 
 Algorithm, not data (`plan.py`, each function names the Make lines it
-replaces): directories (`Makefile.include:67-77`), the order of the build
+replaces): directories (`Makefile.include:67-77`, set in the resolver's
+prelude before the dependency resolution), the order of the build
 data (`build.yaml` follows `Makefile.include:209-1047`), Makefile.base
 (sources, SUBMODULES, automatic sources, objects, compile command, DIRS
 recursion), the exported variables of sub-makes (list in

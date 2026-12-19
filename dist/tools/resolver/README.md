@@ -90,7 +90,7 @@ Decisions:
 
 | Algorithm (pipeline.py) | Replaces (Make file:line, base 827338cf72) |
 |---|---|
-| `prelude` | `Makefile.include:27-38` directories, `:53` Makefile.local, `:76` board aliases (`board_alias`: the aliases are data, `makefiles/board_aliases.inc.yaml`; refused for the board goals, applied for `info-boards-supported`, step G2A-1), `:128-129` OS, `:153-171` TOOLCHAIN, `:173` (`cargo-settings.inc.mk:49-59`, rejected), `:193-202` BOARDDIR |
+| `prelude` | `Makefile.include:27-38` directories, `:53` Makefile.local, `:76` board aliases (`board_alias`: the aliases are data, `makefiles/board_aliases.inc.yaml`; refused for the board goals, applied for `info-boards-supported`, step G2A-1), `:66-78` and `:107` (`setup_dirs.inc.mk:28-38`) APPDIR, BUILD_DIR, BINDIRBASE, BINDIR, PKGDIRBASE (`directories`, before the dependency resolution: `Makefile.dep:5-6` reads `$(APPDIR)/Makefile.board.dep` and `$(APPDIR)/Makefile.$(TOOLCHAIN).dep`; gap L1, fixed 2026-12-18), `:128-129` OS, `:153-171` TOOLCHAIN, `:173` (`cargo-settings.inc.mk:49-59`, rejected), `:193-202` BOARDDIR |
 | `application` | `Makefile.include:333` Makefile.features, `:343` default modules, `:349` features check, `:352-355`, `:358` dependency resolution, `:496` APPLICATION_MODULE, `:532` + `bindist.inc.mk:2` BIN_USEMODULE |
 | `features_check` | `makefiles/features_check.inc.mk:1-93` (also the hook for its `include` in `sys/ztimer/deps.yaml`) |
 | `dependency_pass`, `resolve_dependencies` | `makefiles/dependency_resolution.inc.mk:5-40` (one pass, fixpoint over USEMODULE, USEPKG, FEATURES_USED), `:42-95` finalisation, `:97-140` insecure-module checks (not for info goals) |
@@ -145,6 +145,7 @@ python3 -m unittest discover -s dist/tools/config_data/tests -v   # schema 2, ad
 | A3 default modules, finalisation | `test_algorithm.DefaultModulesTest` | DISABLE_MODULE, auto_init/periph_init, deprecated, non-existing features, bin modules after resolution |
 | A4 order | `test_algorithm.OrderTest` | sorted, without duplicates |
 | A5 checks, board filter | `test_algorithm.ExpectedErrorsTest`, `BoardFilterTest`, `MakeOnlyFilesTest` | each problem, CONTINUE_ON_EXPECTED_ERRORS, insecure modules, candidates, missing/conflicting features |
+| AD1-AD8 dependencies of the application directory (L1) | `test_appdir_deps.AppdirDepsTest` | `board.deps.yaml`/`gnu.deps.yaml` of an application outside the tree add their modules, a rule sees the board's modules, none without the file, `Makefile.board.dep` without data exits 3, APPDIR/BINDIRBASE/BINDIR/PKGDIRBASE (`?=`, environment, relative), cmake_gen resolves the same, live `make` contains the module |
 | P1 parity with Make | `test_info_parity.InfoParityTest` | 6 pairs x 10 outputs (info-modules, -packages, -features-used/-missing/-provided, info-cpu, CPU_MODEL/CORE/FAM/ARCH) vs. golden files |
 | P2 same work | `test_info_parity.SameWorkTest` | passes = includes of `dependency_resolution.inc.mk` in MAKEFILE_LIST; YAML read = data of the files Make read |
 | P3 board filter | `test_info_parity.BoardsSupportedTest` | info-boards-supported: API vs. golden; the CLI exits 3 for the sample's boards (alias `native`, native64 without data; step G2A-1) |
@@ -178,6 +179,10 @@ copy; generated Make files regenerated where the data changed):
 | V1 | command line does not win | 1 |
 | E1 | `several` evaluated as `has` | 8 |
 | E2 | unconverted Make file silently skipped | 3 failures, 1 error |
+| AD | directories set after the resolution (base code) / not in the prelude | 6 failures, 1 error each |
+| AD | `APPDIR` simple instead of `?=` | 1 |
+| AD | relative directories not made absolute | 1 |
+| AD | `APPDIR ?= $(CURDIR)` removed | not detected: equivalent (the absolute-path step gives CURDIR) |
 | N1 | resolver opens an unconverted Make file | 1 (after tracing requests outside the data too; first run: not detected) |
 | N2 | resolver runs `make --version` | 2 |
 | D1 | `stdio.inc.yaml`: `several` -> `has`, Make file regenerated | resolver 7, config_data 16 (live Make parity) |

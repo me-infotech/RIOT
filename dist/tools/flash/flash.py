@@ -198,7 +198,6 @@ def evaluate(app_dir: str, variables: dict, environ: dict = None) -> FlashEvalua
         pipeline.prelude(ev)
         P.early_sections(ev)                       # Makefile.include:266
         pipeline.application(ev, info_goal=False)
-        P.directories(v)
         check_scope(v)
         ev.run_file(os.path.join(RIOTBASE, "makefiles", "pseudomodules.build.yaml"))
         P.late_sections(ev)
